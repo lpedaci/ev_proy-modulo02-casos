@@ -227,7 +227,7 @@ ev_proy-modulo02-casos/
 │   └── img/
 │       ├── og-caso01.png      ← Tarjeta para redes (1200 × 630) del Caso 01
 │       └── og-caso02.png      ← Tarjeta para redes (1200 × 630) del Caso 02
-├── favicon.svg / .ico         ← Ícono del sitio (barras de evaluación con check)
+├── favicon.svg / .ico         ← Ícono del sitio (cronograma Gantt con hito, igual que la landing)
 ├── apple-touch-icon.png       ← Ícono para iOS (180 × 180)
 ├── icon-192.png, icon-512.png, icon-maskable-512.png
 ├── site.webmanifest           ← Nombre, colores e íconos para instalar el sitio
