@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caso 02: Estudio Contable Gómez · Evaluación de Proyectos</title>
+<meta name="description" content="Caso de uso con hardware y software para Evaluación de Proyectos: entrevistas, sensores, requerimientos RF, RNF, RHW e ISW, OKRs y perfiles de usuario.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8ff">
+<script>
+  /* Tema antes del primer pintado: elección guardada o preferencia del sistema */
+  (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('evp-rail')==='collapsed'){document.documentElement.setAttribute('data-rail','collapsed');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Roboto+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=air,analytics,apartment,arrow_back,arrow_downward,arrow_forward,arrow_upward,assignment,block,bolt,change_history,check_circle,checklist,chevron_right,close,construction,dark_mode,dashboard,description,devices,diamond,directions_walk,dns,drag_handle,expand_more,filter_alt,flag,forum,group,home,info,key,keyboard_double_arrow_down,keyboard_double_arrow_up,light_mode,lightbulb,memory,menu,menu_book,open_in_new,pending,person_search,power,radio_button_unchecked,right_panel_close,right_panel_open,router,savings,school,search,slideshow,storefront,task_alt,thermostat,timeline,warning,water_drop&display=block">
+<link rel="stylesheet" href="../design-system/evp-material.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-case="caso02">
+<a class="md-skip-link" href="#main">Saltar al contenido</a>
+<div class="app-shell">
+
+<aside class="md-navigation-drawer app-drawer" id="app-drawer" aria-label="Navegación del curso">
+  <div class="drawer-header">
+    <span class="drawer-logo" aria-hidden="true">EP</span>
+    <div class="drawer-brand">
+      <p class="drawer-brand__title">Evaluación de Proyectos</p>
+      <p class="drawer-brand__sub">7mo Informática 2026</p>
+    </div>
+    <button type="button" class="md-icon-button drawer-close" id="drawer-close" aria-label="Cerrar menú"><span class="md-icon" aria-hidden="true">close</span></button>
+  </div>
+  <nav class="drawer-nav" aria-label="Casos y recursos">
+    <p class="md-nav-headline" id="nav-casos">Casos de uso</p>
+    <ul aria-labelledby="nav-casos">
+      <li><a class="md-nav-item" href="../"><span class="md-icon" aria-hidden="true">storefront</span><span class="md-nav-item__label">Caso 01: Ferretería El Tornillo</span></a></li>
+      <li><a class="md-nav-item" href="./" aria-current="page"><span class="md-icon" aria-hidden="true">apartment</span><span class="md-nav-item__label">Caso 02: Estudio Contable Gómez</span></a></li>
+    </ul>
+    <hr class="md-divider">
+    <p class="md-nav-headline" id="nav-recursos">Recursos</p>
+    <ul aria-labelledby="nav-recursos">
+      <li><a class="md-nav-item" href="https://lpedaci.github.io/ev_proy-landing-casos/"><span class="md-icon" aria-hidden="true">home</span><span class="md-nav-item__label">Todos los casos</span></a></li>
+      <li><a class="md-nav-item" href="https://lpedaci.github.io/ev_proy-modulo02-caso02-slides/" target="_blank" rel="noopener"><span class="md-icon" aria-hidden="true">slideshow</span><span class="md-nav-item__label">Presentación del caso</span><span class="md-icon md-icon--sm" aria-hidden="true">open_in_new</span><span class="md-visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
+      <li><a class="md-nav-item" href="https://lpedaci.github.io/ev_proy-modulo03-documentacion/"><span class="md-icon" aria-hidden="true">description</span><span class="md-nav-item__label">Ejemplo de documentación</span></a></li>
+    </ul>
+  </nav>
+  <div class="drawer-footer">
+    <p class="drawer-author">Prof. Pedaci, Lourdes</p>
+    <a class="md-icon-button drawer-linkedin" href="https://www.linkedin.com/in/lourdes-pedaci" target="_blank" rel="noopener" aria-label="LinkedIn de Lourdes Pedaci (se abre en una pestaña nueva)" title="LinkedIn"><svg class="md-brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </div>
+</aside>
+<div class="md-scrim app-scrim" id="app-scrim" hidden></div>
+  <div class="app-main">
+
+<header class="md-top-app-bar app-top-bar" id="app-top-bar">
+  <button type="button" class="md-icon-button menu-button" id="menu-button" aria-label="Abrir menú del curso" aria-controls="app-drawer" aria-expanded="false"><span class="md-icon" aria-hidden="true">menu</span></button>
+  <nav class="breadcrumb" aria-label="Ruta de navegación">
+    <ol>
+      <li class="breadcrumb__parent"><a href="https://lpedaci.github.io/ev_proy-landing-casos/">Casos de uso</a><span class="md-icon md-icon--sm" aria-hidden="true">chevron_right</span></li>
+      <li><span aria-current="page">Caso 02: Estudio Contable Gómez</span></li>
+    </ol>
+  </nav>
+  <div class="md-top-app-bar__actions">
+    <button type="button" class="md-icon-button" id="theme-toggle" aria-label="Activar modo oscuro"><span class="md-icon icon-dark" aria-hidden="true">dark_mode</span><span class="md-icon icon-light" aria-hidden="true">light_mode</span></button>
+    <a class="md-button md-button--outlined topbar-slides" href="https://lpedaci.github.io/ev_proy-modulo02-caso02-slides/" target="_blank" rel="noopener"><span class="md-icon" aria-hidden="true">slideshow</span><span>Presentación</span><span class="md-visually-hidden"> (se abre en una pestaña nueva)</span></a>
+  </div>
+</header>
+<nav class="md-tabs section-tabs" id="section-tabs" aria-label="Secciones del caso">
+  <a class="md-tab" href="#caso"><span class="md-icon md-icon--sm" aria-hidden="true">person_search</span><span>Usuario</span></a>
+  <a class="md-tab" href="#entrevista"><span class="md-icon md-icon--sm" aria-hidden="true">assignment</span><span>Entrevista</span></a>
+  <a class="md-tab" href="#analisis"><span class="md-icon md-icon--sm" aria-hidden="true">analytics</span><span>Análisis</span></a>
+  <a class="md-tab" href="#requerimientos"><span class="md-icon md-icon--sm" aria-hidden="true">checklist</span><span>Requerimientos</span></a>
+  <a class="md-tab" href="#okrs"><span class="md-icon md-icon--sm" aria-hidden="true">flag</span><span>OKRs</span></a>
+  <a class="md-tab" href="#perfiles"><span class="md-icon md-icon--sm" aria-hidden="true">group</span><span>Perfiles</span></a>
+</nav>
+    <div class="page-grid">
+      <main id="main" class="content">
+<div class="case-hero" id="inicio">
+  <div class="md-chip-set hero-chips">
+    <span class="md-chip"><span class="md-icon" aria-hidden="true">school</span>Módulo 2: Fases de un proyecto</span>
+    <span class="md-chip"><span class="md-icon" aria-hidden="true">memory</span>Hardware + software</span>
+    <span class="md-chip"><span class="md-icon" aria-hidden="true">menu_book</span>6 secciones</span>
+  </div>
+  <h1 class="hero-title">Del ambiente incómodo al sistema que lo controla</h1>
+  <p class="hero-sub">Un caso de uso con hardware y software: cómo detectar el problema real de un usuario, diseñar una red de sensores y construir el sistema que la gestiona.</p>
+  <ul class="hero-people">
+    <li><span class="avatar" aria-hidden="true">VG</span><span><strong>Valeria Gómez</strong><span>Usuaria real · Estudio Contable Gómez, Caseros</span></span></li>
+    <li><span class="avatar avatar--alt" aria-hidden="true">LP</span><span><strong>Prof. Pedaci, Lourdes</strong><span>Docente · 7mo Informática 2026</span></span></li>
+  </ul>
+  <div class="md-button-group md-button-group--fill hero-actions">
+    <a class="md-button md-button--outlined" href="#entrevista"><span class="md-icon" aria-hidden="true">assignment</span><span>Ver el formulario</span></a>
+    <a class="md-button md-button--filled" href="#caso"><span>Empezar el caso</span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </div>
+</div>
+
+<div class="intro-grid">
+  <section class="md-card md-card--filled objectives" aria-labelledby="obj-title">
+    <div class="md-card__content">
+      <h2 id="obj-title" class="card-title"><span class="md-icon" aria-hidden="true">school</span>Objetivos de aprendizaje</h2>
+      <p class="card-sub">Al terminar este caso vas a poder:</p>
+      <ol class="objectives-list">
+        <li><a href="#entrevista"><span class="md-icon" aria-hidden="true">task_alt</span><span>Planificar <strong>dos entrevistas</strong> e incluir los bloques de entorno físico e instalación</span></a></li>
+        <li><a href="#analisis"><span class="md-icon" aria-hidden="true">task_alt</span><span>Distinguir <strong>síntomas</strong> de <strong>causas reales</strong> en un problema del mundo físico</span></a></li>
+        <li><a href="#analisis"><span class="md-icon" aria-hidden="true">task_alt</span><span>Construir la <strong>línea de base</strong> con datos de hardware y de software</span></a></li>
+        <li><a href="#requerimientos"><span class="md-icon" aria-hidden="true">task_alt</span><span>Definir requerimientos <strong>RF, RNF, RHW e ISW</strong> y las limitaciones de la entrega</span></a></li>
+        <li><a href="#okrs"><span class="md-icon" aria-hidden="true">task_alt</span><span>Formular <strong>OKRs</strong> para el software y para el hardware en producción</span></a></li>
+        <li><a href="#perfiles"><span class="md-icon" aria-hidden="true">task_alt</span><span>Armar <strong>perfiles de usuario</strong>, incluido el técnico instalador</span></a></li>
+      </ol>
+    </div>
+  </section>
+  <section class="md-card md-card--outlined phases" aria-labelledby="phases-title">
+    <div class="md-card__content">
+      <h2 id="phases-title" class="card-title"><span class="md-icon" aria-hidden="true">timeline</span>Las 6 etapas del proyecto</h2>
+      <p class="card-sub">Este caso trabaja la validación del problema y prepara las etapas siguientes.</p>
+      <ol class="phase-list">
+        <li class="phase phase--current"><span class="phase__code">E01</span><span class="phase__label">Validación del problema</span></li>
+        <li class="phase"><span class="phase__code">E02</span><span class="phase__label">Factibilidad</span></li>
+        <li class="phase"><span class="phase__code">E03</span><span class="phase__label">Diseño del sistema</span></li>
+        <li class="phase"><span class="phase__code">E04</span><span class="phase__label">Prototipado</span></li>
+        <li class="phase"><span class="phase__code">E05</span><span class="phase__label">Desarrollo</span></li>
+        <li class="phase"><span class="phase__code">E06</span><span class="phase__label">Presentación</span></li>
+      </ol>
+    </div>
+  </section>
+</div>
+<section id="caso" class="case-section" aria-labelledby="caso-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 01 de 06</span><span>El punto de partida</span></p>
+    <h2 id="caso-title" class="section-title">El usuario real</h2>
+    <p class="section-desc">Un proyecto de hardware y software también empieza con una persona concreta y un problema medible. Este es el nuestro.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">¿Por qué hardware <em>y</em> software?</h3>
+<div class="explain-body">
+<p>Cuando el problema involucra el mundo físico (temperatura, humedad, luz, calidad del aire) la solución requiere <strong>dos capas</strong>: hardware que capture datos del entorno y software que los procese, muestre y use para tomar decisiones.</p>
+<p>Ninguna de las dos capas es opcional. Un sistema de sensores sin interfaz es solo un aparato. Una app sin sensores propios no puede medir el ambiente real.</p>
+<p>El equipo debe demostrar que entiende <strong>ambas capas</strong> y que la solución integra las dos de forma coherente con el problema del usuario.</p>
+</div>
+</div>
+<div class="md-note md-note--key">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">key</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Idea clave</p><h3 class="md-note__title">El principio fundamental</h3></div>
+<div class="md-note__body">
+<p>Antes de elegir un microcontrolador o un sensor, el equipo debe entender <strong>qué necesita medir, dónde, con qué frecuencia y para qué</strong>. Eso solo se obtiene entrevistando al usuario.</p>
+<ol class="md-note__chain" aria-label="Cadena de consecuencias"><li>Sensor incorrecto</li><li class="md-note__chain-arrow" aria-hidden="true"><span class="md-icon">arrow_forward</span></li><li>Dato incorrecto</li><li class="md-note__chain-arrow" aria-hidden="true"><span class="md-icon">arrow_forward</span></li><li>Decisión incorrecta</li></ol>
+</div>
+</div>
+<!-- Arquitectura simplificada del sistema -->
+<div class="md-card concept-card concept-card--hw arch-diagram">
+<h3 class="concept-title">Arquitectura del sistema</h3>
+<p class="arch-caption">Así viaja una lectura: el nodo mide, el backend la guarda y evalúa, y el dashboard muestra la alerta.</p>
+<div class="explain-body">
+<div class="arch-layer arch-layer--hw"><div aria-hidden="true" class="arch-layer-icon"><span aria-hidden="true" class="md-icon">memory</span></div><div><div class="arch-layer-text">Capa Hardware</div><div class="arch-layer-sub">Nodos ESP32 + sensores (temp, humedad, CO₂, luminosidad, movimiento)</div></div></div>
+<div class="arch-arrow arch-arrow--1"><span class="arch-flow" aria-hidden="true"><span class="arch-packet"></span></span><span class="arch-protocol">WiFi / MQTT</span><code class="arch-payload" aria-hidden="true">{"sala": 2, "temp": 26.4, "co2": 1180}</code></div>
+<div class="arch-layer arch-layer--sw"><div aria-hidden="true" class="arch-layer-icon"><span aria-hidden="true" class="md-icon">dns</span></div><div><div class="arch-layer-text">Capa Backend</div><div class="arch-layer-sub">Servidor Node.js: recibe, almacena y procesa las lecturas</div></div></div>
+<div class="arch-arrow arch-arrow--2"><span class="arch-flow" aria-hidden="true"><span class="arch-packet"></span></span><span class="arch-protocol">API REST</span><code class="arch-payload" aria-hidden="true">GET /api/ambientes/2 → alerta CO₂</code></div>
+<div class="arch-layer arch-layer--cloud"><div aria-hidden="true" class="arch-layer-icon"><span aria-hidden="true" class="md-icon">dashboard</span></div><div><div class="arch-layer-text">Capa Frontend</div><div class="arch-layer-sub">Dashboard web (React): visualiza datos, emite alertas, genera reportes</div></div></div>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<div class="user-card">
+<div class="uc-header">
+<div class="uc-avatar">VG</div>
+<div>
+<div class="uc-name">Valeria Gómez</div>
+<div class="uc-role">Socia administradora · Estudio Contable Gómez · Caseros, Tres de Febrero</div>
+</div>
+</div>
+<div class="uc-body">
+<div class="uc-row"><div class="uc-key">Edad</div><div class="uc-val">44 años</div></div>
+<div class="uc-row"><div class="uc-key">Organización</div><div class="uc-val">Estudio contable, 3 oficinas, 8 empleados + 2 socios</div></div>
+<div class="uc-row"><div class="uc-key">Superficie</div><div class="uc-val">~180 m²: planta baja de edificio de 3 pisos</div></div>
+<div class="uc-row"><div class="uc-key">Climatización actual</div><div class="uc-val warn">2 splits sin conexión a red, regulados manualmente</div></div>
+<div class="uc-row"><div class="uc-key">Problema principal</div><div class="uc-val warn">Empleados con calor / frío sin que ella se entere; factura eléctrica alta; una oficina huele a encierro</div></div>
+<div class="uc-row"><div class="uc-key">Sistema actual</div><div class="uc-val warn">Ninguno: control 100% manual y visual</div></div>
+<div class="uc-row"><div class="uc-key">Conectividad</div><div class="uc-val warn">Claro Fibra 600 MB: la red WiFi llega bien a la oficina central (donde está el router), pero no cubre los demás ambientes</div></div>
+<div class="uc-row"><div class="uc-key">Dispositivo</div><div class="uc-val">PC de escritorio + celular Samsung Android (SmartThings instalado)</div></div>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined mt-4">
+<h3 class="concept-title">Los tres síntomas que menciona Valeria</h3>
+<div class="explain-body">
+<div class="steps-list">
+<div class="step-item">
+<div class="step-circle step-circle--symptom">S1</div>
+<div class="step-body"><div class="step-title">"No sé si el ambiente está bien hasta que alguien se queja"</div><div class="step-desc">Parece falta de comunicación. En realidad: no hay medición objetiva del ambiente. La incomodidad se detecta tarde, cuando ya afectó la productividad. Además, la red WiFi no llega a todos los ambientes (solo al sector del router), lo que agrava el aislamiento de los espacios más problemáticos.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle step-circle--symptom">S2</div>
+<div class="step-body"><div class="step-title">"La factura de luz subió mucho este año"</div><div class="step-desc">Parece inflación. En realidad: los splits funcionan todo el día aunque no haya nadie, porque nadie sabe cuándo apagarlos. Los equipos son viejos y no tienen conectividad propia. La solución no es reemplazarlos: es incorporar un enchufe inteligente compatible con SmartThings (Samsung) en el circuito de cada split, para que Valeria y los empleados puedan apagar los equipos remotamente desde el celular cuando el sensor detecta que no hay nadie en el ambiente.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle step-circle--symptom">S3</div>
+<div class="step-body"><div class="step-title">"La oficina del fondo siempre huele a cerrado"</div><div class="step-desc">Parece problema de ventilación fija. En realidad: nadie mide CO₂ ni humedad. Sin datos, no hay forma de activar ventilación a tiempo.</div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sensores del proyecto -->
+<div class="md-card concept-card concept-card--hw mt-4">
+<h3 class="concept-title">Variables que el sistema va a medir</h3>
+<div class="sensor-arch md-fill-grid md-fill-grid">
+<div class="sensor-node"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">thermostat</span></div><div class="sensor-name">Temperatura</div><div class="sensor-desc">DHT22 · cada 30 seg</div></div>
+<div class="sensor-node"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">water_drop</span></div><div class="sensor-name">Humedad</div><div class="sensor-desc">DHT22 · cada 30 seg</div></div>
+<div class="sensor-node"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">air</span></div><div class="sensor-name">CO₂ / Aire</div><div class="sensor-desc">MQ-135 · cada 60 seg</div></div>
+<div class="sensor-node"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">light_mode</span></div><div class="sensor-name">Luminosidad</div><div class="sensor-desc">BH1750 · cada 60 seg</div></div>
+<div class="sensor-node"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">directions_walk</span></div><div class="sensor-name">Presencia</div><div class="sensor-desc">PIR HC-SR501</div></div>
+<div class="sensor-node"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">bolt</span></div><div class="sensor-name">Consumo elec.</div><div class="sensor-desc">SCT-013 · por circuit.</div></div>
+<div class="sensor-node sensor-node--hw"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">power</span></div><div class="sensor-name">Enchufe inteligente</div><div class="sensor-desc">SmartThings · control remoto de splits</div></div>
+<div class="sensor-node sensor-node--net"><div aria-hidden="true" class="sensor-icon"><span aria-hidden="true" class="md-icon">router</span></div><div class="sensor-name">Repetidor WiFi</div><div class="sensor-desc">Ampliar cobertura a todos los ambientes</div></div>
+</div>
+<div class="md-callout md-callout--hw mt-3"><span aria-hidden="true" class="md-icon">memory</span><div class="md-callout__body">El tipo y cantidad exacta de sensores se definen <strong>después de la entrevista</strong>, no antes. Primero se entiende qué medir, luego se elige el componente.</div></div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#inicio"><span class="md-icon" aria-hidden="true">arrow_upward</span><span>Volver al inicio</span></a>
+    <a class="md-button md-button--filled" href="#entrevista"><span>Siguiente<span class="pager-target">: Entrevista</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="entrevista" class="case-section" aria-labelledby="entrevista-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 02 de 06</span><span>Investigación de campo</span></p>
+    <h2 id="entrevista-title" class="section-title">Las entrevistas</h2>
+    <p class="section-desc">Un proyecto de hardware requiere al menos dos entrevistas. La primera para conocer al usuario y su entorno. La segunda, ya con contexto, para profundizar en el problema y relevar los datos técnicos que definen el hardware.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">Dos entrevistas, no una</h3>
+<div class="explain-body">
+<p><strong>Primera entrevista: Conocer al usuario y su entorno.</strong> El objetivo no es todavía levantar requerimientos técnicos. Es entender quién es Valeria, cómo trabaja, qué siente que está mal y cuál es el contexto general del estudio. Se usan los bloques A, B y C. Dura aproximadamente 30 minutos y permite al equipo llegar a la segunda entrevista con contexto real.</p>
+<p><strong>Segunda entrevista: Relevar el problema en profundidad.</strong> Con el contexto de la primera, el equipo puede hacer preguntas técnicas precisas: cuántos ambientes tiene, si la red WiFi llega a todos los sectores, qué restricciones de instalación hay. Se usan los bloques D, E, F y G. Esta entrevista produce los datos que definen el hardware.</p>
+<p>Sin esta separación, el equipo llega a la primera reunión con preguntas que el usuario no puede responder porque aún no confía ni entiende para qué sirven.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">¿Qué cambia en la entrevista de hardware?</h3>
+<div class="explain-body">
+<p>El formulario tiene los mismos bloques que el caso Roberto (perfil, tecnología, problema, accesibilidad) más <strong>dos bloques nuevos</strong> exclusivos de proyectos físicos:</p>
+<p><strong>Bloque E (Entorno físico):</strong> relevamiento del espacio. Metros cuadrados, cantidad de ambientes, tipo de construcción, fuentes de calor artificiales.</p>
+<p><strong>Bloque F (Instalación):</strong> restricciones para montar el hardware. ¿Se puede agujerar paredes? ¿Hay tomacorrientes disponibles? ¿La red WiFi llega a todos los rincones?</p>
+<p>Sin estos datos, el equipo no sabe si puede instalar un sensor o si va a necesitar una solución inalámbrica con batería.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">Las 4 estructuras posibles</h3>
+<div class="explain-body">
+<div class="steps-list">
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-piramide"><span aria-hidden="true" class="md-icon">change_history</span></div>
+<div class="step-body"><div class="step-title">Pirámide</div><div class="step-desc">Empieza con preguntas cerradas, luego abre hacia preguntas abiertas. Para usuarios que necesitan ganar confianza.</div></div>
+</div>
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-embudo"><span aria-hidden="true" class="md-icon">filter_alt</span></div>
+<div class="step-body"><div class="step-title">Embudo</div><div class="step-desc">Empieza amplio y va cerrando. Ideal para explorar opiniones antes de llegar a conclusiones concretas.</div></div>
+</div>
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-diamante"><span aria-hidden="true" class="md-icon">diamond</span></div>
+<div class="step-body"><div class="step-title">Diamante</div><div class="step-desc">Combina ambas: cierra → abre → cierra. Para entrevistas equilibradas donde se necesita confirmar.</div></div>
+</div>
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-sondeo"><span aria-hidden="true" class="md-icon">search</span></div>
+<div class="step-body"><div class="step-title">Sondeo</div><div class="step-desc">Sin estructura fija. Se adapta a las respuestas. Para cuando el usuario da respuestas vagas que hay que profundizar.</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-callout md-callout--hw"><span aria-hidden="true" class="md-icon">memory</span><div class="md-callout__body">
+<strong>Importante:</strong> Los bloques E (entorno físico) y F (instalación) son exclusivos de proyectos con hardware. Sin ellos, el diseño del circuito y el plano de sensores no puede hacerse.
+      </div></div>
+    </div>
+    <div class="practice">
+<div class="form-container">
+<div class="fc-header">
+<h3>Entrevista de relevamiento: Estudio Contable Gómez</h3>
+<p>Entrevistada: Valeria Gómez  ·  Segunda entrevista (específica)  ·  ~55 minutos</p>
+</div>
+<div class="fc-status"><span aria-live="polite" class="fc-count" id="fc-count">0 preguntas con respuesta</span><button class="md-button md-button--text" id="fc-toggle-all" type="button">Expandir todos los bloques</button></div><div aria-label="Avance del formulario" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="md-linear-progress fc-progress" id="fc-progress" role="progressbar"><span class="md-linear-progress__bar" id="fc-bar"></span></div>
+<!-- BLOQUE A -->
+<div class="form-block open">
+<button class="form-block-header" type="button">
+<span class="fb-num">A</span>
+<span class="fb-title">Perfil del entrevistado</span>
+<span class="md-tag md-tag--info fb-badge">Pirámide</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Preguntas cerradas para contextualizar. El objetivo es saber quién es Valeria antes de entrar al problema.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">1. ¿Cuántos años lleva al frente del estudio? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>Menos de 5 años</option><option>5 a 10 años</option><option>11 a 20 años</option><option>Más de 20 años</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">2. ¿Cuántas personas trabajan en el estudio, incluyendo socios? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>1 a 3</option><option>4 a 7</option><option>8 a 15</option><option>Más de 15</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">3. ¿El espacio de trabajo es propio o alquilado? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Si es alquilado, puede haber restricciones para instalar hardware fijo (agujeros, canaletas, modificaciones eléctricas).</div>
+<div class="md-radio-list">
+<label><input name="q3" type="radio"/> Propio</label>
+<label><input name="q3" type="radio"/> Alquilado, con permiso del propietario para modificaciones</label>
+<label><input name="q3" type="radio"/> Alquilado, sin permiso para modificar</label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE B -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">B</span>
+<span class="fb-title">Tecnología actual</span>
+<span class="md-tag md-tag--info fb-badge">Pirámide</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Define la plataforma del sistema y el nivel técnico del usuario. Condiciona los requerimientos no funcionales.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">4. ¿La red WiFi cubre todas las áreas del estudio? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Clave para decidir si los nodos ESP32 pueden conectarse directamente o si se necesita incorporar repetidores de señal.</div>
+<div class="md-radio-list">
+<label><input name="q4" type="radio"/> Sí, cubre todo el espacio sin cortes</label>
+<label><input name="q4" type="radio"/> Sí, pero hay zonas con señal débil</label>
+<label><input name="q4" type="radio"/> No llega a algunas oficinas</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">5. ¿Desde qué dispositivo le gustaría ver los datos del ambiente? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Determina si el dashboard tiene que ser responsive o si alcanza con una versión desktop.</div>
+<div class="md-radio-list">
+<label><input type="checkbox"/> Computadora de escritorio (trabajo principal)</label>
+<label><input type="checkbox"/> Celular (cuando está fuera del estudio)</label>
+<label><input type="checkbox"/> Tablet</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">6. ¿Con qué nivel de comodidad se maneja con tecnología? <span class="md-tag md-tag--warning">Likert 1-5</span></div>
+<div class="md-segmented-button likert">
+<label class="md-segmented-button__segment"><input name="q6" type="radio"/><span class="likert-num">1</span><small>Muy baja</small></label>
+<label class="md-segmented-button__segment"><input name="q6" type="radio"/><span class="likert-num">2</span></label>
+<label class="md-segmented-button__segment"><input name="q6" type="radio"/><span class="likert-num">3</span></label>
+<label class="md-segmented-button__segment"><input name="q6" type="radio"/><span class="likert-num">4</span></label>
+<label class="md-segmented-button__segment"><input name="q6" type="radio"/><span class="likert-num">5</span><small>Muy alta</small></label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE C -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">C</span>
+<span class="fb-title">El problema en detalle</span>
+<span class="md-tag md-tag--success fb-badge">Embudo</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Empezamos amplio y vamos cerrando. El objetivo es que Valeria describa el problema sin que le impongamos una interpretación.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">7. ¿Cómo describiría el confort ambiental de sus oficinas hoy? <span class="md-tag md-tag--success">abierta</span></div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">8. ¿Cuántas veces por semana recibe quejas de empleados sobre temperatura o aire? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>Nunca o casi nunca</option><option>1 a 2 veces por semana</option><option>3 a 5 veces por semana</option><option>Todos los días</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">9. ¿Sabe cuánto consume de electricidad el área de climatización? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q9" type="radio"/> Sí, tengo registros por área</label>
+<label><input name="q9" type="radio"/> No, solo veo el total de la boleta</label>
+<label><input name="q9" type="radio"/> No llevo registro</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">10. En una escala de 1 a 5, ¿qué tan urgente considera resolver esto? <span class="md-tag md-tag--warning">Likert 1-5</span></div>
+<div class="md-segmented-button likert">
+<label class="md-segmented-button__segment"><input name="q10" type="radio"/><span class="likert-num">1</span><small>Puede esperar</small></label>
+<label class="md-segmented-button__segment"><input name="q10" type="radio"/><span class="likert-num">2</span></label>
+<label class="md-segmented-button__segment"><input name="q10" type="radio"/><span class="likert-num">3</span></label>
+<label class="md-segmented-button__segment"><input name="q10" type="radio"/><span class="likert-num">4</span></label>
+<label class="md-segmented-button__segment"><input name="q10" type="radio"/><span class="likert-num">5</span><small>Muy urgente</small></label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">11. ¿Qué haría con los datos si los tuviera disponibles? <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Identifica si quiere solo visualización o también acción automática (ej: encender splits automaticamente).</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+</div>
+</div>
+<!-- BLOQUE D -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">D</span>
+<span class="fb-title">Usuarios del sistema</span>
+<span class="md-tag md-tag--violet fb-badge">Diamante</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Define cuántos perfiles de usuario necesita el sistema y qué puede hacer cada uno. Condiciona la sección 4.2 del documento.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">12. ¿Quiénes deberían poder ver los datos del ambiente, además de usted? <span class="md-tag md-tag--success">abierta</span></div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">13. ¿Habría alguien que pudiera modificar los umbrales de alerta (ej: a qué temperatura avisar)? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q13" type="radio"/> Solo yo (administradora)</label>
+<label><input name="q13" type="radio"/> Yo y el encargado de sistemas</label>
+<label><input name="q13" type="radio"/> Cualquier empleado</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">14. ¿Le interesa recibir alertas cuando algo esté fuera de rango? ¿Por qué medio? <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Define si el sistema necesita integración con email, WhatsApp o notificaciones push.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+</div>
+</div>
+<!-- BLOQUE E - EXCLUSIVO HW -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<div class="fb-num t-hw">E</div>
+<span class="fb-title">Entorno físico <span class="md-tag md-tag--violet tag-new"><span aria-hidden="true" class="md-icon">memory</span>Exclusivo hardware</span></span>
+<span class="md-tag md-tag--violet fb-badge">Embudo</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--hw mb-3"><span aria-hidden="true" class="md-icon">memory</span><div class="md-callout__body">Este bloque no existe en proyectos puramente de software. Define el diseño físico del sistema de sensores: cuántos nodos, dónde van, cómo se alimentan.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">15. ¿Cuántos ambientes o sectores distintos tiene el estudio? <span class="md-tag md-tag--violet">HW: cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Cada sector necesita al menos un nodo con sensores. Esto define la cantidad mínima de ESP32.</div>
+<select class="md-select"><option value="">Seleccionar</option><option>1 ambiente</option><option>2 a 3 ambientes</option><option>4 a 6 ambientes</option><option>Más de 6 ambientes</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">16. ¿Qué tan variable es la temperatura entre los distintos sectores? <span class="md-tag md-tag--warning">Likert 1-5</span></div>
+<div class="fq-hint md-field__supporting">→ Si todos los ambientes tienen condiciones similares, se pueden usar menos nodos. Si varían mucho, necesitamos uno por sector.</div>
+<div class="md-segmented-button likert">
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">1</span><small>Todos iguales</small></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">2</span></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">3</span></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">4</span></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">5</span><small>Muy distintos</small></label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">17. ¿Hay tomacorrientes disponibles en cada ambiente sin necesitar extensiones largas? <span class="md-tag md-tag--violet">HW: cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Si no hay toma accesible, el nodo debe ser a batería (mayor costo, mantenimiento más frecuente).</div>
+<div class="md-radio-list">
+<label><input name="q17" type="radio"/> Sí, en todos los ambientes</label>
+<label><input name="q17" type="radio"/> En la mayoría, pero hay alguno sin toma accesible</label>
+<label><input name="q17" type="radio"/> No, en varios ambientes no hay toma disponible</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">18. ¿Hay objetos o paredes que podrían bloquear la señal de la red WiFi dentro del estudio? <span class="md-tag md-tag--violet">HW: cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q18" type="radio"/> No, el espacio es abierto</label>
+<label><input name="q18" type="radio"/> Hay algunas paredes intermedias pero la señal llega</label>
+<label><input name="q18" type="radio"/> Las paredes son gruesas y la señal cae mucho</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">19a. Los equipos de climatización (splits, ventiladores) ¿tienen algún sistema de control por aplicación o internet? <span class="md-tag md-tag--violet">HW: cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Si los equipos son viejos y no tienen conectividad propia, la solución es incorporar un enchufe inteligente compatible con SmartThings (Samsung) en el circuito de cada equipo. Así Valeria y los empleados pueden apagarlos remotamente desde el celular cuando el sensor detecta que no hay nadie en el ambiente.</div>
+<div class="md-radio-list">
+<label><input name="q19a" type="radio"/> Sí, ya tienen app o control por red</label>
+<label><input name="q19a" type="radio"/> No, son equipos convencionales sin conectividad</label>
+<label><input name="q19a" type="radio"/> Algunos sí y otros no</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">19. ¿Qué equipos generan calor artificial? (impresoras, servidores, cajas de luz, etc.) <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Hay que ubicar los sensores de temperatura lejos de fuentes de calor artificiales para no generar lecturas falsas.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador: listar equipos y ubicación aproximada..."></textarea>
+</div>
+</div>
+</div>
+<!-- BLOQUE F - EXCLUSIVO HW -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<div class="fb-num t-hw">F</div>
+<span class="fb-title">Restricciones de instalación <span class="md-tag md-tag--violet tag-new"><span aria-hidden="true" class="md-icon">memory</span>Exclusivo hardware</span></span>
+<span class="md-tag md-tag--violet fb-badge">Diamante: cierre</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--hw mb-3"><span aria-hidden="true" class="md-icon">memory</span><div class="md-callout__body">Define qué puede y qué NO puede hacer el equipo al momento de instalar. Condiciona la sección 4.3 del documento (Interfaces de hardware) y el diseño 3D.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">20. ¿Se pueden perforar paredes o cielorrasos para pasar cables? <span class="md-tag md-tag--violet">HW: cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q20" type="radio"/> Sí, sin restricciones</label>
+<label><input name="q20" type="radio"/> Solo con canaletas externas (sin agujerar)</label>
+<label><input name="q20" type="radio"/> No se puede modificar nada (todo inalámbrico y a batería)</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">21. ¿Hay acceso a un servidor o computadora que pueda funcionar 24/7 como servidor local? <span class="md-tag md-tag--violet">HW: cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Decide si el backend se instala localmente (en el estudio) o en la nube (más costo, pero no requiere hardware extra).</div>
+<div class="md-radio-list">
+<label><input name="q21" type="radio"/> Sí, tenemos una PC siempre encendida o servidor</label>
+<label><input name="q21" type="radio"/> No, todas las PCs se apagan a la noche</label>
+<label><input name="q21" type="radio"/> Podríamos dejar una Raspberry Pi o mini PC</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">22. ¿Qué pasa con el sistema si se va la luz en el estudio? <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Define si se necesita UPS o si los nodos pueden perder datos temporalmente sin que sea un problema.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+</div>
+</div>
+<!-- BLOQUE G -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">G</span>
+<span class="fb-title">Accesibilidad e interfaz</span>
+<span class="md-tag md-tag--success fb-badge">Embudo</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Define cómo diseñar el dashboard. Las respuestas de Valeria y los empleados que usarán el sistema condicionan la sección 4.2.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">23. ¿Tiene alguna dificultad visual que considerar? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q23" type="radio"/> No, ninguna</label>
+<label><input name="q23" type="radio"/> Uso lentes, necesito fuente grande</label>
+<label><input name="q23" type="radio"/> Tengo algún tipo de daltonismo</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">24. Al ver datos de temperatura o humedad, ¿prefiere números o gráficos? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Define el tipo de visualización principal del dashboard.</div>
+<div class="md-radio-list">
+<label><input name="q24" type="radio"/> Prefiero ver el número directamente</label>
+<label><input name="q24" type="radio"/> Prefiero gráficos de evolución en el tiempo</label>
+<label><input name="q24" type="radio"/> Quiero los dos: número actual + histórico</label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE H -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">H</span>
+<span class="fb-title">Profundización y cierre</span>
+<span class="md-tag md-tag--pink fb-badge">Sondeo + Cierre</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span></button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Preguntas que se disparan según lo que apareció antes, más el cierre comercial para validar viabilidad del proyecto.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">25. [Si mencionó alerta de CO₂] ¿Qué acción esperaría que haga el sistema automáticamente? <span class="md-tag md-tag--pink">sondeo</span></div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">26. Si tuviera un dashboard con los datos en tiempo real, ¿qué sería lo primero que miraría cada mañana? <span class="md-tag md-tag--pink">sondeo</span></div>
+<div class="fq-hint md-field__supporting">→ Define el widget principal de la pantalla de inicio del dashboard.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">27. ¿Conoce algún sistema similar que ya exista? ¿Por qué no lo usa? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q27" type="radio"/> No conozco nada similar</label>
+<label><input name="q27" type="radio"/> Sí conozco, pero es muy caro o complejo</label>
+<label><input name="q27" type="radio"/> Sí conozco y lo evalué, pero no se adaptaba a mi espacio</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">28. ¿Estaría dispuesta a invertir en una solución de este tipo (hardware + instalación + sistema)? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q28" type="radio"/> Sí, si resuelve el problema lo veo como una inversión</label>
+<label><input name="q28" type="radio"/> Sí, pero depende mucho del costo</label>
+<label><input name="q28" type="radio"/> Prefiero esperar a ver si hay opciones más baratas</label>
+<label><input name="q28" type="radio"/> No, no tengo presupuesto para esto en este momento</label>
+</div>
+<div class="fq-hint md-field__supporting mt-2">→ Si la respuesta es positiva o condicional, consultarle un rango orientativo (no es vinculante, sirve para evaluar la viabilidad del proyecto).</div>
+<input class="md-text-input mt-2" placeholder="Rango de inversión que consideraría razonable (opcional: ej: hasta $200.000, no más de $500.000...)" type="text"/>
+</div>
+<div class="md-callout md-callout--neutral mt-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Registrar esta entrevista como hito en el control de cambios. También agendar visita técnica al local para relevamiento de planta (condición obligatoria para proyectos con hardware).</div></div>
+</div>
+</div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#caso"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#analisis"><span>Siguiente<span class="pager-target">: Análisis</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="analisis" class="case-section" aria-labelledby="analisis-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 03 de 06</span><span>De la respuesta al dato</span></p>
+    <h2 id="analisis-title" class="section-title">Análisis de resultados</h2>
+    <p class="section-desc">Suponemos que Valeria respondió. Ahora transformamos sus respuestas en la línea de base del proyecto, separamos síntomas de causas, y obtenemos las decisiones de hardware.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">En hardware: síntomas vs. causas vs. componentes</h3>
+<div class="explain-body">
+<p>En un proyecto de hardware, hay un nivel extra de análisis: del síntoma se extrae la causa, y de la causa se determina <strong>qué variable medir y con qué sensor</strong>.</p>
+<p>Ejemplo: "Huele a encierro" → causa: CO₂ elevado → variable: concentración de CO₂ → sensor: MQ-135 ubicado en la zona de mayor ocupación.</p>
+<p>Sin este encadenamiento, el equipo elige sensores al azar y después descubre que no miden lo que el usuario necesita.</p>
+</div>
+</div>
+<div class="md-note md-note--data">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">forum</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Resumen de la entrevista</p><h3 class="md-note__title">Las respuestas de Valeria</h3></div>
+<div class="md-note__body">
+<dl class="answer-rows">
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">apartment</span>Espacio</dt><dd><ul class="answer-chips"><li>Espacio propio</li><li>4 ambientes</li><li>Temperatura variable entre ambientes</li><li>Puede perforar paredes</li></ul></dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">router</span>Conectividad</dt><dd><ul class="answer-chips"><li>Claro Fibra 600 MB</li><li>El WiFi solo llega bien a la oficina central</li></ul></dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">devices</span>Dispositivos</dt><dd><ul class="answer-chips"><li>PC de escritorio como principal</li><li>Celular Samsung con SmartThings para consultar fuera del estudio</li><li>Comodidad con la tecnología: 3 de 5</li></ul></dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">thermostat</span>Problema actual</dt><dd><ul class="answer-chips"><li>Quejas de temperatura 3 o 4 veces por semana</li><li>Sin registro de consumo eléctrico</li><li>Splits sin conectividad propia</li><li>No conoce sistemas similares</li></ul></dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">dns</span>Infraestructura</dt><dd><ul class="answer-chips"><li>No hay servidor 24/7: opción cloud o Raspberry Pi</li></ul></dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">savings</span>Expectativas</dt><dd><ul class="answer-chips"><li>Quiere ver el valor actual y el histórico</li><li>Dispuesta a pagar si se justifica el ahorro</li></ul></dd></div>
+</dl>
+</div>
+</div>
+<div class="md-note md-note--hw">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">memory</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Decisiones de diseño</p><h3 class="md-note__title">Decisiones de hardware que emergen del análisis</h3></div>
+<div class="md-note__body">
+<dl class="answer-rows">
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">memory</span>Nodos</dt><dd><strong>4 nodos ESP32</strong>, uno por ambiente</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">router</span>Red</dt><dd><strong>Repetidor WiFi</strong> para extender la cobertura al resto del estudio</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">power</span>Alimentación</dt><dd>Por USB desde un tomacorriente</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">bolt</span>Actuadores</dt><dd><strong>Enchufe inteligente SmartThings</strong> en el circuito de cada split, porque los equipos no tienen conectividad propia</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">dns</span>Backend</dt><dd>En la nube o en una Raspberry Pi</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">dashboard</span>Dashboard</dt><dd>Web responsive, para desktop y mobile</dd></div>
+</dl>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<!-- SÍNTOMAS vs CAUSAS -->
+<div class="md-card concept-card md-card--outlined mb-4">
+<h3 class="concept-title mb-4">Del síntoma a la causa y al componente</h3>
+<div class="impact-matrix">
+<div class="im-header"><div>Síntoma (lo que dice)</div><div>Causa real + variable</div><div>Sensor / solución técnica</div></div>
+<div class="im-row">
+<div class="im-source">"No sé si está bien hasta que alguien se queja"</div>
+<div class="im-finding">No hay medición en tiempo real de temperatura ni humedad</div>
+<div class="im-impact">DHT22 por ambiente → RF01 Dashboard en tiempo real</div>
+</div>
+<div class="im-row">
+<div class="im-source">"La red WiFi no llega a los demás ambientes"</div>
+<div class="im-finding">El router está en la oficina central; los nodos ESP32 no tendrían señal en el resto del estudio</div>
+<div class="im-impact">Repetidor de red WiFi (mesh o access point) → prerequisito de instalación antes de colocar los nodos</div>
+</div>
+<div class="im-row">
+<div class="im-source">"La factura de luz subió mucho"</div>
+<div class="im-finding">Splits viejos sin conectividad, encendidos aunque no haya nadie en el ambiente</div>
+<div class="im-impact">PIR de presencia + enchufe inteligente SmartThings → RF04 Alerta + apagado remoto desde celular Samsung</div>
+</div>
+<div class="im-row">
+<div class="im-source">"La oficina del fondo huele a cerrado"</div>
+<div class="im-finding">CO₂ elevado por falta de ventilación medida objetivamente</div>
+<div class="im-impact">MQ-135 → RF03 Alerta de calidad de aire</div>
+</div>
+<div class="im-row">
+<div class="im-source">"Encienden el split y lo dejan toda la noche"</div>
+<div class="im-finding">Sin detección de presencia, nadie sabe cuándo el local está vacío ni puede actuar desde afuera</div>
+<div class="im-impact">PIR + enchufe SmartThings → RF04 Alerta + control remoto desde la app Samsung SmartThings</div>
+</div>
+</div>
+</div>
+<!-- LÍNEA DE BASE -->
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title mb-4">Línea de base: todos los datos medibles</h3>
+<div class="baseline-grid md-fill-grid md-fill-grid">
+<div class="baseline-card"><div class="bc-label">Quejas de temperatura / semana</div><div class="bc-before">3-4</div><div class="bc-after">→ objetivo: 0-1</div></div>
+<div class="baseline-card"><div class="bc-label">Registro de consumo eléctrico</div><div class="bc-before">Ninguno</div><div class="bc-after">→ objetivo: reporte mensual automático</div></div>
+<div class="baseline-card"><div class="bc-label">Tiempo de respuesta a un problema ambiental</div><div class="bc-before">Horas (cuando alguien avisa)</div><div class="bc-after">→ objetivo: &lt;5 min (alerta automática)</div></div>
+<div class="baseline-card"><div class="bc-label">Comodidad tecnológica de Valeria</div><div class="bc-before">3 / 5</div><div class="bc-warn">→ interfaz clara, sin jerga técnica</div></div>
+<div class="baseline-card bc-hw"><div class="bc-label">Ambientes a monitorear ★HW</div><div class="bc-before bc-before--qual bc-before--hw">4 sectores</div><div class="bc-warn">→ 4 nodos ESP32 mínimo</div></div>
+<div class="baseline-card bc-hw"><div class="bc-label">Conectividad disponible ★HW</div><div class="bc-before bc-before--qual bc-before--hw">Red WiFi parcial (solo oficina central)</div><div class="bc-warn">→ requiere repetidor antes de instalar nodos</div></div>
+<div class="baseline-card bc-hw"><div class="bc-label">Acceso a tomas de corriente ★HW</div><div class="bc-before bc-before--qual bc-before--hw">Todos los ambientes</div><div class="bc-after">→ alimentación USB, sin batería</div></div>
+<div class="baseline-card bc-hw"><div class="bc-label">Servidor 24/7 disponible ★HW</div><div class="bc-before bc-before--qual bc-before--hw">No (opción: cloud)</div><div class="bc-warn">→ backend en servicio cloud o RPi</div></div>
+<div class="baseline-card bc-hw"><div class="bc-label">Conectividad splits ★HW</div><div class="bc-before bc-before--qual bc-before--hw">Sin conectividad propia (equipos viejos)</div><div class="bc-warn">→ enchufe inteligente SmartThings por split</div></div>
+<div class="baseline-card bc-new"><div class="bc-label">Dispositivo principal ★SW</div><div class="bc-before bc-before--qual">PC + celular Samsung</div><div class="bc-warn">→ diseño responsive + integración SmartThings</div></div>
+<div class="baseline-card"><div class="bc-label">Disposición a pagar</div><div class="bc-before t-ok">Sí, si se justifica el ahorro</div><div class="bc-after">→ viable; rango a confirmar en entrevista</div></div>
+</div>
+<div class="md-callout md-callout--success mt-4"><span aria-hidden="true" class="md-icon">lightbulb</span><div class="md-callout__body">★HW = datos obtenidos exclusivamente de los bloques E y F. Sin ellos, el diseño físico del sistema no puede hacerse. ★SW = datos del bloque B y G.</div></div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#entrevista"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#requerimientos"><span>Siguiente<span class="pager-target">: Requerimientos</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="requerimientos" class="case-section" aria-labelledby="requerimientos-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 04 de 06</span><span>El documento técnico</span></p>
+    <h2 id="requerimientos-title" class="section-title">Requerimientos del sistema</h2>
+    <p class="section-desc">En un proyecto de hardware y software, los requerimientos abarcan cinco categorías: funcionales, no funcionales, hardware, software y las limitaciones explícitas de la entrega. Cada uno tiene su lugar en el documento.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">Las cinco categorías</h3>
+<div class="explain-body">
+<p><span class="md-tag md-tag--success">RF</span> <strong>Requerimiento Funcional:</strong> qué hace el sistema. "El nodo debe leer temperatura cada 30 segundos y enviarla al servidor."</p>
+<p><span class="md-tag md-tag--info">RNF</span> <strong>No Funcional:</strong> cómo lo hace. "El nodo debe reconectarse automáticamente si pierde señal de red sin reiniciarse."</p>
+<p><span class="md-tag md-tag--violet">RHW</span> <strong>Hardware:</strong> características físicas. "El nodo debe montarse en pared con doble faz, máximo 10×8×4 cm."</p>
+<p><span class="md-tag md-tag--cyan">ISW</span> <strong>Interfaz de Software:</strong> componentes de software del sistema y cómo se articulan entre sí. "El backend expone una API REST que el dashboard React consume."</p>
+<p><span class="md-tag md-tag--warning">LIM</span> <strong>Limitaciones:</strong> lo que el sistema explícitamente <em>no va a hacer</em> en esta entrega. Define el alcance hacia el usuario y evita expectativas incorrectas.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">¿Dónde va cada uno en el documento?</h3>
+<div class="explain-body">
+<p><span class="md-tag md-tag--success">RF</span> Sección 4.1: Requerimientos funcionales</p>
+<p><span class="md-tag md-tag--violet">RHW</span> Sección 4.3: Interfaces de hardware + diseño 3D</p>
+<p><span class="md-tag md-tag--cyan">ISW</span> Sección 4.4: Interfaces de software</p>
+<p><span class="md-tag md-tag--info">RNF · firmware</span> Sección 3.4.2: Limitaciones de hardware</p>
+<p><span class="md-tag md-tag--info">RNF · conectividad</span> Sección 3.4.6: Protocolos señalados</p>
+<p><span class="md-tag md-tag--info">RNF · interfaz</span> Sección 4.2: Interfaces de usuario</p>
+<p><span class="md-tag md-tag--warning">LIM</span> Sección 2.2: Alcance del sistema</p>
+</div>
+</div>
+<div class="md-note md-note--scope">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">block</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Alcance</p><h3 class="md-note__title">Por qué las limitaciones son tan importantes</h3></div>
+<div class="md-note__body">
+<p>Un usuario que no sabe qué no hace el sistema asume que lo hace todo. Cuando descubre que no, lo vive como una promesa incumplida.</p>
+<p>Documentar las limitaciones no es admitir debilidad del proyecto: es establecer un <strong>contrato claro de alcance</strong> que protege al equipo y genera confianza en el usuario.</p>
+<p class="md-note__tip"><span class="md-icon" aria-hidden="true">lightbulb</span><span>Las limitaciones de esta entrega pueden convertirse en la sección 3.6: Evolución previsible del sistema (funcionalidades para versiones futuras).</span></p>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<div aria-label="Tipos de requerimiento" class="md-tabs req-tabs" role="tablist">
+<button aria-controls="tab-rf" aria-selected="true" class="md-tab" data-tab="rf" id="tabbtn-rf" role="tab" type="button">Funcionales (RF)</button>
+<button aria-controls="tab-rnf" aria-selected="false" class="md-tab" data-tab="rnf" id="tabbtn-rnf" role="tab" tabindex="-1" type="button">No Funcionales (RNF)</button>
+<button aria-controls="tab-rhw" aria-selected="false" class="md-tab" data-tab="rhw" id="tabbtn-rhw" role="tab" tabindex="-1" type="button">Hardware (RHW)</button>
+<button aria-controls="tab-isw" aria-selected="false" class="md-tab" data-tab="isw" id="tabbtn-isw" role="tab" tabindex="-1" type="button">Software (ISW)</button>
+<button aria-controls="tab-lim" aria-selected="false" class="md-tab" data-tab="lim" id="tabbtn-lim" role="tab" tabindex="-1" type="button">Limitaciones</button>
+</div>
+<div aria-labelledby="tabbtn-rf" class="tab-panel active" id="tab-rf" role="tabpanel" tabindex="0">
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Prioridad</th><th scope="col">Origen</th></tr></thead>
+<tbody>
+<tr><td><div class="req-id">RF01</div></td><td><strong>Dashboard en tiempo real por ambiente</strong><div class="req-origin">Muestra temperatura, humedad, CO₂ y luminosidad actuales de cada sector en una pantalla única.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">"No sé si está bien hasta que alguien se queja"</td></tr>
+<tr><td><div class="req-id">RF02</div></td><td><strong>Historial de lecturas con gráfico temporal</strong><div class="req-origin">El usuario puede ver la evolución de cualquier variable en cualquier rango de fechas.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque G: "Quiero número actual + histórico"</td></tr>
+<tr><td><div class="req-id">RF03</div></td><td><strong>Alertas automáticas por umbral</strong><div class="req-origin">Email o notificación push si temperatura, CO₂ o humedad superan los valores configurados.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque D: "Me interesa recibir alertas" + CO₂ en oficina del fondo</td></tr>
+<tr><td><div class="req-id">RF04<span class="md-tag md-tag--violet">HW</span></div></td><td><strong>Alerta de equipo encendido sin ocupación + apagado remoto vía SmartThings</strong><div class="req-origin">Si el PIR detecta que no hay personas y hay consumo activo, se genera una alerta. El usuario puede apagar el equipo remotamente desde la app Samsung SmartThings en su celular, sin necesidad de ir al lugar.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">S2: splits viejos sin conectividad propia → enchufe inteligente SmartThings</td></tr>
+<tr><td><div class="req-id">RF05<span class="md-tag md-tag--violet">HW</span></div></td><td><strong>Reporte mensual de consumo eléctrico por sector</strong></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">"La factura subió mucho" + sensor SCT-013</td></tr>
+<tr><td><div class="req-id">RF06</div></td><td><strong>Dos perfiles de usuario: administradora y empleado</strong><div class="req-origin">Valeria: acceso total. Empleados: solo visualización, sin modificar umbrales.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque D: "Solo yo debería poder cambiar los umbrales"</td></tr>
+<tr><td><div class="req-id">RF07</div></td><td><strong>Configuración de umbrales desde el dashboard</strong></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">Bloque D: "¿quién puede modificar los umbrales?"</td></tr>
+<tr><td><div class="req-id">RF08</div></td><td><strong>Vista resumen para celular (acceso fuera del estudio)</strong></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">Bloque B: "Celular para cuando estoy fuera"</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tabbtn-rnf" class="tab-panel" id="tab-rnf" role="tabpanel" tabindex="0">
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Categoría</th><th scope="col">Origen</th></tr></thead>
+<tbody>
+<tr><td><div class="req-id">RNF01</div></td><td><strong>El nodo ESP32 debe reconectarse automáticamente si pierde la señal de la red WiFi</strong><div class="req-origin">Sin reiniciar ni perder lecturas; reintentar cada 30 segundos.</div></td><td><span class="t-meta t-hw">Firmware</span></td><td class="t-meta">Posibles cortes de corriente → se asume posible pérdida de señal de red</td></tr>
+<tr><td><div class="req-id">RNF02</div></td><td><strong>El sistema debe funcionar con latencia menor a 5 segundos entre lectura y visualización</strong></td><td><span class="t-meta">Rendimiento</span></td><td class="t-meta">RF03: alerta en tiempo real no tiene sentido con demoras de minutos</td></tr>
+<tr><td><div class="req-id">RNF03</div></td><td><strong>El dashboard debe ser accesible desde PC y celular sin instalar ninguna app</strong></td><td><span class="t-meta">Usabilidad</span></td><td class="t-meta">Bloque B: "PC + celular" como dispositivos principales</td></tr>
+<tr><td><div class="req-id">RNF04</div></td><td><strong>Interfaz sin jerga técnica: estado del ambiente en lenguaje natural</strong><div class="req-origin">Ejemplo: "Temperatura OK", "CO₂ elevado: ventile la sala", no valores crudos sin contexto.</div></td><td><span class="t-meta">Usabilidad / HCI</span></td><td class="t-meta">Bloque B: comodidad tecnológica 3/5</td></tr>
+<tr><td><div class="req-id">RNF05</div></td><td><strong>Protocolo de comunicación: MQTT entre nodo y servidor</strong></td><td><span class="t-meta t-hw">Protocolos</span></td><td class="t-meta">Sección 3.4.6 del documento: MQTT es el estándar para IoT de bajo consumo</td></tr>
+<tr><td><div class="req-id">RNF06</div></td><td><strong>Los datos deben almacenarse con fecha, hora y sector de origen</strong></td><td><span class="t-meta">Datos</span></td><td class="t-meta">RF02: historial temporal requiere timestamp en cada lectura</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tabbtn-rhw" class="tab-panel" id="tab-rhw" role="tabpanel" tabindex="0">
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Prioridad</th><th scope="col">Origen</th></tr></thead>
+<tbody>
+<tr><td><div class="req-id">RHW01</div></td><td><strong>El nodo debe ser compacto y montable en pared con doble faz o tornillo</strong><div class="req-origin">Dimensiones máximas aprox. 10×8×4 cm. Sin cables visibles colgando.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque F: "el estudio es de atención a clientes, el aspecto importa"</td></tr>
+<tr><td><div class="req-id">RHW02</div></td><td><strong>Alimentación por cable USB-C desde tomacorriente: sin batería</strong><div class="req-origin">Hay toma disponible en todos los ambientes. Evita recarga periódica.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque F: "Hay tomacorrientes en todos los ambientes"</td></tr>
+<tr><td><div class="req-id">RHW03</div></td><td><strong>El sensor de temperatura debe ubicarse lejos de fuentes de calor artificial</strong><div class="req-origin">Mínimo 50 cm de impresoras, y alejado de ventanas con sol directo.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque E: "hay impresoras láser en recepción y en la sala de reuniones"</td></tr>
+<tr><td><div class="req-id">RHW04</div></td><td><strong>El diseño 3D del nodo debe incluir tapa con ventilación para el sensor MQ-135</strong><div class="req-origin">El sensor de CO₂ necesita contacto con el aire. La carcasa no puede ser hermética.</div></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">Restricción técnica del sensor MQ-135: sección 4.3.1</td></tr>
+<tr><td><div class="req-id">RHW05</div></td><td><strong>El nodo debe incluir LED de estado visible (verde: OK / rojo: error)</strong></td><td><span class="md-tag md-tag--success"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_down</span>Baja</span></td><td class="t-meta">HCI: Valeria o un empleado debe poder saber si el nodo funciona sin abrir el dashboard</td></tr>
+<tr><td><div class="req-id">RHW06</div></td><td><strong>Instalación de repetidor de red WiFi antes del despliegue de los nodos</strong><div class="req-origin">La red WiFi actual solo cubre la oficina central (donde está el router). Los demás ambientes no tienen señal suficiente para que los ESP32 se conecten. El repetidor (access point o mesh) es un prerequisito de infraestructura que debe resolverse en la etapa de instalación.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque B: "La red WiFi no llega a los demás ambientes": Claro Fibra 600 MB con router en oficina central</td></tr>
+<tr><td><div class="req-id">RHW07</div></td><td><strong>Enchufe inteligente compatible con SmartThings en el circuito de cada split</strong><div class="req-origin">Los equipos de climatización son viejos y no tienen conectividad propia. El enchufe inteligente (por ejemplo: Samsung SmartThings Plug o compatible Zigbee/Z-Wave) se incorpora entre el tomacorriente y el split, permitiendo a Valeria y empleados apagarlo remotamente desde la app SmartThings en sus celulares Samsung.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">S2: splits sin conectividad propia + Valeria y empleados usan Samsung con SmartThings</td></tr>
+</tbody>
+</table>
+</div>
+<div class="md-callout md-callout--hw mt-4"><span aria-hidden="true" class="md-icon">memory</span><div class="md-callout__body">Los RHW condicionan directamente el diseño 3D del nodo (sección 4.3.1 del documento). El equipo debe modelarlo en Tinkercad o Fusion 360 antes de fabricarlo.</div></div>
+</div>
+<!-- TAB ISW -->
+<div aria-labelledby="tabbtn-isw" class="tab-panel" id="tab-isw" role="tabpanel" tabindex="0">
+<div class="md-callout md-callout--info mb-4"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Las Interfaces de Software describen los <strong>componentes de software del sistema y cómo se comunican entre sí</strong>. No es lo mismo que los RNF (que hablan de rendimiento y protocolos) ni que los RF (que hablan de funcionalidades). Corresponden a la sección 4.4 del documento.</div></div>
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Componente</th><th scope="col">Tecnología / Stack</th><th scope="col">Rol en el sistema</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="req-id">ISW01</div></td>
+<td><strong>Firmware del nodo</strong><div class="req-origin">Software que corre en cada ESP32. Responsable de leer los sensores, gestionar la conexión de red y publicar datos.</div></td>
+<td class="t-body-sm">C++ / Arduino Framework<br/><span class="t-muted">Bibliotecas: DHT, PubSubClient (MQTT), ArduinoJSON, WiFiManager</span></td>
+<td class="t-body-sm">Capa de adquisición de datos. Lee sensores cada intervalo configurado y publica en el topic MQTT correspondiente al ambiente.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW02</div></td>
+<td><strong>Broker MQTT</strong><div class="req-origin">Intermediario de mensajería entre los nodos ESP32 y el backend. Recibe publicaciones de los nodos y las distribuye a los suscriptores.</div></td>
+<td class="t-body-sm">Mosquitto (Eclipse)<br/><span class="t-muted">Protocolo MQTT 3.1.1 · Puerto 1883 (o 8883 con TLS)</span></td>
+<td class="t-body-sm">Desacopla los nodos del backend. Si el backend cae temporalmente, los mensajes se pueden retener. Se puede alojar en la misma instancia cloud que el backend.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW03</div></td>
+<td><strong>Backend / API REST</strong><div class="req-origin">Servidor que suscribe al broker MQTT, persiste las lecturas en la base de datos, y expone los datos al dashboard a través de una API REST.</div></td>
+<td class="t-body-sm">Node.js + Express<br/><span class="t-muted">ORM/Query: Prisma o pg directo · Autenticación: JWT</span></td>
+<td class="t-body-sm">Capa de lógica de negocio. Evalúa si una lectura supera un umbral y dispara alertas. Expone endpoints GET/POST para el dashboard y futuros clientes.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW04</div></td>
+<td><strong>Base de datos</strong><div class="req-origin">Almacena las lecturas de los sensores con marca temporal, el sector de origen, los umbrales configurados y los usuarios del sistema.</div></td>
+<td class="t-body-sm">PostgreSQL (datos relacionales)<br/><span class="t-muted">Opcional: TimescaleDB (extensión para series temporales) si el volumen de lecturas es alto</span></td>
+<td class="t-body-sm">Persistencia central del sistema. El historial de lecturas (RF02) y los reportes de consumo (RF05) dependen directamente de la integridad de esta capa.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW05</div></td>
+<td><strong>Dashboard web (Frontend)</strong><div class="req-origin">Interfaz gráfica que consume la API REST del backend. Muestra datos en tiempo real, historial, alertas activas y configuración de umbrales.</div></td>
+<td class="t-body-sm">React + Vite<br/><span class="t-muted">Gráficos: Recharts o Chart.js · Estilos: Tailwind CSS · Responsive (desktop + mobile)</span></td>
+<td class="t-body-sm">Capa de presentación. Es el único punto de contacto de Valeria y los empleados con el sistema. Diseñada en Figma antes de programarse (sección 4.2.1).</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW06</div></td>
+<td><strong>Integración Samsung SmartThings</strong><div class="req-origin">El backend se conecta a la API de Samsung SmartThings para enviar comandos de encendido/apagado a los enchufes inteligentes cuando el sistema detecta una anomalía.</div></td>
+<td class="t-body-sm">SmartThings REST API (Samsung)<br/><span class="t-muted">Autenticación: OAuth 2.0 · Endpoint: api.smartthings.com/v1/devices/{id}/commands</span></td>
+<td class="t-body-sm">Permite que el sistema no solo detecte que un split está encendido sin nadie, sino que lo apague automáticamente o le avise a Valeria para que lo haga desde su celular.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW07</div></td>
+<td><strong>Servicio de alertas</strong><div class="req-origin">Módulo del backend que evalúa las lecturas contra los umbrales configurados y dispara notificaciones al canal definido por el usuario administrador.</div></td>
+<td class="t-body-sm">Nodemailer (email) y/o OneSignal (push)<br/><span class="t-muted">Canal a confirmar en entrevista: Valeria mencionó preferir notificaciones en el celular</span></td>
+<td class="t-body-sm">Implementa RF03. No requiere que Valeria tenga el dashboard abierto para recibir alertas. Se ejecuta como proceso background en el servidor.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="md-callout md-callout--info mt-4"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body"><strong>Arquitectura resumida del flujo de datos:</strong> Sensor → ESP32 (ISW01) → Broker MQTT (ISW02) → Backend Node.js (ISW03) → PostgreSQL (ISW04) → API REST → Dashboard React (ISW05). Las alertas (ISW07) y los comandos SmartThings (ISW06) son flujos paralelos que el backend dispara según condiciones.</div></div>
+</div>
+<!-- TAB LIMITACIONES -->
+<div aria-labelledby="tabbtn-lim" class="tab-panel" id="tab-lim" role="tabpanel" tabindex="0">
+<div class="md-callout md-callout--warning mb-4"><span aria-hidden="true" class="md-icon">warning</span><div class="md-callout__body">Las limitaciones definen el <strong>alcance explícito de la entrega</strong>. No son excusas ni debilidades del proyecto: son un contrato de honestidad con el usuario. Todo lo que figure aquí puede convertirse en una versión futura del sistema (sección 3.6 del documento).</div></div>
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Qué NO hace el sistema en esta entrega</th><th scope="col">Por qué</th><th scope="col">¿Versión futura?</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="req-id t-lim">LIM01</div></td>
+<td><strong>No controla los splits automáticamente sin intervención humana</strong><div class="req-origin">El sistema detecta que un ambiente está vacío y el split encendido, y alerta a Valeria. Ella decide si lo apaga desde SmartThings. El apagado automático sin confirmación no está incluido en esta versión.</div></td>
+<td class="t-body-sm">Un apagado automático incorrecto (por ejemplo, si el PIR falla y no detecta a alguien que está quieto) puede generar problemas graves. Se necesita validación en campo antes de automatizar esta acción.</td>
+<td class="t-body-sm t-ok">Sí: v2 puede incluir reglas de apagado automático con confirmación configurable y período de gracia.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM02</div></td>
+<td><strong>No gestiona el sistema de ventilación ni abre/cierra ventanas</strong><div class="req-origin">El sensor MQ-135 detecta CO₂ elevado y lanza una alerta. El equipo no controla ningún actuador de ventilación en esta entrega.</div></td>
+<td class="t-body-sm">La oficina no cuenta con un sistema de ventilación motorizado. Instalar actuadores requeriría una obra adicional fuera del alcance del proyecto.</td>
+<td class="t-body-sm t-ok">Sí: v2 podría integrar un extractor de techo inteligente compatible con SmartThings si el estudio lo instala.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM03</div></td>
+<td><strong>No incluye acceso a los datos desde fuera de la red local sin configurar el backend en la nube</strong><div class="req-origin">Si el equipo decide alojar el backend en una Raspberry Pi local en lugar de un servicio cloud, el dashboard solo será accesible dentro del estudio. El acceso remoto desde el celular de Valeria requiere una solución cloud.</div></td>
+<td class="t-body-sm">El costo de un servicio cloud (AWS, Railway, Render, etc.) es parte de la oferta económica. Si el presupuesto no lo permite, el sistema funciona solo en red local. Es una decisión que debe tomarse con Valeria.</td>
+<td class="t-body-sm t-ok">Sí: migración a cloud es un upgrade directo sin cambios en el código.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM04</div></td>
+<td><strong>No incluye aplicación móvil nativa (iOS o Android)</strong><div class="req-origin">El acceso desde el celular se hace a través del navegador web del celular, no de una app descargada desde la tienda.</div></td>
+<td class="t-body-sm">Desarrollar una app nativa duplica el tiempo de desarrollo y requiere cuentas de desarrollador en App Store / Play Store. El dashboard web responsive es funcionalmente equivalente para el uso de Valeria.</td>
+<td class="t-body-sm t-ok">Sí: v3 podría publicarse como PWA (Progressive Web App) que se instala en el celular sin tienda.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM05</div></td>
+<td><strong>No mide la calidad del aire con precisión de laboratorio</strong><div class="req-origin">El sensor MQ-135 es un sensor de bajo costo que detecta tendencias de CO₂ y gases, pero no es un instrumento calibrado. Los valores son orientativos, no certificados.</div></td>
+<td class="t-body-sm">Para un estudio contable el objetivo es detectar cuándo el ambiente se deteriora, no medir con precisión analítica. Si se requiriera certificación, sería necesario un sensor industrial de otro orden de precio.</td>
+<td class="t-body-sm t-ok">Sí: v2 puede incorporar sensor SCD40 (CO₂ real, NDIR) para mayor precisión si el usuario lo requiere.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM06</div></td>
+<td><strong>No incluye mantenimiento del hardware post-entrega</strong><div class="req-origin">El proyecto contempla la instalación, puesta en marcha y documentación. El mantenimiento correctivo de los nodos (reemplazo de sensor dañado, actualización de firmware) no está incluido en el alcance de esta entrega.</div></td>
+<td class="t-body-sm">El alcance del proyecto es académico. Un contrato de mantenimiento requeriría negociación separada si el proyecto se comercializa.</td>
+<td class="t-body-sm t-ok">Sí: puede formalizarse como acuerdo de soporte técnico anual.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM07</div></td>
+<td><strong>No integra con el sistema de facturación ni con el software de gestión contable del estudio</strong><div class="req-origin">SensorOffice es un sistema de monitoreo ambiental independiente. No se conecta a ningún software contable, ERP ni sistema interno del estudio.</div></td>
+<td class="t-body-sm">No fue solicitado por Valeria y está fuera del alcance funcional del proyecto.</td>
+<td class="t-body-sm">No aplica.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="md-callout md-callout--warning mt-4"><span aria-hidden="true" class="md-icon">warning</span><div class="md-callout__body"><strong>Para la presentación con Valeria:</strong> esta tabla debe mostrarse y discutirse explícitamente en la reunión de validación del prototipo. Valeria debe firmar el contrato (sección 8 del documento) habiendo leído las limitaciones. Si alguna limitación no le parece aceptable, se convierte en un requerimiento nuevo y debe evaluarse el impacto en el GANTT y la oferta económica.</div></div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#analisis"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#okrs"><span>Siguiente<span class="pager-target">: OKRs</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="okrs" class="case-section" aria-labelledby="okrs-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 05 de 06</span><span>Metas medibles</span></p>
+    <h2 id="okrs-title" class="section-title">OKRs del proyecto</h2>
+    <p class="section-desc">Los OKRs de este proyecto tienen una dimensión extra: medir el impacto en el mundo físico. No solo "cuántos usuarios tiene el sistema" sino "cuánto bajó el consumo eléctrico".</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">OKR en hardware: medir el mundo real</h3>
+<div class="explain-body">
+<p>Un proyecto de software mide su éxito con métricas digitales: tiempo de respuesta, usuarios activos, errores en producción. Un proyecto con hardware debe medir también el impacto en el mundo físico.</p>
+<p>En este caso: ¿cuánto bajaron las quejas de temperatura? ¿Cuánto bajó la factura de luz? ¿El CO₂ se detecta antes de que alguien lo note?</p>
+<p>Esas métricas físicas son el KR más valioso de este tipo de proyecto.</p>
+</div>
+</div>
+<div class="md-note md-note--key">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">flag</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Para la defensa</p><h3 class="md-note__title">Los OKRs y la defensa del proyecto</h3></div>
+<div class="md-note__body">
+<p>En la presentación final (E06), el equipo debe mostrar datos reales de la línea de base comparados con los KR alcanzados. No alcanza con que el sistema funcione: tiene que demostrar que el problema de Valeria se resolvió.</p>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<!-- OBJ 1 -->
+<div class="okr-group">
+<div class="okr-obj">
+<div class="okr-obj-label">Objetivo 1: Impacto en el usuario</div>
+<div class="okr-obj-text">Eliminar la detección tardía de problemas ambientales en el estudio</div>
+</div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR1</div><div class="okr-kr-text">Reducir las quejas de temperatura de 3-4 por semana a máximo 1 en el primer mes de uso del sistema</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR2</div><div class="okr-kr-text">El tiempo de detección de un problema ambiental pasa de "horas (cuando alguien avisa)" a menos de 5 minutos (alerta automática)</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR3</div><div class="okr-kr-text">El 100% de los eventos de CO₂ elevado en la oficina del fondo son detectados por el sistema antes de que algún empleado lo reporte</div></div>
+</div>
+</div>
+<!-- OBJ 2 HW -->
+<div class="okr-group hw-group">
+<div class="okr-obj">
+<div class="okr-obj-label">Objetivo 2: Hardware en producción</div>
+<div class="okr-obj-text">Tener los 4 nodos, el repetidor de red y los enchufes SmartThings instalados y funcionando de forma confiable</div>
+</div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR1</div><div class="okr-kr-text">Los 4 nodos operan sin interrupciones por más de 72 horas consecutivas en la prueba de campo</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR2</div><div class="okr-kr-text">La pérdida de lecturas por problemas de red es menor al 2% del total de muestras esperadas, gracias al repetidor de red WiFi instalado</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR3</div><div class="okr-kr-text">Valeria puede identificar visualmente el estado de cada nodo (LED) sin abrir el dashboard</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR4</div><div class="okr-kr-text">Al menos 1 enchufe inteligente SmartThings queda operativo y Valeria puede apagar un split desde su celular Samsung en menos de 10 segundos</div></div>
+</div>
+</div>
+<!-- OBJ 3 -->
+<div class="okr-group">
+<div class="okr-obj">
+<div class="okr-obj-label">Objetivo 3: Impacto económico medible</div>
+<div class="okr-obj-text">Demostrar reducción de consumo eléctrico con datos del sistema</div>
+</div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR1</div><div class="okr-kr-text">El reporte de consumo mensual muestra datos por sector en el primer mes de operación</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR2</div><div class="okr-kr-text">Se detectan al menos 3 eventos de "equipo encendido sin ocupación" en el primer mes, que Valeria hubiera pasado por alto sin el sistema</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR3</div><div class="okr-kr-text">Valeria puede comparar el consumo del mes con sistema vs el mes anterior y cuantificar el ahorro</div></div>
+</div>
+</div>
+<!-- OBJ 4 -->
+<div class="okr-group">
+<div class="okr-obj">
+<div class="okr-obj-label">Objetivo 4: Validación y escalabilidad</div>
+<div class="okr-obj-text">Demostrar que el sistema es replicable en otros espacios similares</div>
+</div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR1</div><div class="okr-kr-text">Agregar un 5to nodo en un ambiente nuevo tarda menos de 30 minutos (sin modificar el software)</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR2</div><div class="okr-kr-text">El costo de materiales por nodo adicional es menor a $25.000</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR3</div><div class="okr-kr-text">Al menos 2 contactos de Valeria en el rubro expresan interés en el sistema después de ver la demo</div></div>
+</div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#requerimientos"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#perfiles"><span>Siguiente<span class="pager-target">: Perfiles</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="perfiles" class="case-section" aria-labelledby="perfiles-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 06 de 06</span><span>Quiénes usan el sistema</span></p>
+    <h2 id="perfiles-title" class="section-title">Perfiles de usuario</h2>
+    <p class="section-desc">En este proyecto hay tres perfiles: la administradora (cliente principal), los empleados (usuarios frecuentes) y el técnico instalador (usuario interno del equipo).</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">El tercer perfil: el instalador</h3>
+<div class="explain-body">
+<p>En proyectos de hardware existe un perfil que los proyectos de software no tienen: la persona que instala y configura el dispositivo en el campo.</p>
+<p>En este caso, ese perfil es uno o dos integrantes del equipo de 7mo. Sus necesidades condicionan cómo se diseña el proceso de configuración del nodo: ¿necesita una app para configurar la red WiFi? ¿Un portal web de setup? ¿Configuración por Bluetooth?</p>
+<p>Si no se diseña bien la experiencia del instalador, cada nodo puede tardar horas en configurar en el campo.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined mt-4">
+<h3 class="concept-title">Próximos pasos antes de construir</h3>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-circle">1</div>
+<div class="step-body"><div class="step-title">Primera entrevista con Valeria (general)</div><div class="step-desc">Presentar el equipo, entender el contexto del estudio, detectar los síntomas a grandes rasgos. Bloques A, B y C. Sin preguntas técnicas todavía. Duración estimada: 30 minutos.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">2</div>
+<div class="step-body"><div class="step-title">Segunda entrevista con Valeria (específica)</div><div class="step-desc">Con el contexto de la primera, profundizar en el problema, relevar el entorno físico y las restricciones de instalación. Bloques D, E, F y G. Confirmar la situación de la red WiFi, los splits y el uso de SmartThings. Duración estimada: 55 minutos.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">3</div>
+<div class="step-body"><div class="step-title">Visita técnica al estudio (relevamiento de planta)</div><div class="step-desc">Fotografiar cada ambiente, medir distancias, comprobar cobertura de red WiFi con un medidor de señal, marcar en un plano dónde van los nodos y dónde se instalará el repetidor. Obligatorio antes de definir el hardware final.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">4</div>
+<div class="step-body"><div class="step-title">Prototipo de nodo en protoboard + prueba de enchufe SmartThings</div><div class="step-desc">Probar el circuito completo (ESP32 + sensores + MQTT) y verificar que el enchufe inteligente se integra correctamente con la app SmartThings en un celular Samsung. Confirmar lecturas correctas antes del diseño 3D.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">5</div>
+<div class="step-body"><div class="step-title">Diseño 3D de la carcasa en Tinkercad o Fusion 360</div><div class="step-desc">Cumpliendo RHW01 (tamaño), RHW04 (ventilación MQ-135) y RHW06 (ubicación respecto al repetidor). Incluir imágenes en la sección 4.3.1 del documento.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">6</div>
+<div class="step-body"><div class="step-title">Mockup del dashboard en Figma</div><div class="step-desc">Responsive (desktop 1440px + mobile 390px). Vista resumen en home + detalle por ambiente + sección de alertas + acceso rápido al control SmartThings cuando hay una alerta de ocupación.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">7</div>
+<div class="step-body"><div class="step-title">Volver con Valeria a validar prototipo y plano</div><div class="step-desc">Mostrar el nodo físico, la prueba del enchufe SmartThings y el mockup digital. Registrar feedback como hito en el control de cambios antes de empezar a soldar o a programar la versión final.</div></div>
+</div>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<div class="profiles-grid md-fill-grid md-fill-grid">
+<!-- Valeria -->
+<div class="profile-card">
+<div class="pc-header admin">
+<div class="pc-avatar">VG</div>
+<div>
+<div class="pc-name">Valeria Gómez</div>
+<div class="pc-sub">Administradora: acceso total</div>
+</div>
+</div>
+<div class="pc-body">
+<div class="pc-row"><div class="pc-k">Rol en sistema</div><div class="pc-v">Admin</div></div>
+<div class="pc-row"><div class="pc-k">Dispositivo</div><div class="pc-v">PC (trabajo) + celular Samsung (fuera)</div></div>
+<div class="pc-row"><div class="pc-k">App SmartThings</div><div class="pc-v ok">Instalada: usa para control remoto de splits</div></div>
+<div class="pc-row"><div class="pc-k">Frecuencia de uso</div><div class="pc-v">Diaria (mañana)</div></div>
+<div class="pc-row"><div class="pc-k">Comodidad tech.</div><div class="pc-v warn">3 / 5</div></div>
+<div class="pc-row"><div class="pc-k">Acciones permitidas</div><div class="pc-v ok">Todo: umbrales, reportes, usuarios</div></div>
+<div class="pc-row"><div class="pc-k">Restricción HCI</div><div class="pc-v warn">Lenguaje natural, sin jerga</div></div>
+</div>
+</div>
+<!-- Empleados -->
+<div class="profile-card">
+<div class="pc-header empleado">
+<div class="pc-avatar">EE</div>
+<div>
+<div class="pc-name">Empleados del estudio</div>
+<div class="pc-sub">8 personas: solo visualización</div>
+</div>
+</div>
+<div class="pc-body">
+<div class="pc-row"><div class="pc-k">Rol en sistema</div><div class="pc-v">Visor</div></div>
+<div class="pc-row"><div class="pc-k">Dispositivo</div><div class="pc-v">PC de cada puesto</div></div>
+<div class="pc-row"><div class="pc-k">Frecuencia de uso</div><div class="pc-v">Cuando se sienten incómodos</div></div>
+<div class="pc-row"><div class="pc-k">Comodidad tech.</div><div class="pc-v">Variable: a relevar</div></div>
+<div class="pc-row"><div class="pc-k">Acciones permitidas</div><div class="pc-v">Solo ver datos actuales e historial</div></div>
+<div class="pc-row"><div class="pc-k">Perfil pendiente</div><div class="pc-v warn">Entrevistar a al menos 2 empleados</div></div>
+</div>
+</div>
+<!-- Técnico instalador -->
+<div class="profile-card span-all">
+<div class="pc-header tecnico">
+<div class="pc-avatar">TI</div>
+<div>
+<div class="pc-name">Técnico instalador</div>
+<div class="pc-sub">Integrante del equipo de 7mo: perfil exclusivo de proyectos con hardware</div>
+</div>
+</div>
+<div class="pc-body">
+<div class="pc-grid-2 md-fill-grid md-fill-grid">
+<div class="pc-row"><div class="pc-k">Quién es</div><div class="pc-v">1-2 integrantes del equipo de proyecto</div></div>
+<div class="pc-row"><div class="pc-k">Cuándo actúa</div><div class="pc-v">En la instalación + cuando hay falla de nodo</div></div>
+<div class="pc-row"><div class="pc-k">Herramienta de config.</div><div class="pc-v">Portal web de setup (acceso por red local)</div></div>
+<div class="pc-row"><div class="pc-k">Necesidad principal</div><div class="pc-v">Configurar el nombre y clave de la red WiFi en el nodo, y el nombre del ambiente, sin reprogramar el ESP32</div></div>
+<div class="pc-row span-all"><div class="pc-k">Restricción clave</div><div class="pc-v warn">El proceso de instalación de un nodo nuevo no puede tardar más de 20 minutos: define el RF de configuración del instalador</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-callout md-callout--neutral mt-4"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Los empleados aún no fueron entrevistados. Su perfil está incompleto hasta hacer al menos 2 entrevistas cortas (15 min) para verificar nivel tecnológico y restricciones de accesibilidad. Esto es un KR de Objetivo 1.</div></div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#okrs"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="../"><span>Ir al caso 01</span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+      </main>
+
+<aside class="outline-rail" aria-labelledby="outline-title">
+  <div class="md-card md-card--outlined outline-card">
+    <div class="outline-head">
+      <div class="outline-head__row">
+        <h2 id="outline-title" class="card-title">Recorrido del caso</h2>
+        <button type="button" class="md-icon-button outline-toggle" id="outline-toggle" aria-expanded="true" aria-label="Plegar el recorrido del caso"><span class="md-icon icon-collapse" aria-hidden="true">right_panel_close</span><span class="md-icon icon-expand" aria-hidden="true">right_panel_open</span></button>
+      </div>
+      <p class="card-sub" id="outline-count" aria-live="polite">0 de 6 secciones recorridas</p>
+      <div class="md-linear-progress" role="progressbar" aria-labelledby="outline-count" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="outline-progress"><span class="md-linear-progress__bar" id="outline-bar"></span></div>
+    </div>
+    <ol class="md-list outline-list">
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#caso" data-section="caso">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">person_search</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">El usuario real</span><span class="md-list-item__supporting">01 · Lectura</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#entrevista" data-section="entrevista">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">assignment</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Las entrevistas</span><span class="md-list-item__supporting">02 · Formulario interactivo</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#analisis" data-section="analisis">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">analytics</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Análisis de resultados</span><span class="md-list-item__supporting">03 · Síntomas, causas y línea de base</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#requerimientos" data-section="requerimientos">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">checklist</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Requerimientos</span><span class="md-list-item__supporting">04 · RF, RNF, RHW, ISW y limitaciones</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#okrs" data-section="okrs">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">flag</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">OKRs del proyecto</span><span class="md-list-item__supporting">05 · Objetivos y Key Results</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#perfiles" data-section="perfiles">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">group</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Perfiles de usuario</span><span class="md-list-item__supporting">06 · Fichas y próximos pasos</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+    </ol>
+  </div>
+</aside>
+    </div>
+  </div>
+</div>
+<script src="../assets/js/script.js"></script>
+</body>
+</html>

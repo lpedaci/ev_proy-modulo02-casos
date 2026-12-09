@@ -37,13 +37,18 @@ El objetivo pedagógico central es demostrar que **la investigación con el usua
 
 ```
 caso-roberto/
-├── index.html              ← Documento principal (HTML semántico)
+├── index.html              ← Caso 01: Ferretería El Tornillo (software)
+├── caso02/
+│   └── index.html          ← Caso 02: Estudio Contable Gómez (hardware + software)
 ├── README.md               ← Este archivo
+├── design-system/
+│   ├── evp-material.css    ← Sistema de diseño (Material 3): tokens y componentes reutilizables
+│   └── DESIGN-SYSTEM.md    ← Documentación del sistema para usar en otros casos y en la landing
 └── assets/
     ├── css/
-    │   └── style.css       ← Estilos completos (variables, layout, componentes, responsive)
+    │   └── style.css       ← Layout y componentes de las páginas de caso (solo usa tokens del sistema)
     └── js/
-        └── script.js       ← Interactividad (acordeones, tabs, progreso del formulario, TOC, nav)
+        └── script.js       ← Tema, drawer, recorrido del caso, riel plegable, formulario, tabs y tablas
 ```
 
 ---
@@ -55,7 +60,8 @@ caso-roberto/
 | **HTML5 semántico** | Estructura del documento |
 | **CSS3 con custom properties** | Sistema de diseño basado en variables, layout con Grid y Flexbox |
 | **JavaScript vanilla (ES6+)** | Interactividad sin dependencias externas |
-| [**DM Sans**](https://fonts.google.com/specimen/DM+Sans) (Google Fonts) | Tipografía principal |
+| **Material Design 3** ([design-system/DESIGN-SYSTEM.md](design-system/DESIGN-SYSTEM.md)) | Sistema de diseño: tokens de color generados con material-color-utilities, componentes en CSS puro |
+| [**Roboto Flex**](https://fonts.google.com/specimen/Roboto+Flex) · **Roboto Mono** · **Material Symbols Rounded** | Tipografía e íconos de Material |
 | **Intersection Observer API** | Navegación activa y TOC dinámico |
 
 > No se usa ningún framework ni librería externa. El proyecto es 100% estático y no requiere build step.
@@ -67,8 +73,13 @@ caso-roberto/
 - **Formulario de entrevista**: 28 preguntas agrupadas en 8 bloques colapsables con barra de progreso en tiempo real
 - **Tabs de requerimientos**: Alternancia entre RF, RNF, ISW y Limitaciones sin recarga
 - **Navegación activa**: El link del nav y la píldora del TOC se resaltan según la sección visible
-- **Menú mobile**: Hamburguesa con overlay fullscreen para pantallas pequeñas
-- **Animaciones de entrada**: Fade + translate en el hero con delays escalonados
+- **Modo claro / oscuro**: respeta la preferencia del sistema y recuerda la elección del usuario
+- **Layout tipo plataforma de cursos**: drawer del curso, barra superior con miga de pan y riel con el recorrido del caso (en tablet y mobile, tabs de secciones fijas)
+- **Recorrido del caso**: marca las secciones recorridas y lo recuerda entre visitas
+- **Paginador por sección**: acción secundaria a la izquierda (Anterior) y primaria a la derecha (Siguiente)
+- **Objetivos de aprendizaje** enlazados a cada sección desde el inicio
+- **Tablas responsivas**: en mobile se convierten en tarjetas con etiquetas
+- **Accesibilidad**: skip link, foco visible, acordeones y tabs con ARIA y teclado, contraste WCAG AA en ambos modos, estados que no dependen solo del color, `prefers-reduced-motion`
 
 ---
 

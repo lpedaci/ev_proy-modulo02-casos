@@ -3,1002 +3,1063 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Evaluación de Proyectos — Caso de uso: Ferretería El Tornillo</title>
+<title>Caso 01: Ferretería El Tornillo · Evaluación de Proyectos</title>
+<meta name="description" content="Caso de uso completo para Evaluación de Proyectos: entrevista de relevamiento, análisis, requerimientos RF/RNF, OKRs y perfiles de usuario.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8ff">
+<script>
+  /* Tema antes del primer pintado: elección guardada o preferencia del sistema */
+  (function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('evp-rail')==='collapsed'){document.documentElement.setAttribute('data-rail','collapsed');}}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Roboto+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=analytics,apartment,arrow_back,arrow_forward,arrow_upward,assignment,block,change_history,check_circle,checklist,chevron_right,close,code,dark_mode,description,devices,diamond,drag_handle,expand_more,filter_alt,flag,forum,group,home,info,key,keyboard_double_arrow_down,keyboard_double_arrow_up,light_mode,lightbulb,menu,menu_book,new_releases,open_in_new,pending,person_search,radio_button_unchecked,right_panel_close,right_panel_open,school,search,slideshow,storefront,task_alt,timeline,visibility,warning&display=block">
+<link rel="stylesheet" href="design-system/evp-material.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<a class="md-skip-link" href="#main">Saltar al contenido</a>
+<div class="app-shell">
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <div class="nav-logo">Evaluación de <span>Proyectos</span></div>
-    <div class="nav-links">
-      <a href="#caso" class="act">Caso de uso</a>
-      <a href="#entrevista">Entrevista</a>
-      <a href="#analisis">Análisis</a>
-      <a href="#requerimientos">Requerimientos</a>
-      <a href="#okrs">OKRs</a>
-      <a href="#perfiles">Perfiles</a>
+<aside class="md-navigation-drawer app-drawer" id="app-drawer" aria-label="Navegación del curso">
+  <div class="drawer-header">
+    <span class="drawer-logo" aria-hidden="true">EP</span>
+    <div class="drawer-brand">
+      <p class="drawer-brand__title">Evaluación de Proyectos</p>
+      <p class="drawer-brand__sub">7mo Informática 2026</p>
     </div>
-    <a href="https://lpedaci.github.io/ev_proy-landing-casos/" target="_blank" rel="noopener" class="nav-landing-btn">← Todos los casos</a>
-    <div class="nav-burger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
+    <button type="button" class="md-icon-button drawer-close" id="drawer-close" aria-label="Cerrar menú"><span class="md-icon" aria-hidden="true">close</span></button>
   </div>
+  <nav class="drawer-nav" aria-label="Casos y recursos">
+    <p class="md-nav-headline" id="nav-casos">Casos de uso</p>
+    <ul aria-labelledby="nav-casos">
+      <li><a class="md-nav-item" href="./" aria-current="page"><span class="md-icon" aria-hidden="true">storefront</span><span class="md-nav-item__label">Caso 01: Ferretería El Tornillo</span></a></li>
+      <li><a class="md-nav-item" href="caso02/"><span class="md-icon" aria-hidden="true">apartment</span><span class="md-nav-item__label">Caso 02: Estudio Contable Gómez</span></a></li>
+    </ul>
+    <hr class="md-divider">
+    <p class="md-nav-headline" id="nav-recursos">Recursos</p>
+    <ul aria-labelledby="nav-recursos">
+      <li><a class="md-nav-item" href="https://lpedaci.github.io/ev_proy-landing-casos/"><span class="md-icon" aria-hidden="true">home</span><span class="md-nav-item__label">Todos los casos</span></a></li>
+      <li><a class="md-nav-item" href="https://lpedaci.github.io/ev_proy-modulo02-caso01-slides/" target="_blank" rel="noopener"><span class="md-icon" aria-hidden="true">slideshow</span><span class="md-nav-item__label">Presentación del caso</span><span class="md-icon md-icon--sm" aria-hidden="true">open_in_new</span><span class="md-visually-hidden"> (se abre en una pestaña nueva)</span></a></li>
+      <li><a class="md-nav-item" href="https://lpedaci.github.io/ev_proy-modulo03-documentacion/"><span class="md-icon" aria-hidden="true">description</span><span class="md-nav-item__label">Ejemplo de documentación</span></a></li>
+    </ul>
+  </nav>
+  <div class="drawer-footer">
+    <p class="drawer-author">Prof. Pedaci, Lourdes</p>
+    <a class="md-icon-button drawer-linkedin" href="https://www.linkedin.com/in/lourdes-pedaci" target="_blank" rel="noopener" aria-label="LinkedIn de Lourdes Pedaci (se abre en una pestaña nueva)" title="LinkedIn"><svg class="md-brand-icon" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+  </div>
+</aside>
+<div class="md-scrim app-scrim" id="app-scrim" hidden></div>
+  <div class="app-main">
+
+<header class="md-top-app-bar app-top-bar" id="app-top-bar">
+  <button type="button" class="md-icon-button menu-button" id="menu-button" aria-label="Abrir menú del curso" aria-controls="app-drawer" aria-expanded="false"><span class="md-icon" aria-hidden="true">menu</span></button>
+  <nav class="breadcrumb" aria-label="Ruta de navegación">
+    <ol>
+      <li class="breadcrumb__parent"><a href="https://lpedaci.github.io/ev_proy-landing-casos/">Casos de uso</a><span class="md-icon md-icon--sm" aria-hidden="true">chevron_right</span></li>
+      <li><span aria-current="page">Caso 01: Ferretería El Tornillo</span></li>
+    </ol>
+  </nav>
+  <div class="md-top-app-bar__actions">
+    <button type="button" class="md-icon-button" id="theme-toggle" aria-label="Activar modo oscuro"><span class="md-icon icon-dark" aria-hidden="true">dark_mode</span><span class="md-icon icon-light" aria-hidden="true">light_mode</span></button>
+    <a class="md-button md-button--outlined topbar-slides" href="https://lpedaci.github.io/ev_proy-modulo02-caso01-slides/" target="_blank" rel="noopener"><span class="md-icon" aria-hidden="true">slideshow</span><span>Presentación</span><span class="md-visually-hidden"> (se abre en una pestaña nueva)</span></a>
+  </div>
+</header>
+<nav class="md-tabs section-tabs" id="section-tabs" aria-label="Secciones del caso">
+  <a class="md-tab" href="#caso"><span class="md-icon md-icon--sm" aria-hidden="true">person_search</span><span>Usuario</span></a>
+  <a class="md-tab" href="#entrevista"><span class="md-icon md-icon--sm" aria-hidden="true">assignment</span><span>Entrevista</span></a>
+  <a class="md-tab" href="#analisis"><span class="md-icon md-icon--sm" aria-hidden="true">analytics</span><span>Análisis</span></a>
+  <a class="md-tab" href="#requerimientos"><span class="md-icon md-icon--sm" aria-hidden="true">checklist</span><span>Requerimientos</span></a>
+  <a class="md-tab" href="#okrs"><span class="md-icon md-icon--sm" aria-hidden="true">flag</span><span>OKRs</span></a>
+  <a class="md-tab" href="#perfiles"><span class="md-icon md-icon--sm" aria-hidden="true">group</span><span>Perfiles</span></a>
 </nav>
+    <div class="page-grid">
+      <main id="main" class="content">
 
-<!-- MOBILE MENU -->
-<div class="mobile-menu">
-  <button class="close-btn" onclick="this.closest('.mobile-menu').classList.remove('open')">✕</button>
-  <a href="#caso" onclick="this.closest('.mobile-menu').classList.remove('open')">Caso de uso</a>
-  <a href="#entrevista" onclick="this.closest('.mobile-menu').classList.remove('open')">Entrevista</a>
-  <a href="#analisis" onclick="this.closest('.mobile-menu').classList.remove('open')">Análisis</a>
-  <a href="#requerimientos" onclick="this.closest('.mobile-menu').classList.remove('open')">Requerimientos</a>
-  <a href="#okrs" onclick="this.closest('.mobile-menu').classList.remove('open')">OKRs</a>
-  <a href="#perfiles" onclick="this.closest('.mobile-menu').classList.remove('open')">Perfiles</a>
-</div>
-
-<!-- TOC -->
-<div class="toc-pill">
-  <a href="#caso" class="toc-item" data-section="caso">Caso</a>
-  <a href="#entrevista" class="toc-item" data-section="entrevista">Entrevista</a>
-  <a href="#analisis" class="toc-item" data-section="analisis">Análisis</a>
-  <a href="#requerimientos" class="toc-item" data-section="requerimientos">RF / RNF</a>
-  <a href="#okrs" class="toc-item" data-section="okrs">OKRs</a>
-  <a href="#perfiles" class="toc-item" data-section="perfiles">Perfiles</a>
-</div>
-
-<!-- HERO -->
-<div class="hero" id="hero">
-  <div class="hero-kicker fade-up">Módulo 2 — Fases de un proyecto</div>
-  <h1 class="fade-up fade-up-d1">Del <em>problema real</em> al requerimiento concreto</h1>
-  <p class="hero-sub fade-up fade-up-d2">Un caso de uso completo: cómo entrevistar a un usuario, analizar sus necesidades, y transformarlas en requerimientos funcionales, no funcionales y OKRs medibles.</p>
-  <div class="hero-meta fade-up fade-up-d3">
-    <div class="hero-badge"><strong>Roberto Fernández</strong> · Ferretería El Tornillo, Villa Bosch</div>
-    <div class="hero-badge"><strong>Prof. Pedaci, Lourdes</strong> · 7mo Informática 2026</div>
+<div class="case-hero" id="inicio">
+  <div class="md-chip-set hero-chips">
+    <span class="md-chip"><span class="md-icon" aria-hidden="true">school</span>Módulo 2: Fases de un proyecto</span>
+    <span class="md-chip"><span class="md-icon" aria-hidden="true">code</span>Proyecto de software</span>
+    <span class="md-chip"><span class="md-icon" aria-hidden="true">menu_book</span>6 secciones</span>
   </div>
-  <div class="hero-scroll fade-up fade-up-d4">
-    <a href="#caso" class="btn-primary">Empezar el caso →</a>
-    <a href="#entrevista" class="btn-sec">Ver el formulario</a>
-  </div>
-  <div style="margin-top:1rem;" class="fade-up fade-up-d4">
-    <span class="sw-badge">&#9679; Proyecto de Software</span>
-  </div>
-  <div class="hero-diagram fade-up fade-up-d4">
-    <div class="hd-step"><div class="hd-num">E01</div><div class="hd-lbl">Validación del problema</div></div>
-    <div class="hd-step"><div class="hd-num">E02</div><div class="hd-lbl">Factibilidad</div></div>
-    <div class="hd-step"><div class="hd-num">E03</div><div class="hd-lbl">Diseño del sistema</div></div>
-    <div class="hd-step"><div class="hd-num">E04</div><div class="hd-lbl">Prototipado</div></div>
-    <div class="hd-step"><div class="hd-num">E05</div><div class="hd-lbl">Desarrollo</div></div>
-    <div class="hd-step"><div class="hd-num">E06</div><div class="hd-lbl">Presentación</div></div>
+  <h1 class="hero-title">Del problema real al requerimiento concreto</h1>
+  <p class="hero-sub">Un caso de uso completo: cómo entrevistar a un usuario, analizar sus necesidades y transformarlas en requerimientos funcionales, no funcionales y OKRs medibles.</p>
+  <ul class="hero-people">
+    <li><span class="avatar" aria-hidden="true">RF</span><span><strong>Roberto Fernández</strong><span>Usuario real · Ferretería El Tornillo, Villa Bosch</span></span></li>
+    <li><span class="avatar avatar--alt" aria-hidden="true">LP</span><span><strong>Prof. Pedaci, Lourdes</strong><span>Docente · 7mo Informática 2026</span></span></li>
+  </ul>
+  <div class="md-button-group md-button-group--fill hero-actions">
+    <a class="md-button md-button--outlined" href="#entrevista"><span class="md-icon" aria-hidden="true">assignment</span><span>Ver el formulario</span></a>
+    <a class="md-button md-button--filled" href="#caso"><span>Empezar el caso</span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
   </div>
 </div>
 
-<div class="divider"></div>
-
-<!-- 01 CASO DE USO -->
-<section id="caso">
-  <div class="sec-label">01 — El punto de partida</div>
-  <h2 class="sec-title">El usuario real</h2>
-  <p class="sec-desc">Todo proyecto debe nacer de una necesidad detectada en un potencial cliente concreto. Este es el nuestro.</p>
-
-  <div class="split">
-    <div class="split-explain">
-      <div class="explain-card">
-        <div class="explain-num">01</div>
-        <div class="explain-title">¿Por qué un usuario real?</div>
-        <div class="explain-body">
-          <p>El punto de partida obligatorio del proyecto es un <strong>problema real validado con un usuario o cliente concreto</strong>. No se admiten proyectos sobre problemas hipotéticos ni sobre situaciones internas de la institución.</p>
-          <p>La solución debe dirigirse al mercado global o a una organización externa. El equipo debe demostrar que ha diferenciado entre las <strong>causas del problema</strong> y los simples síntomas.</p>
-          <p>El usuario será citado físicamente en etapas específicas del proyecto para dar su devolución.</p>
-        </div>
-      </div>
-      <div class="explain-card" style="border-color:#c45e1a22;background:#fff9f5;">
-        <div class="explain-title" style="color:var(--warm);">El principio fundamental</div>
-        <div class="explain-body">
-          <p>Antes de escribir una sola línea de código, el equipo debe realizar un relevamiento exhaustivo mediante entrevistas estructuradas para <strong>diagnosticar la situación actual del cliente</strong>.</p>
-          <p><em>Definición incorrecta → solución incorrecta.</em></p>
-        </div>
-      </div>
+<div class="intro-grid">
+  <section class="md-card md-card--filled objectives" aria-labelledby="obj-title">
+    <div class="md-card__content">
+      <h2 id="obj-title" class="card-title"><span class="md-icon" aria-hidden="true">school</span>Objetivos de aprendizaje</h2>
+      <p class="card-sub">Al terminar este caso vas a poder:</p>
+      <ol class="objectives-list">
+        <li><a href="#entrevista"><span class="md-icon" aria-hidden="true">task_alt</span><span>Diseñar y aplicar una <strong>entrevista estructurada</strong> de relevamiento</span></a></li>
+        <li><a href="#analisis"><span class="md-icon" aria-hidden="true">task_alt</span><span>Distinguir <strong>síntomas</strong> de <strong>causas reales</strong> en el diagnóstico</span></a></li>
+        <li><a href="#analisis"><span class="md-icon" aria-hidden="true">task_alt</span><span>Construir la <strong>línea de base</strong> del proyecto con datos medibles</span></a></li>
+        <li><a href="#requerimientos"><span class="md-icon" aria-hidden="true">task_alt</span><span>Definir <strong>requerimientos RF y RNF</strong> trazables a la entrevista</span></a></li>
+        <li><a href="#okrs"><span class="md-icon" aria-hidden="true">task_alt</span><span>Formular <strong>OKRs</strong> con Key Results verificables</span></a></li>
+        <li><a href="#perfiles"><span class="md-icon" aria-hidden="true">task_alt</span><span>Armar <strong>perfiles de usuario</strong> con criterios de accesibilidad</span></a></li>
+      </ol>
     </div>
-    <div>
-      <div class="user-card">
-        <div class="uc-header">
-          <div class="uc-avatar">RF</div>
-          <div>
-            <div class="uc-name">Roberto Fernández</div>
-            <div class="uc-role">Dueño · Ferretería El Tornillo · Villa Bosch, Tres de Febrero</div>
-          </div>
-        </div>
-        <div class="uc-body">
-          <div class="uc-row"><div class="uc-key">Edad</div><div class="uc-val">58 años</div></div>
-          <div class="uc-row"><div class="uc-key">Negocio</div><div class="uc-val">Ferretería de barrio, 80m², 22 años en el rubro</div></div>
-          <div class="uc-row"><div class="uc-key">Personal</div><div class="uc-val">Él + 1 empleado (Juan)</div></div>
-          <div class="uc-row"><div class="uc-key">Sistema actual</div><div class="uc-val warn">Excel desactualizado + papel</div></div>
-          <div class="uc-row"><div class="uc-key">Problema principal</div><div class="uc-val warn">Pierde ventas por falta de stock y compra de más por falta de historial</div></div>
-          <div class="uc-row"><div class="uc-key">Presencia digital</div><div class="uc-val">Facebook desactualizado, Google Maps 4.2★</div></div>
-        </div>
-      </div>
-      <div class="explain-card" style="margin-top:1rem;">
-        <div class="explain-title">Los tres síntomas que menciona Roberto</div>
-        <div class="explain-body">
-          <div class="steps-list">
-            <div class="step-item">
-              <div class="step-circle" style="background:#a32d2d;font-size:.8rem;">S1</div>
-              <div class="step-body"><div class="step-title">"A veces no tengo lo que el cliente pide"</div><div class="step-desc">Parece mala suerte. En realidad: no hay sistema de alerta de reposición ni actualización automática de stock por venta.</div></div>
-            </div>
-            <div class="step-item">
-              <div class="step-circle" style="background:#a32d2d;font-size:.8rem;">S2</div>
-              <div class="step-body"><div class="step-title">"El control de stock me lleva horas"</div><div class="step-desc">Parece ineficiencia personal. En realidad: el inventario no se actualiza automáticamente; cada control implica recorrer físicamente el local.</div></div>
-            </div>
-            <div class="step-item">
-              <div class="step-circle" style="background:#a32d2d;font-size:.8rem;">S3</div>
-              <div class="step-body"><div class="step-title">"Compro de más y después no vendo"</div><div class="step-desc">Parece mala administración. En realidad: no hay registro histórico de rotación por producto; compra por intuición.</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
+  </section>
+  <section class="md-card md-card--outlined phases" aria-labelledby="phases-title">
+    <div class="md-card__content">
+      <h2 id="phases-title" class="card-title"><span class="md-icon" aria-hidden="true">timeline</span>Las 6 etapas del proyecto</h2>
+      <p class="card-sub">Este caso trabaja la validación del problema y prepara las etapas siguientes.</p>
+      <ol class="phase-list">
+        <li class="phase phase--current"><span class="phase__code">E01</span><span class="phase__label">Validación del problema</span></li>
+        <li class="phase"><span class="phase__code">E02</span><span class="phase__label">Factibilidad</span></li>
+        <li class="phase"><span class="phase__code">E03</span><span class="phase__label">Diseño del sistema</span></li>
+        <li class="phase"><span class="phase__code">E04</span><span class="phase__label">Prototipado</span></li>
+        <li class="phase"><span class="phase__code">E05</span><span class="phase__label">Desarrollo</span></li>
+        <li class="phase"><span class="phase__code">E06</span><span class="phase__label">Presentación</span></li>
+      </ol>
+    </div>
+  </section>
+</div>
+
+<section id="caso" class="case-section" aria-labelledby="caso-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 01 de 06</span><span>El punto de partida</span></p>
+    <h2 id="caso-title" class="section-title">El usuario real</h2>
+    <p class="section-desc">Todo proyecto debe nacer de una necesidad detectada en un potencial cliente concreto. Este es el nuestro.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">¿Por qué un usuario real?</h3>
+<div class="explain-body">
+<p>El punto de partida obligatorio del proyecto es un <strong>problema real validado con un usuario o cliente concreto</strong>. No se admiten proyectos sobre problemas hipotéticos ni sobre situaciones internas de la institución.</p>
+<p>La solución debe dirigirse al mercado global o a una organización externa. El equipo debe demostrar que ha diferenciado entre las <strong>causas del problema</strong> y los simples síntomas.</p>
+<p>El usuario será citado físicamente en etapas específicas del proyecto para dar su devolución.</p>
+</div>
+</div>
+<div class="md-note md-note--key">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">key</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Idea clave</p><h3 class="md-note__title">El principio fundamental</h3></div>
+<div class="md-note__body">
+<p>Antes de escribir una sola línea de código, el equipo debe realizar un relevamiento exhaustivo mediante entrevistas estructuradas para <strong>diagnosticar la situación actual del cliente</strong>.</p>
+<ol class="md-note__chain" aria-label="Cadena de consecuencias"><li>Definición incorrecta</li><li class="md-note__chain-arrow" aria-hidden="true"><span class="md-icon">arrow_forward</span></li><li>Solución incorrecta</li></ol>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<div class="user-card">
+<div class="uc-header">
+<div class="uc-avatar">RF</div>
+<div>
+<div class="uc-name">Roberto Fernández</div>
+<div class="uc-role">Dueño · Ferretería El Tornillo · Villa Bosch, Tres de Febrero</div>
+</div>
+</div>
+<div class="uc-body">
+<div class="uc-row"><div class="uc-key">Edad</div><div class="uc-val">58 años</div></div>
+<div class="uc-row"><div class="uc-key">Negocio</div><div class="uc-val">Ferretería de barrio, 80m², 22 años en el rubro</div></div>
+<div class="uc-row"><div class="uc-key">Personal</div><div class="uc-val">Él + 1 empleado (Juan)</div></div>
+<div class="uc-row"><div class="uc-key">Sistema actual</div><div class="uc-val warn">Excel desactualizado + papel</div></div>
+<div class="uc-row"><div class="uc-key">Problema principal</div><div class="uc-val warn">Pierde ventas por falta de stock y compra de más por falta de historial</div></div>
+<div class="uc-row"><div class="uc-key">Presencia digital</div><div class="uc-val">Facebook desactualizado, Google Maps 4.2★</div></div>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined mt-4">
+<h3 class="concept-title">Los tres síntomas que menciona Roberto</h3>
+<div class="explain-body">
+<div class="steps-list">
+<div class="step-item">
+<div class="step-circle step-circle--symptom">S1</div>
+<div class="step-body"><div class="step-title">"A veces no tengo lo que el cliente pide"</div><div class="step-desc">Parece mala suerte. En realidad: no hay sistema de alerta de reposición ni actualización automática de stock por venta.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle step-circle--symptom">S2</div>
+<div class="step-body"><div class="step-title">"El control de stock me lleva horas"</div><div class="step-desc">Parece ineficiencia personal. En realidad: el inventario no se actualiza automáticamente; cada control implica recorrer físicamente el local.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle step-circle--symptom">S3</div>
+<div class="step-body"><div class="step-title">"Compro de más y después no vendo"</div><div class="step-desc">Parece mala administración. En realidad: no hay registro histórico de rotación por producto; compra por intuición.</div></div>
+</div>
+</div>
+</div>
+</div>
     </div>
   </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#inicio"><span class="md-icon" aria-hidden="true">arrow_upward</span><span>Volver al inicio</span></a>
+    <a class="md-button md-button--filled" href="#entrevista"><span>Siguiente<span class="pager-target">: Entrevista</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="entrevista" class="case-section" aria-labelledby="entrevista-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 02 de 06</span><span>Investigación de campo</span></p>
+    <h2 id="entrevista-title" class="section-title">Las entrevistas</h2>
+    <p class="section-desc">Todo proyecto requiere al menos dos entrevistas. La primera para conocer al usuario y su entorno. La segunda, con ese contexto, para relevar el problema en profundidad y definir los requerimientos.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">Dos entrevistas, no una</h3>
+<div class="explain-body">
+<p><strong>Primera entrevista: Conocer al usuario y su entorno.</strong> El objetivo no es todavía levantar requerimientos. Es entender quién es Roberto, cómo trabaja, qué siente que está mal y cuál es el contexto general de la ferretería. Se usan los bloques A, B y C. Dura aproximadamente 30 minutos y permite al equipo llegar a la segunda entrevista con contexto real.</p>
+<p><strong>Segunda entrevista: Relevar el problema en profundidad.</strong> Con el contexto de la primera, el equipo puede hacer preguntas más precisas: cuántos usuarios van a operar el sistema, qué restricciones de acceso necesita, qué datos de accesibilidad condicionan el diseño de la interfaz. Se usan los bloques D, E, F, G y H. Esta entrevista produce los datos que definen los requerimientos funcionales y no funcionales.</p>
+<p>Sin esta separación, el equipo llega a la primera reunión con preguntas que el usuario no puede responder porque aún no confía ni entiende para qué sirven.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">¿Qué se obtiene en cada entrevista?</h3>
+<div class="explain-body">
+<p><strong>Primera (bloques A, B, C):</strong> perfil de Roberto, dispositivos y tecnología que usa, cantidad de personas en la ferretería. Con esto el equipo sabe si el sistema es mobile-first, si necesita modo offline y cuántos perfiles hay que diseñar.</p>
+<p><strong>Segunda (bloques D al H):</strong> descripción detallada del problema actual, cuantificación con Likert, condiciones de accesibilidad y visión, profundización por sondeo, y cierre de viabilidad comercial. Con esto el equipo define los RF, los RNF y la línea de base para el Benchmarking.</p>
+<p>Los bloques B (tecnología) y F (accesibilidad) son los más frecuentemente omitidos. Sin ellos, el equipo puede diseñar para la plataforma equivocada o para un usuario imaginario.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">Las 4 estructuras posibles</h3>
+<div class="explain-body">
+<div class="steps-list">
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-piramide"><span aria-hidden="true" class="md-icon">change_history</span></div>
+<div class="step-body"><div class="step-title">Pirámide</div><div class="step-desc">Empieza con preguntas cerradas (contexto), luego abre hacia preguntas abiertas. Para usuarios que necesitan ganar confianza.</div></div>
+</div>
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-embudo"><span aria-hidden="true" class="md-icon">filter_alt</span></div>
+<div class="step-body"><div class="step-title">Embudo</div><div class="step-desc">Empieza amplio y va cerrando. Ideal para explorar opiniones antes de llegar a conclusiones concretas.</div></div>
+</div>
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-diamante"><span aria-hidden="true" class="md-icon">diamond</span></div>
+<div class="step-body"><div class="step-title">Diamante</div><div class="step-desc">Combina ambas: cierra → abre → cierra. Para entrevistas equilibradas donde se necesita confirmar.</div></div>
+</div>
+<div class="step-item">
+<div aria-hidden="true" class="step-circle step-circle--sm method-sondeo"><span aria-hidden="true" class="md-icon">search</span></div>
+<div class="step-body"><div class="step-title">Sondeo</div><div class="step-desc">Sin estructura fija. Se adapta a las respuestas. Para cuando el usuario da respuestas vagas que hay que profundizar.</div></div>
+</div>
+</div>
+</div>
+</div>
+<div class="md-callout md-callout--info"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">
+<strong>Importante:</strong> Los bloques B (tecnología) y F (accesibilidad) son los que más impactan en el diseño final. Sin esas preguntas, el equipo no sabe en qué plataforma construir el sistema ni cómo diseñar la interfaz para el usuario real.
+      </div></div>
+    </div>
+    <div class="practice">
+<div class="form-container">
+<div class="fc-header">
+<h3>Entrevista de relevamiento: Ferretería El Tornillo</h3>
+<p>Entrevistado: Roberto Fernández  ·  Versión 2  ·  ~45 minutos</p>
+</div>
+<div class="fc-status">
+<span aria-live="polite" class="fc-count" id="fc-count">0 de 28 preguntas con respuesta</span>
+<button class="md-button md-button--text" id="fc-toggle-all" type="button">Expandir todos los bloques</button>
+</div>
+<div aria-label="Avance del formulario" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="md-linear-progress fc-progress" id="fc-progress" role="progressbar"><span class="md-linear-progress__bar" id="fc-bar"></span></div>
+<!-- BLOQUE A -->
+<div class="form-block open">
+<button class="form-block-header" type="button">
+<span class="fb-num">A</span>
+<span class="fb-title">Perfil del entrevistado</span>
+<span class="md-tag md-tag--info fb-badge">Pirámide</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Preguntas cerradas para contextualizar antes de abrir el diálogo. El entrevistado se relaja respondiendo cosas concretas.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">1. ¿Cuántos años lleva al frente de la ferretería? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>Menos de 5 años</option><option>5 a 10 años</option><option>11 a 20 años</option><option>Más de 20 años</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">2. ¿Cuántas personas trabajan en el local? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>Solo yo</option><option>2 personas</option><option>3 a 5 personas</option><option>Más de 5</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">3. ¿Usa actualmente algún sistema para gestionar el stock? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q3" type="radio"/> Sí, un software específico</label>
+<label><input name="q3" type="radio"/> Sí, Excel / planilla</label>
+<label><input name="q3" type="radio"/> No, solo papel</label>
+<label><input name="q3" type="radio"/> No uso ningún sistema</label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE B -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">B</span>
+<span class="fb-title">Tecnología y dispositivos <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span></span>
+<span class="md-tag md-tag--info fb-badge">Pirámide</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--success mb-3"><span aria-hidden="true" class="md-icon">lightbulb</span><div class="md-callout__body">Este bloque determina la <strong>plataforma</strong> del sistema. Si Roberto usa el celular, el sistema es mobile-first. Si el WiFi es inestable, el sistema necesita modo offline. Sin estas respuestas, el equipo puede diseñar para la plataforma equivocada.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">4. ¿Qué dispositivo usa más en su día a día en el local? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Define la plataforma principal del sistema.</div>
+<div class="md-radio-list">
+<label><input name="q4" type="radio"/> Celular (smartphone)</label>
+<label><input name="q4" type="radio"/> Computadora de escritorio</label>
+<label><input name="q4" type="radio"/> Notebook / laptop</label>
+<label><input name="q4" type="radio"/> Tablet</label>
+<label><input name="q4" type="radio"/> No uso ninguno regularmente</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">5. ¿Qué aplicaciones usa habitualmente? <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Explorar WhatsApp, redes sociales, banca online, apps de pedidos. Revela patrones de interacción ya conocidos por el usuario.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">6. ¿Preferiría usar el sistema en el celular o en una computadora? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q6" type="radio"/> En el celular, lo tengo siempre a mano</label>
+<label><input name="q6" type="radio"/> En la computadora del local</label>
+<label><input name="q6" type="radio"/> Me es indistinto</label>
+<label><input name="q6" type="radio"/> Dependería de qué tan fácil sea</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">7. ¿Tiene conexión a internet en el local? ¿Es estable? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Define si el sistema puede ser 100% online o necesita modo offline. Esto puede cambiar toda la arquitectura.</div>
+<div class="md-radio-list">
+<label><input name="q7" type="radio"/> Sí, WiFi estable</label>
+<label><input name="q7" type="radio"/> Sí, pero con cortes frecuentes</label>
+<label><input name="q7" type="radio"/> Solo datos móviles del celular</label>
+<label><input name="q7" type="radio"/> No tengo internet en el local</label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE C -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">C</span>
+<span class="fb-title">Usuarios del sistema <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span></span>
+<span class="md-tag md-tag--success fb-badge">Embudo</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--success mb-3"><span aria-hidden="true" class="md-icon">lightbulb</span><div class="md-callout__body">Cada persona que interactúa con el sistema es un perfil nuevo con accesos, pantallas y lógica distinta. No preguntar esto genera sistemas con un solo perfil que luego no escalan.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">8. ¿Hay otras personas que podrían usar el sistema? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q8" type="radio"/> No, solo yo</label>
+<label><input name="q8" type="radio"/> Sí, mi empleado/a</label>
+<label><input name="q8" type="radio"/> Sí, más de una persona</label>
+<label><input name="q8" type="radio"/> A veces me ayuda un familiar</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">9. ¿Qué tareas haría cada persona en el sistema? <span class="md-tag md-tag--pink">sondeo</span></div>
+<div class="fq-hint md-field__supporting">→ Detectar si todos necesitan acceso completo o si hay operaciones exclusivas del dueño.</div>
+<textarea class="md-textarea" placeholder="Ej: Juan solo registra ventas. Yo quiero ser el único que puede ver los precios de costo..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">10. ¿Le preocuparía que un empleado pudiera ver o modificar algo que no debería? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Mide la necesidad real de un sistema de permisos. Si dice sí, hay que contemplar roles en los RF.</div>
+<div class="md-radio-list">
+<label><input name="q10" type="radio"/> Sí, hay cosas que solo yo debo ver</label>
+<label><input name="q10" type="radio"/> No me molestaría que vea todo</label>
+<label><input name="q10" type="radio"/> No lo había pensado</label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE D -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">D</span>
+<span class="fb-title">Situación actual</span>
+<span class="md-tag md-tag--success fb-badge">Embudo</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Preguntas abiertas para que Roberto cuente su historia. Acá aparecen los síntomas. El entrevistador escucha y toma notas, no interrumpe.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">11. Contame cómo es un día típico de trabajo en el local. <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Escuchar sin interrumpir. Anotar palabras clave sobre el flujo de trabajo.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">12. ¿Cómo sabe qué productos tiene en stock y cuándo pedir más? <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Explorar si hay un proceso formal o es "de memoria".</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">13. ¿Le pasó que un cliente pidió algo que no tenía, o que compró de más? <span class="md-tag md-tag--success">abierta</span></div>
+<div class="fq-hint md-field__supporting">→ Detectar la pérdida económica real. Preguntar con qué frecuencia ocurre.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+</div>
+</div>
+<!-- BLOQUE E -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">E</span>
+<span class="fb-title">Cuantificación del problema <span class="md-tag md-tag--secondary">1ª entrevista</span></span>
+<span class="md-tag md-tag--warning fb-badge">Escala Likert</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Las opiniones se vuelven <strong>datos medibles</strong>. "Me cuesta mucho" → 4/5. "Pierdo bastantes ventas" → 6-15 por mes. Estos números son la <strong>línea de base</strong> para el Benchmarking.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">14. ¿Cuánto tiempo le lleva hacer un control de stock manual? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>Menos de 30 min</option><option>30 min a 1 hora</option><option>1 a 3 horas</option><option>Más de 3 horas</option><option>No lo hago regularmente</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">15. ¿Cuántas ventas por mes cree que pierde por falta de stock? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>Ninguna</option><option>1 a 5</option><option>6 a 15</option><option>Más de 15</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">16. ¿Qué tan difícil le resulta controlar el stock hoy? <span class="md-tag md-tag--warning">Likert 1-5</span></div>
+<div class="fq-hint md-field__supporting">→ 1 = muy fácil, 5 = muy difícil. Línea de base de dificultad.</div>
+<div class="md-segmented-button likert">
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">1</span><small>Muy fácil</small></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">2</span></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">3</span></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">4</span></label>
+<label class="md-segmented-button__segment"><input name="q16" type="radio"/><span class="likert-num">5</span><small>Muy difícil</small></label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">17. ¿Qué tan cómodo se siente usando tecnología en general? <span class="md-tag md-tag--warning">Likert 1-5</span></div>
+<div class="fq-hint md-field__supporting">→ Define la complejidad máxima admisible de la interfaz. Restringe el diseño HCI.</div>
+<div class="md-segmented-button likert">
+<label class="md-segmented-button__segment"><input name="q17" type="radio"/><span class="likert-num">1</span><small>Nada cómodo</small></label>
+<label class="md-segmented-button__segment"><input name="q17" type="radio"/><span class="likert-num">2</span></label>
+<label class="md-segmented-button__segment"><input name="q17" type="radio"/><span class="likert-num">3</span></label>
+<label class="md-segmented-button__segment"><input name="q17" type="radio"/><span class="likert-num">4</span></label>
+<label class="md-segmented-button__segment"><input name="q17" type="radio"/><span class="likert-num">5</span><small>Muy cómodo</small></label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE F -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">F</span>
+<span class="fb-title">Accesibilidad y visión <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span> <span class="md-tag md-tag--secondary">2ª entrevista</span></span>
+<span class="md-tag md-tag--success fb-badge">Embudo + Sondeo</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--success mb-3"><span aria-hidden="true" class="md-icon">lightbulb</span><div class="md-callout__body">La accesibilidad no es un bonus: es un <strong>requerimiento no funcional</strong>. Si el usuario tiene dificultad visual y el equipo no lo sabe, entrega un sistema que el cliente no puede usar cómodamente.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">18. ¿Usa anteojos o lentes para leer o trabajar con pantallas? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q18" type="radio"/> No, veo bien sin lentes</label>
+<label><input name="q18" type="radio"/> Sí, para leer de cerca (presbicia)</label>
+<label><input name="q18" type="radio"/> Sí, para ver de lejos (miopía)</label>
+<label><input name="q18" type="radio"/> Sí, para ambas cosas</label>
+<label><input name="q18" type="radio"/> Tengo indicación pero no los uso</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">19. ¿Le cuesta leer textos pequeños en el celular? <span class="md-tag md-tag--pink">sondeo</span></div>
+<div class="fq-hint md-field__supporting">→ Detectar si el tamaño de fuente mínimo necesita ajustarse. Impacta en cada pantalla del diseño.</div>
+<div class="md-radio-list">
+<label><input name="q19" type="radio"/> Sí, suelo agrandar el texto o hacer zoom</label>
+<label><input name="q19" type="radio"/> A veces, cuando el texto es muy chico</label>
+<label><input name="q19" type="radio"/> No, no me cuesta</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">20. ¿Tiene dificultad para distinguir ciertos colores? ¿Confunde el rojo con el verde? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Detectar daltonismo. Si lo hay, el sistema no puede usar solo color para indicar estados de stock.</div>
+<div class="md-radio-list">
+<label><input name="q20" type="radio"/> No, distingo bien los colores</label>
+<label><input name="q20" type="radio"/> Sí, a veces confundo rojos y verdes</label>
+<label><input name="q20" type="radio"/> Sí, tengo daltonismo diagnosticado</label>
+<label><input name="q20" type="radio"/> No estoy seguro</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">21. ¿Le molesta trabajar mucho tiempo frente a una pantalla muy brillante? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Evaluar si es necesario ofrecer modo oscuro desde el inicio del desarrollo.</div>
+<div class="md-radio-list">
+<label><input name="q21" type="radio"/> Sí, me cansa la vista bastante</label>
+<label><input name="q21" type="radio"/> A veces, depende del ambiente</label>
+<label><input name="q21" type="radio"/> No, no me molesta</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">22. ¿Tiene alguna dificultad motriz en las manos (artritis, temblor, pantallas táctiles)? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="fq-hint md-field__supporting">→ Si hay dificultad motriz, los botones deben ser más grandes y espaciados. Evitar gestos complejos.</div>
+<div class="md-radio-list">
+<label><input name="q22" type="radio"/> No, ninguna</label>
+<label><input name="q22" type="radio"/> Sí, tengo artritis o dolor en las manos</label>
+<label><input name="q22" type="radio"/> A veces me cuesta en pantallas táctiles pequeñas</label>
+</div>
+</div>
+</div>
+</div>
+<!-- BLOQUE G -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">G</span>
+<span class="fb-title">Profundización <span class="md-tag md-tag--secondary">2ª entrevista</span></span>
+<span class="md-tag md-tag--pink fb-badge">Sondeo</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Preguntas que se disparan según lo que apareció antes. No son fijas: el entrevistador elige cuáles hacer según las respuestas del bloque D.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">23. [Si mencionó pérdidas] ¿Puede darme un ejemplo concreto? <span class="md-tag md-tag--pink">sondeo</span></div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">24. [Si usa Excel] ¿Qué es lo que más le cuesta de mantenerlo? <span class="md-tag md-tag--pink">sondeo</span></div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">25. Si tuviera una herramienta que resolviera esto, ¿qué esperaría que hiciera primero? <span class="md-tag md-tag--pink">sondeo</span></div>
+<div class="fq-hint md-field__supporting">→ Clave para priorizar los requerimientos funcionales. La respuesta define el RF de alta prioridad.</div>
+<textarea class="md-textarea" placeholder="Notas del entrevistador..."></textarea>
+</div>
+</div>
+</div>
+<!-- BLOQUE H -->
+<div class="form-block">
+<button class="form-block-header" type="button">
+<span class="fb-num">H</span>
+<span class="fb-title">Viabilidad comercial <span class="md-tag md-tag--secondary">2ª entrevista</span></span>
+<span class="md-tag md-tag--violet fb-badge">Diamante: cierre</span>
+<span aria-hidden="true" class="md-icon fb-arrow">expand_more</span>
+</button>
+<div class="form-block-body">
+<div class="md-callout md-callout--info mb-3"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Determina si el producto es vendible. Cierre del diamante: volvemos a preguntas cerradas para confirmar la viabilidad del proyecto.</div></div>
+<div class="fq">
+<div class="fq-label md-field__label">26. ¿Conoce algún sistema de gestión de stock para ferreterías? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q26" type="radio"/> Sí, y lo uso</label>
+<label><input name="q26" type="radio"/> Sí, pero no lo uso (¿por qué? ___)</label>
+<label><input name="q26" type="radio"/> No conozco ninguno</label>
+</div>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">27. ¿Estaría dispuesto a pagar una suscripción mensual por una app que le ahorre tiempo? <span class="md-tag md-tag--info">cerrada</span></div>
+<select class="md-select"><option value="">Seleccionar</option><option>No pagaría nada</option><option>Hasta $5.000/mes</option><option>$5.000 a $15.000/mes</option><option>Más de $15.000/mes si vale la pena</option></select>
+</div>
+<div class="fq">
+<div class="fq-label md-field__label">28. ¿Lo recomendaría a otros ferreteros si funcionara bien? <span class="md-tag md-tag--info">cerrada</span></div>
+<div class="md-radio-list">
+<label><input name="q28" type="radio"/> Sí, sin dudarlo</label>
+<label><input name="q28" type="radio"/> Tal vez, dependería del precio</label>
+<label><input name="q28" type="radio"/> No lo recomendaría</label>
+</div>
+</div>
+<div class="md-callout md-callout--warning mt-3"><span aria-hidden="true" class="md-icon">warning</span><div class="md-callout__body">Registrar esta entrevista como hito en el control de cambios: fecha, entrevistador, versión del formulario (v2).</div></div>
+</div>
+</div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#caso"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#analisis"><span>Siguiente<span class="pager-target">: Análisis</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="analisis" class="case-section" aria-labelledby="analisis-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 03 de 06</span><span>De la respuesta al dato</span></p>
+    <h2 id="analisis-title" class="section-title">Análisis de resultados</h2>
+    <p class="section-desc">Suponemos que Roberto respondió. Ahora transformamos sus respuestas en la línea de base del proyecto y separamos síntomas de causas reales.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">Síntomas vs. causas</h3>
+<div class="explain-body">
+<p>El error más común: el equipo construye una solución al síntoma en lugar de a la causa. Si Roberto dice "a veces no tengo lo que el cliente pide" y el sistema solo muestra una alerta cuando el stock llega a cero, el problema no se resuelve.</p>
+<p>La solución correcta ataca la <strong>causa</strong>: no hay actualización automática de stock por venta, y no hay señal de reposición anticipada.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">La línea de base</h3>
+<div class="explain-body">
+<p>Los números de la entrevista son la <strong>línea de base</strong>: el punto de partida medible. Al final del proyecto, el equipo tiene que volver con Roberto, repetir las mismas preguntas, y demostrar que los números mejoraron.</p>
+<p>Sin línea de base, no hay forma de probar que el sistema funcionó.</p>
+</div>
+</div>
+<div class="md-note md-note--data">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">forum</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Resumen de la entrevista</p><h3 class="md-note__title">Las respuestas de Roberto</h3></div>
+<div class="md-note__body">
+<dl class="answer-rows">
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">devices</span>Tecnología</dt><dd><ul class="answer-chips"><li>Celular como dispositivo principal</li><li>Usa WhatsApp y Mercado Libre</li><li>WiFi con cortes frecuentes</li></ul></dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">group</span>Usuarios</dt><dd><ul class="answer-chips"><li>Dos usuarios: él y Juan</li><li>Le preocupa que Juan vea los precios de costo</li></ul></dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">visibility</span>Accesibilidad</dt><dd><ul class="answer-chips"><li>Presbicia, usa lentes de lectura</li><li>Hace zoom en el celular</li><li>La pantalla brillante le cansa la vista</li><li>Sin daltonismo</li><li>Sin dificultad motriz</li></ul></dd></div>
+</dl>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<!-- SÍNTOMAS vs CAUSAS -->
+<div class="md-card concept-card md-card--outlined mb-4">
+<h3 class="concept-title mb-4">Del síntoma a la causa real</h3>
+<div class="impact-matrix">
+<div class="im-header"><div>Síntoma (lo que dice)</div><div>Causa real (lo que es)</div><div>Solución técnica</div></div>
+<div class="im-row">
+<div class="im-source">"A veces no tengo lo que piden"</div>
+<div class="im-finding">No hay actualización automática de stock ni alerta de reposición</div>
+<div class="im-impact">RF01: Registro de ventas con descuento automático + RF02: Alertas de stock mínimo</div>
+</div>
+<div class="im-row">
+<div class="im-source">"El control me lleva 1-3 horas"</div>
+<div class="im-finding">El inventario es manual; no existe registro digital actualizado por venta</div>
+<div class="im-impact">RF01: Al registrar una venta, el stock se actualiza solo</div>
+</div>
+<div class="im-row">
+<div class="im-source">"Compro de más y no vendo"</div>
+<div class="im-finding">No hay historial de rotación por producto; compra por intuición</div>
+<div class="im-impact">RF04: Historial de rotación + RF05: Lista de pedido automática</div>
+</div>
+</div>
+</div>
+<!-- LÍNEA DE BASE -->
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title mb-4">Línea de base: todos los datos medibles</h3>
+<div class="baseline-grid md-fill-grid md-fill-grid">
+<div class="baseline-card"><div class="bc-label">Tiempo de control de stock</div><div class="bc-before">1-3 horas</div><div class="bc-after">→ objetivo: &lt;10 min</div></div>
+<div class="baseline-card"><div class="bc-label">Ventas perdidas / mes</div><div class="bc-before">6-15</div><div class="bc-after">→ objetivo: 0-2</div></div>
+<div class="baseline-card"><div class="bc-label">Dificultad del stock (Likert)</div><div class="bc-before">4 / 5</div><div class="bc-after">→ objetivo: ≤ 2/5</div></div>
+<div class="baseline-card"><div class="bc-label">Comodidad tecnológica</div><div class="bc-before">2 / 5</div><div class="bc-warn">→ restricción HCI</div></div>
+<div class="baseline-card bc-new"><div class="bc-label">Plataforma preferida ★</div><div class="bc-before bc-before--qual">Celular</div><div class="bc-warn">→ diseño mobile-first</div></div>
+<div class="baseline-card bc-new"><div class="bc-label">Conectividad en el local ★</div><div class="bc-before bc-before--qual">WiFi inestable</div><div class="bc-warn">→ requiere modo offline</div></div>
+<div class="baseline-card bc-new"><div class="bc-label">Usuarios del sistema ★</div><div class="bc-before bc-before--qual">2 (Roberto + Juan)</div><div class="bc-warn">→ sistema multiusuario</div></div>
+<div class="baseline-card bc-new"><div class="bc-label">Condición visual ★</div><div class="bc-before bc-before--qual">Presbicia + zoom</div><div class="bc-warn">→ fuente mín. 18px</div></div>
+<div class="baseline-card bc-new"><div class="bc-label">Fatiga visual ★</div><div class="bc-before bc-before--qual">Pantalla brillante</div><div class="bc-warn">→ modo oscuro requerido</div></div>
+<div class="baseline-card"><div class="bc-label">Disposición a pagar</div><div class="bc-before t-ok">hasta $15.000/mes</div><div class="bc-after">→ viable comercialmente</div></div>
+</div>
+<div class="md-callout md-callout--success mt-4"><span aria-hidden="true" class="md-icon">lightbulb</span><div class="md-callout__body">★ = datos que solo se obtienen con los bloques nuevos de la entrevista (B, C y F).</div></div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#entrevista"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#requerimientos"><span>Siguiente<span class="pager-target">: Requerimientos</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="requerimientos" class="case-section" aria-labelledby="requerimientos-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 04 de 06</span><span>El documento técnico</span></p>
+    <h2 id="requerimientos-title" class="section-title">Requerimientos funcionales y no funcionales</h2>
+    <p class="section-desc">Cada requerimiento debe poder trazarse hasta una respuesta concreta de la entrevista. Si no puede, no tiene justificación para estar en el proyecto.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">RF, RNF, ISW y Limitaciones</h3>
+<div class="explain-body">
+<p><span class="md-tag md-tag--success">RF</span> <strong>Requerimiento Funcional:</strong> describe <em>qué hace</em> el sistema. "El sistema debe registrar ventas y descontar el stock automáticamente."</p>
+<p><span class="md-tag md-tag--info">RNF</span> <strong>No Funcional:</strong> describe <em>cómo lo hace</em>. "El sistema debe funcionar sin internet y sincronizar cuando vuelva la conexión." Los RNF son igual de obligatorios que los RF.</p>
+<p><span class="md-tag md-tag--cyan">ISW</span> <strong>Interfaces de Software:</strong> componentes del stack y cómo se articulan entre sí. "El backend Node.js expone una API REST que el frontend React consume." Corresponde a la sección 4.4 del documento.</p>
+<p><span class="md-tag md-tag--warning">LIM</span> <strong>Limitaciones:</strong> lo que el sistema explícitamente <em>no va a hacer</em> en esta entrega. Define el alcance hacia el usuario y evita expectativas incorrectas. Corresponde a la sección 2.2 del documento.</p>
+<p>Los RF marcados con <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span> nacen exclusivamente de los bloques B, C y F.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">¿Dónde va cada uno en el documento?</h3>
+<div class="explain-body">
+<p><span class="md-tag md-tag--success">RF</span> Sección 4.1: Requerimientos funcionales</p>
+<p><span class="md-tag md-tag--info">RNF · plataforma</span> Sección 3.4.2: Limitaciones de hardware</p>
+<p><span class="md-tag md-tag--info">RNF · conectividad</span> Sección 3.4.6: Protocolos señalados</p>
+<p><span class="md-tag md-tag--info">RNF · accesibilidad</span> Sección 4.2: Interfaces de usuario</p>
+<p><span class="md-tag md-tag--info">RNF · seguridad</span> Sección 3.4.9: Consideraciones de seguridad</p>
+<p><span class="md-tag md-tag--cyan">ISW</span> Sección 4.4: Interfaces de software</p>
+<p><span class="md-tag md-tag--warning">LIM</span> Sección 2.2: Alcance del sistema</p>
+</div>
+</div>
+<div class="md-note md-note--scope">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">block</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Alcance</p><h3 class="md-note__title">Por qué las limitaciones son tan importantes</h3></div>
+<div class="md-note__body">
+<p>Un usuario que no sabe qué no hace el sistema asume que lo hace todo. Cuando descubre que no, lo vive como una promesa incumplida.</p>
+<p>Documentar las limitaciones no es admitir debilidad del proyecto: es establecer un <strong>contrato claro de alcance</strong> que protege al equipo y genera confianza en el usuario.</p>
+<p class="md-note__tip"><span class="md-icon" aria-hidden="true">lightbulb</span><span>Las limitaciones de esta entrega pueden convertirse en la sección 3.6: Evolución previsible del sistema (funcionalidades para versiones futuras).</span></p>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<div aria-label="Tipos de requerimiento" class="md-tabs req-tabs" role="tablist">
+<button aria-controls="tab-rf" aria-selected="true" class="md-tab" data-tab="rf" id="tabbtn-rf" role="tab" type="button">Funcionales (RF)</button>
+<button aria-controls="tab-rnf" aria-selected="false" class="md-tab" data-tab="rnf" id="tabbtn-rnf" role="tab" tabindex="-1" type="button">No Funcionales (RNF)</button>
+<button aria-controls="tab-isw" aria-selected="false" class="md-tab" data-tab="isw" id="tabbtn-isw" role="tab" tabindex="-1" type="button">Software (ISW)</button>
+<button aria-controls="tab-lim" aria-selected="false" class="md-tab" data-tab="lim" id="tabbtn-lim" role="tab" tabindex="-1" type="button">Limitaciones</button>
+</div>
+<div aria-labelledby="tabbtn-rf" class="tab-panel active" id="tab-rf" role="tabpanel" tabindex="0">
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Nombre</th><th scope="col">Prioridad</th><th scope="col">Origen</th></tr></thead>
+<tbody>
+<tr><td><div class="req-id">RF01</div></td><td><strong>Registro de ventas con descuento automático de stock</strong><div class="req-origin">Al registrar una venta, el sistema descuenta la cantidad sin intervención manual.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">"Tardo horas en el control" + "a veces no tengo lo que piden"</td></tr>
+<tr><td><div class="req-id">RF02</div></td><td><strong>Alerta de stock mínimo por producto</strong><div class="req-origin">Notificación cuando un producto llega al umbral configurable.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">6-15 ventas perdidas por mes</td></tr>
+<tr><td><div class="req-id">RF03</div></td><td><strong>Consulta de stock en tiempo real desde el mostrador</strong><div class="req-origin">Búsqueda optimizada para uso con una mano en celular.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">"El cliente pide y no sé si tengo" + usa celular en el mostrador</td></tr>
+<tr><td><div class="req-id">RF04</div></td><td><strong>Historial de rotación por producto</strong></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">"Compro de más y no vendo"</td></tr>
+<tr><td><div class="req-id">RF05</div></td><td><strong>Lista de pedido a proveedor exportable</strong></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">"Pierdo tiempo revisando estantes para hacer pedidos"</td></tr>
+<tr><td><div class="req-id">RF06 <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span></div></td><td><strong>Dos perfiles con permisos diferenciados</strong><div class="req-origin">Dueño: acceso total. Empleado: solo ventas y consulta. Sin precios de costo.</div></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque C: "Juan no debe ver precios de costo" (nuevo)</td></tr>
+<tr><td><div class="req-id">RF07 <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span></div></td><td><strong>Funcionamiento offline con sincronización automática</strong></td><td><span class="md-tag md-tag--error"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_up</span>Alta</span></td><td class="t-meta">Bloque B: "WiFi con cortes frecuentes" (nuevo)</td></tr>
+<tr><td><div class="req-id">RF08 <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span></div></td><td><strong>Envío de lista de pedido por WhatsApp</strong></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">Bloque B: usa WhatsApp a diario (nuevo)</td></tr>
+<tr><td><div class="req-id">RF09 <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span></div></td><td><strong>Modo oscuro conmutable por el usuario</strong></td><td><span class="md-tag md-tag--warning"><span aria-hidden="true" class="md-icon">drag_handle</span>Media</span></td><td class="t-meta">Bloque F: pantalla brillante le cansa la vista (nuevo)</td></tr>
+<tr><td><div class="req-id">RF10 <span class="md-tag md-tag--success tag-new"><span aria-hidden="true" class="md-icon">new_releases</span>nuevo</span></div></td><td><strong>Onboarding guiado en el primer uso</strong></td><td><span class="md-tag md-tag--success"><span aria-hidden="true" class="md-icon">keyboard_double_arrow_down</span>Baja</span></td><td class="t-meta">Bloque B: comodidad tecnológica 2/5 (nuevo)</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div aria-labelledby="tabbtn-rnf" class="tab-panel" id="tab-rnf" role="tabpanel" tabindex="0">
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Nombre y descripción</th><th scope="col">Categoría</th><th scope="col">Sección doc.</th></tr></thead>
+<tbody>
+<tr><td><div class="req-id">RNF-01</div></td><td><strong>Diseño mobile-first</strong><div class="req-origin">Todos los flujos críticos deben poder completarse con una sola mano en pantalla de 360-430px.</div></td><td><span class="md-tag md-tag--info">plataforma</span></td><td class="t-meta">3.4.2</td></tr>
+<tr><td><div class="req-id">RNF-02</div></td><td><strong>Soporte para escala de texto al 150%</strong><div class="req-origin">El diseño no se rompe con el texto del sistema escalado. Usar unidades relativas (rem/em).</div></td><td><span class="md-tag md-tag--pink">accesibilidad</span></td><td class="t-meta">3.4.7</td></tr>
+<tr><td><div class="req-id">RNF-03</div></td><td><strong>Fuente mínima 18px para texto de uso frecuente</strong><div class="req-origin">Todo texto crítico (productos, cantidades, alertas, botones) ≥ 18px. Origen: presbicia.</div></td><td><span class="md-tag md-tag--pink">accesibilidad</span></td><td class="t-meta">4.2</td></tr>
+<tr><td><div class="req-id">RNF-04</div></td><td><strong>Contraste mínimo WCAG AA</strong><div class="req-origin">Ratio 4.5:1 para texto normal, 3:1 para texto grande. En ambos modos (claro y oscuro).</div></td><td><span class="md-tag md-tag--pink">accesibilidad</span></td><td class="t-meta">3.4.9</td></tr>
+<tr><td><div class="req-id">RNF-05</div></td><td><strong>Estados del sistema nunca solo por color</strong><div class="req-origin">Toda alerta combina color + texto descriptivo o ícono. Buena práctica universal.</div></td><td><span class="md-tag md-tag--pink">accesibilidad</span></td><td class="t-meta">4.2</td></tr>
+<tr><td><div class="req-id">RNF-06</div></td><td><strong>Funcionamiento offline sin pérdida de datos</strong><div class="req-origin">Opera sin internet, encola localmente, sincroniza automáticamente sin duplicados. Origen: WiFi con cortes.</div></td><td><span class="md-tag md-tag--info">conectividad</span></td><td class="t-meta">3.4.6</td></tr>
+<tr><td><div class="req-id">RNF-07</div></td><td><strong>Aislamiento de datos entre perfiles</strong><div class="req-origin">El perfil Empleado no puede ver precios de costo. Control implementado en servidor, no solo en frontend.</div></td><td><span class="md-tag md-tag--info">seguridad</span></td><td class="t-meta">3.4.9</td></tr>
+<tr><td><div class="req-id">RNF-08</div></td><td><strong>Tiempo de aprendizaje ≤ 30 minutos</strong><div class="req-origin">Un usuario con comodidad 2/5 completa el flujo principal sin ayuda en ≤30 min desde el primer uso.</div></td><td><span class="md-tag md-tag--pink">usabilidad</span></td><td class="t-meta">3.4.8</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- TAB ISW -->
+<div aria-labelledby="tabbtn-isw" class="tab-panel" id="tab-isw" role="tabpanel" tabindex="0">
+<div class="md-callout md-callout--info mb-4"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body">Las Interfaces de Software describen los <strong>componentes del stack y cómo se comunican entre sí</strong>. No es lo mismo que los RNF (que hablan de rendimiento y protocolos) ni que los RF (que hablan de funcionalidades). Corresponden a la sección 4.4 del documento.</div></div>
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Componente</th><th scope="col">Tecnología / Stack</th><th scope="col">Rol en el sistema</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="req-id">ISW01</div></td>
+<td><strong>Frontend: Interfaz de usuario</strong><div class="req-origin">La app web que Roberto y Juan usan desde el celular o la PC del local para registrar ventas, consultar stock y ver alertas.</div></td>
+<td class="t-body-sm">React + Vite (responsive, mobile-first)<br/><span class="t-muted">Tailwind CSS · PWA-ready para instalación en celular</span></td>
+<td class="t-body-sm">Capa de presentación. Diseñada en Figma antes de programarse (sección 4.2.1). Debe funcionar correctamente con fuente del sistema operativo escalada al 150%.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW02</div></td>
+<td><strong>Backend: API REST</strong><div class="req-origin">Servidor que gestiona la lógica de negocio: registro de ventas, actualización de stock, cálculo de alertas de mínimo y generación de reportes de rotación.</div></td>
+<td class="t-body-sm">Node.js + Express<br/><span class="t-muted">Autenticación: JWT · ORM: Prisma</span></td>
+<td class="t-body-sm">Expone endpoints REST que el frontend consume. Gestiona la lógica de permisos entre perfiles (Dueño vs. Empleado) a nivel de servidor, no solo de interfaz.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW03</div></td>
+<td><strong>Base de datos</strong><div class="req-origin">Almacena productos, stock, ventas con timestamp, usuarios del sistema y umbrales de alerta por producto.</div></td>
+<td class="t-body-sm">PostgreSQL<br/><span class="t-muted">Cada venta registrada con fecha, producto, cantidad y usuario que la cargó</span></td>
+<td class="t-body-sm">Persistencia central. El historial de rotación (RF04) y los reportes de pedido (RF05) dependen de la integridad de esta capa.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW04</div></td>
+<td><strong>Módulo de sincronización offline</strong><div class="req-origin">Cola local en el dispositivo que encola las operaciones realizadas sin conexión y las sincroniza cuando el WiFi se restablece.</div></td>
+<td class="t-body-sm">IndexedDB (browser) + Service Worker<br/><span class="t-muted">Estrategia: queue-and-sync con detección automática de reconexión</span></td>
+<td class="t-body-sm">Implementa RNF-06. Sin este módulo, una caída del WiFi en el local impide registrar ventas. Es crítico para el funcionamiento en campo.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW05</div></td>
+<td><strong>Sistema de alertas</strong><div class="req-origin">Módulo del backend que evalúa el stock de cada producto después de cada venta y dispara una notificación si alguno llega al umbral mínimo configurado.</div></td>
+<td class="t-body-sm">Proceso background en Node.js<br/><span class="t-muted">Canal: notificación push vía PWA o WhatsApp API (a confirmar con Roberto)</span></td>
+<td class="t-body-sm">Implementa RF02. No requiere que Roberto tenga el dashboard abierto para recibir la alerta. Se dispara automáticamente en el servidor.</td>
+</tr>
+<tr>
+<td><div class="req-id">ISW06</div></td>
+<td><strong>Integración de compartir: API nativa del SO</strong><div class="req-origin">Permite compartir la lista de pedido a proveedores directamente desde el sistema a través del menú nativo de compartir del celular (WhatsApp, email, etc.).</div></td>
+<td class="t-body-sm">Web Share API (nativa del navegador móvil)<br/><span class="t-muted">Sin integración de terceros: usa el menú de compartir del sistema operativo</span></td>
+<td class="t-body-sm">Implementa RF08. Roberto ya usa WhatsApp a diario; este mecanismo usa un patrón que ya conoce sin necesidad de configurar nada.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="md-callout md-callout--info mt-4"><span aria-hidden="true" class="md-icon">info</span><div class="md-callout__body"><strong>Flujo de datos resumido:</strong> Celular/PC (ISW01 Frontend) → API REST (ISW02 Backend) → PostgreSQL (ISW03). Las alertas (ISW05) se disparan en el backend después de cada escritura. La sincronización offline (ISW04) actúa como capa intermedia en el dispositivo cuando no hay conexión.</div></div>
+</div>
+<!-- TAB LIMITACIONES -->
+<div aria-labelledby="tabbtn-lim" class="tab-panel" id="tab-lim" role="tabpanel" tabindex="0">
+<div class="md-callout md-callout--warning mb-4"><span aria-hidden="true" class="md-icon">warning</span><div class="md-callout__body">Las limitaciones definen el <strong>alcance explícito de la entrega</strong>. No son excusas ni debilidades del proyecto: son un contrato de honestidad con el usuario. Todo lo que figure aquí puede convertirse en una versión futura del sistema (sección 3.6 del documento).</div></div>
+<div class="md-table-wrap">
+<table class="md-table md-table--stack-compact req-table">
+<thead><tr><th scope="col">ID</th><th scope="col">Qué NO hace el sistema en esta entrega</th><th scope="col">Por qué</th><th scope="col">¿Versión futura?</th></tr></thead>
+<tbody>
+<tr>
+<td><div class="req-id t-lim">LIM01</div></td>
+<td><strong>No gestiona proveedores ni órdenes de compra</strong><div class="req-origin">El sistema genera la lista de productos bajo mínimo y permite enviarla por WhatsApp. No registra la compra, no gestiona precios de proveedor ni órdenes formales.</div></td>
+<td class="t-body-sm">Roberto no lo solicitó en la entrevista y está fuera del alcance funcional de esta versión. Agregarlo requeriría un módulo completo de proveedores.</td>
+<td class="t-body-sm t-ok">Sí: v2 puede incluir ABM de proveedores y registro de compras para cerrar el ciclo de stock.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM02</div></td>
+<td><strong>No integra con sistemas de facturación ni con AFIP</strong><div class="req-origin">El sistema registra ventas internas para controlar stock. No emite facturas ni se conecta con ningún software contable o sistema fiscal.</div></td>
+<td class="t-body-sm">La integración con AFIP requiere certificado digital, conocimiento fiscal específico y pruebas en ambiente de homologación. Está fuera del alcance del proyecto.</td>
+<td class="t-body-sm t-ok">Sí: puede integrarse con sistemas de punto de venta como Tienda Nube o Mercado Pago en versiones futuras.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM03</div></td>
+<td><strong>No incluye app nativa para iOS o Android</strong><div class="req-origin">El acceso desde el celular se realiza a través del navegador web del celular, no de una app descargada desde la tienda de aplicaciones.</div></td>
+<td class="t-body-sm">Desarrollar una app nativa duplica el tiempo de desarrollo y requiere cuentas de desarrollador en App Store y Play Store. El dashboard web responsive y la PWA son funcionalmente equivalentes para el uso de Roberto.</td>
+<td class="t-body-sm t-ok">Sí: la PWA (Progressive Web App) ya permite "instalar" el sistema en la pantalla de inicio del celular sin tienda de aplicaciones.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM04</div></td>
+<td><strong>No incluye caja ni gestión de pagos de clientes</strong><div class="req-origin">El sistema registra qué se vendió para descontar del stock, pero no procesa pagos, no lleva caja chica ni registra si el cliente pagó en efectivo o con tarjeta.</div></td>
+<td class="t-body-sm">Roberto no lo solicitó. La gestión de pagos es un dominio separado con sus propias regulaciones y complejidad técnica.</td>
+<td class="t-body-sm t-ok">Sí: v2 puede incorporar módulo de caja con integración Mercado Pago o Modo.</td>
+</tr>
+<tr>
+<td><div class="req-id t-lim">LIM05</div></td>
+<td><strong>No incluye mantenimiento del sistema post-entrega</strong><div class="req-origin">El proyecto contempla el desarrollo, despliegue y documentación. El mantenimiento correctivo y las actualizaciones posteriores no están incluidas en el alcance.</div></td>
+<td class="t-body-sm">El alcance del proyecto es académico. Un contrato de mantenimiento requeriría negociación separada si el proyecto se comercializa.</td>
+<td class="t-body-sm t-ok">Sí: puede formalizarse como acuerdo de soporte técnico con costo mensual.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="md-callout md-callout--warning mt-4"><span aria-hidden="true" class="md-icon">warning</span><div class="md-callout__body"><strong>Para la presentación con Roberto:</strong> esta tabla debe mostrarse y discutirse explícitamente en la reunión de validación del prototipo. Roberto debe firmar el contrato (sección 8 del documento) habiendo leído las limitaciones. Si alguna limitación no le parece aceptable, se convierte en un requerimiento nuevo y debe evaluarse el impacto en el GANTT y la oferta económica.</div></div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#analisis"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#okrs"><span>Siguiente<span class="pager-target">: OKRs</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="okrs" class="case-section" aria-labelledby="okrs-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 05 de 06</span><span>Metas medibles</span></p>
+    <h2 id="okrs-title" class="section-title">OKRs del proyecto</h2>
+    <p class="section-desc">Cada objetivo tiene Key Results medibles con métricas concretas derivadas de la línea de base. Los KRs nuevos (en verde) nacen de los bloques B, C y F.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">¿Qué es un OKR?</h3>
+<div class="explain-body">
+<p><strong>O (Objective):</strong> meta cualitativa e inspiradora. Lo que el equipo quiere lograr para el usuario. No se mide directamente.</p>
+<p><strong>KR (Key Result):</strong> métrica cuantitativa de progreso. Debe poder responderse con un número. "Reducir el tiempo de control de stock a menos de 10 minutos" es un KR. "Mejorar la experiencia" no lo es.</p>
+<p>Los KRs sin números son inútiles.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">Por qué los OKRs nuevos son distintos</h3>
+<div class="explain-body">
+<p>Los OKRs 4, 5 y 6 son los que más cuesta que los equipos entiendan como obligatorios.</p>
+<p>El KR de contraste WCAG se <strong>audita con una herramienta</strong>. El KR de sincronización se <strong>mide con 10 pruebas</strong>. El KR del flujo sin zoom se <strong>observa en persona</strong> con Roberto.</p>
+<p>Eso es lo que hace que un KR sea útil: puede verificarse con evidencia, no con una opinión.</p>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<div class="okr-group">
+<div class="okr-obj"><div class="okr-obj-label">Objetivo 1</div><div class="okr-obj-text">Eliminar las pérdidas de venta por falta de stock</div></div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text">Reducir ventas perdidas por mes de 6-15 a 0-2 en los primeros 60 días de uso</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text">100% de los productos con stock mínimo configurado antes del lanzamiento</div></div>
+</div>
+</div>
+<div class="okr-group">
+<div class="okr-obj"><div class="okr-obj-label">Objetivo 2</div><div class="okr-obj-text">Hacer que el control de stock le lleve minutos, no horas</div></div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text">Reducir el tiempo de control de 1-3 horas a menos de 10 minutos</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text">Dificultad percibida ≤ 2/5 en prueba de usuario posterior al prototipo</div></div>
+</div>
+</div>
+<div class="okr-group">
+<div class="okr-obj"><div class="okr-obj-label">Objetivo 3</div><div class="okr-obj-text">Validar viabilidad comercial en el segmento de ferreterías de barrio</div></div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text">Entrevistar al menos 5 ferreteros y detectar la misma problemática en 3 o más</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text">Roberto declara intención de pago de al menos $5.000/mes al ver el prototipo</div></div>
+</div>
+</div>
+<div class="okr-group new-group">
+<div class="okr-obj"><div class="okr-obj-label">Objetivo 4 (nuevo): tecnología</div><div class="okr-obj-text">Que el sistema funcione de manera confiable en las condiciones reales del local</div></div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text new">Modo offline soporta ≥4 horas sin pérdida de datos (prueba controlada)</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text new">Sincronización &lt;10 segundos sin duplicados en 10 pruebas consecutivas</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 3</div><div class="okr-kr-text new">Lista de pedido enviada por WhatsApp en ≤3 toques desde la pantalla de alertas</div></div>
+</div>
+</div>
+<div class="okr-group new-group">
+<div class="okr-obj"><div class="okr-obj-label">Objetivo 5 (nuevo): usuarios</div><div class="okr-obj-text">Que Roberto tenga control total sobre qué puede ver y hacer Juan</div></div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text new">Perfil Empleado no accede a precios de costo en ningún flujo (prueba de penetración básica)</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text new">Roberto crea, modifica y desactiva la cuenta de Juan en ≤2 minutos sin ayuda</div></div>
+</div>
+</div>
+<div class="okr-group new-group">
+<div class="okr-obj"><div class="okr-obj-label">Objetivo 6 (nuevo): accesibilidad</div><div class="okr-obj-text">Que Roberto use el sistema cómodamente con su visión actual</div></div>
+<div class="okr-krs">
+<div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text new">Roberto completa el flujo de venta sin hacer zoom (prueba observada con prototipo real)</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text new">Auditoría de contraste WCAG AA aprobada en modo claro y modo oscuro</div></div>
+<div class="okr-kr"><div class="okr-kr-label">KR 3</div><div class="okr-kr-text new">Fatiga visual ≤2/5 después de 30 minutos de uso en modo oscuro (Likert)</div></div>
+</div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#requerimientos"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="#perfiles"><span>Siguiente<span class="pager-target">: Perfiles</span></span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
+</section>
+<section id="perfiles" class="case-section" aria-labelledby="perfiles-title">
+  <header class="section-header">
+    <p class="section-kicker"><span class="section-index">Sección 06 de 06</span><span>Sección 3.3 del documento</span></p>
+    <h2 id="perfiles-title" class="section-title">Perfiles de usuario</h2>
+    <p class="section-desc">Cada persona que interactúa con el sistema es una fila en la tabla de perfiles. Sin esta tabla, los requerimientos funcionales son parciales.</p>
+  </header>
+  <div class="section-body">
+    <div class="theory md-fill-grid md-fill-grid" aria-label="Conceptos">
+<div class="md-card concept-card md-card--outlined">
+
+<h3 class="concept-title">¿Por qué definir perfiles?</h3>
+<div class="explain-body">
+<p>Cada perfil diferente implica: una pantalla de login distinta, una navegación adaptada, posiblemente una versión simplificada de la interfaz, y un conjunto de permisos diferente en el servidor.</p>
+<p>Pasar de un usuario a dos no es agregar una pantalla más: es redefinir la arquitectura de acceso del sistema completo.</p>
+</div>
+</div>
+<div class="md-note md-note--pending">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">person_search</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Pendiente</p><h3 class="md-note__title">Juan todavía no fue entrevistado</h3></div>
+<div class="md-note__body">
+<p>El perfil del empleado está incompleto. Antes de diseñar su interfaz, hay que hacer una segunda entrevista. Su diseño puede diferir completamente del de Roberto si tiene condiciones de accesibilidad distintas.</p>
+<p>No asumir que Juan tiene la misma comodidad tecnológica ni la misma visión que Roberto.</p>
+</div>
+</div>
+<div class="md-card concept-card md-card--outlined">
+<h3 class="concept-title">Lo que cada dato implica para Figma</h3>
+<div class="explain-body">
+<p><strong>Celular →</strong> Frame en Figma: 390×844px. Todo se testea en ese tamaño primero.</p>
+<p><strong>Presbicia →</strong> Estilos de texto arrancan en 18px. Ningún dato crítico en 14px o menos.</p>
+<p><strong>WhatsApp →</strong> El patrón de lista de chats puede inspirar la lista de productos. Roberto ya lo sabe navegar.</p>
+<p><strong>Fatiga visual →</strong> El prototipo incluye dos variantes: modo claro y modo oscuro. Ambas se testean con Roberto antes de programar.</p>
+<p><strong>Nivel 2/5 →</strong> Sin menú hamburguesa. Sin iconografía sin etiqueta. La acción principal siempre visible como botón grande en la parte inferior.</p>
+</div>
+</div>
+    </div>
+    <div class="practice">
+<div class="profiles-grid md-fill-grid md-fill-grid">
+<div class="profile-card">
+<div class="pc-header dono">
+<div class="pc-avatar">RF</div>
+<div><div class="pc-name">Roberto Fernández</div><div class="pc-sub">Perfil: Dueño · acceso total</div></div>
+</div>
+<div class="pc-body">
+<div class="pc-row"><div class="pc-k">Formación</div><div class="pc-v">Sec. completo, 22 años en ferretería</div></div>
+<div class="pc-row"><div class="pc-k">Dispositivo</div><div class="pc-v warn">Celular (Android): mobile-first</div></div>
+<div class="pc-row"><div class="pc-k">Apps conocidas</div><div class="pc-v">WhatsApp, Mercado Libre</div></div>
+<div class="pc-row"><div class="pc-k">Nivel tecnológico</div><div class="pc-v warn">2 / 5: interfaz simple</div></div>
+<div class="pc-row"><div class="pc-k">Visión</div><div class="pc-v warn">Presbicia, lentes de lectura</div></div>
+<div class="pc-row"><div class="pc-k">Hace zoom</div><div class="pc-v warn">Sí: fuente mín. 18px</div></div>
+<div class="pc-row"><div class="pc-k">Fatiga visual</div><div class="pc-v warn">Sí: modo oscuro requerido</div></div>
+<div class="pc-row"><div class="pc-k">Daltonismo</div><div class="pc-v ok">No: paleta estándar OK</div></div>
+<div class="pc-row"><div class="pc-k">Dificultad motriz</div><div class="pc-v ok">No: botones estándar OK</div></div>
+<div class="pc-row"><div class="pc-k">Acceso</div><div class="pc-v">Total: todas las funciones, reportes, precios de costo, configuración</div></div>
+</div>
+</div>
+<div class="profile-card">
+<div class="pc-header empleado">
+<div class="pc-avatar">JG</div>
+<div><div class="pc-name">Juan (empleado)</div><div class="pc-sub">Perfil: Empleado · acceso restringido</div></div>
+</div>
+<div class="pc-body">
+<div class="pc-row"><div class="pc-k">Formación</div><div class="pc-v pending">Pendiente: 2da entrevista</div></div>
+<div class="pc-row"><div class="pc-k">Dispositivo</div><div class="pc-v pending">Pendiente</div></div>
+<div class="pc-row"><div class="pc-k">Nivel tecnológico</div><div class="pc-v pending">Pendiente</div></div>
+<div class="pc-row"><div class="pc-k">Visión</div><div class="pc-v pending">Pendiente</div></div>
+<div class="pc-row"><div class="pc-k">Daltonismo</div><div class="pc-v pending">Pendiente</div></div>
+<div class="pc-row"><div class="pc-k">Dificultad motriz</div><div class="pc-v pending">Pendiente</div></div>
+<div class="pc-row"><div class="pc-k">Acceso</div><div class="pc-v warn">Solo: registro de ventas + consulta de stock. Sin precios de costo, sin reportes, sin configuración</div></div>
+</div>
+</div>
+</div>
+<div class="md-callout md-callout--warning mt-4"><span aria-hidden="true" class="md-icon">warning</span><div class="md-callout__body">El diseño de la interfaz de Juan no puede empezar hasta completar su perfil. Su interfaz puede ser más simple que la de Roberto si tiene mayor comodidad tecnológica, o requerir fuentes aún más grandes si tiene alguna condición visual.</div></div>
+<!-- PRÓXIMOS PASOS -->
+<div class="md-card concept-card md-card--outlined mt-6">
+<h3 class="concept-title">Próximos pasos antes de programar</h3>
+<div class="steps-list">
+<div class="step-item">
+<div class="step-circle">1</div>
+<div class="step-body"><div class="step-title">Entrevistar a Juan (empleado)</div><div class="step-desc">Completar el perfil de usuario pendiente. Aplicar el mismo formulario v2.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">2</div>
+<div class="step-body"><div class="step-title">Replicar la entrevista en 2-3 ferreterías más</div><div class="step-desc">Validar que el problema no es exclusivo de Roberto. KR del Objetivo 3.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">3</div>
+<div class="step-body"><div class="step-title">Hacer el Benchmarking</div><div class="step-desc">¿Qué sistemas existen? ¿Por qué Roberto no los usa? Estudiar la competencia.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">4</div>
+<div class="step-body"><div class="step-title">Armar el mockup en Figma</div><div class="step-desc">Frame 390×844px, fuente mínima 18px, variante de modo oscuro incluida.</div></div>
+</div>
+<div class="step-item">
+<div class="step-circle">5</div>
+<div class="step-body"><div class="step-title">Volver con Roberto a validar el prototipo</div><div class="step-desc">Antes de programar. Registrar el feedback como hito en el control de cambios.</div></div>
+</div>
+</div>
+</div>
+    </div>
+  </div>
+  <nav class="md-button-group md-button-group--spread md-button-group--fill section-pager" aria-label="Navegación entre secciones">
+    <a class="md-button md-button--outlined" href="#okrs"><span class="md-icon" aria-hidden="true">arrow_back</span><span>Anterior</span></a>
+    <a class="md-button md-button--filled" href="https://lpedaci.github.io/ev_proy-landing-casos/"><span>Ver todos los casos</span><span class="md-icon" aria-hidden="true">arrow_forward</span></a>
+  </nav>
 </section>
 
-<div class="divider"></div>
+      </main>
 
-<!-- 02 ENTREVISTA -->
-<section id="entrevista">
-  <div class="sec-label">02 — Investigación de campo</div>
-  <h2 class="sec-title">Las entrevistas</h2>
-  <p class="sec-desc">Todo proyecto requiere al menos dos entrevistas. La primera para conocer al usuario y su entorno. La segunda, con ese contexto, para relevar el problema en profundidad y definir los requerimientos.</p>
-
-  <div class="split">
-    <div class="split-explain">
-      <div class="explain-card">
-        <div class="explain-num">02</div>
-        <div class="explain-title">Dos entrevistas, no una</div>
-        <div class="explain-body">
-          <p><strong>Primera entrevista — Conocer al usuario y su entorno.</strong> El objetivo no es todavía levantar requerimientos. Es entender quién es Roberto, cómo trabaja, qué siente que está mal y cuál es el contexto general de la ferretería. Se usan los bloques A, B y C. Dura aproximadamente 30 minutos y permite al equipo llegar a la segunda entrevista con contexto real.</p>
-          <p><strong>Segunda entrevista — Relevar el problema en profundidad.</strong> Con el contexto de la primera, el equipo puede hacer preguntas más precisas: cuántos usuarios van a operar el sistema, qué restricciones de acceso necesita, qué datos de accesibilidad condicionan el diseño de la interfaz. Se usan los bloques D, E, F, G y H. Esta entrevista produce los datos que definen los requerimientos funcionales y no funcionales.</p>
-          <p>Sin esta separación, el equipo llega a la primera reunión con preguntas que el usuario no puede responder porque aún no confía ni entiende para qué sirven.</p>
-        </div>
+<aside class="outline-rail" aria-labelledby="outline-title">
+  <div class="md-card md-card--outlined outline-card">
+    <div class="outline-head">
+      <div class="outline-head__row">
+        <h2 id="outline-title" class="card-title">Recorrido del caso</h2>
+        <button type="button" class="md-icon-button outline-toggle" id="outline-toggle" aria-expanded="true" aria-label="Plegar el recorrido del caso"><span class="md-icon icon-collapse" aria-hidden="true">right_panel_close</span><span class="md-icon icon-expand" aria-hidden="true">right_panel_open</span></button>
       </div>
-      <div class="explain-card">
-        <div class="explain-title">¿Qué se obtiene en cada entrevista?</div>
-        <div class="explain-body">
-          <p><strong>Primera (bloques A, B, C):</strong> perfil de Roberto, dispositivos y tecnología que usa, cantidad de personas en la ferretería. Con esto el equipo sabe si el sistema es mobile-first, si necesita modo offline y cuántos perfiles hay que diseñar.</p>
-          <p><strong>Segunda (bloques D al H):</strong> descripción detallada del problema actual, cuantificación con Likert, condiciones de accesibilidad y visión, profundización por sondeo, y cierre de viabilidad comercial. Con esto el equipo define los RF, los RNF y la línea de base para el Benchmarking.</p>
-          <p>Los bloques B (tecnología) y F (accesibilidad) son los más frecuentemente omitidos. Sin ellos, el equipo puede diseñar para la plataforma equivocada o para un usuario imaginario.</p>
-        </div>
-      </div>
-      <div class="explain-card">
-        <div class="explain-title">Las 4 estructuras posibles</div>
-        <div class="explain-body">
-          <div class="steps-list">
-            <div class="step-item">
-              <div class="step-circle" style="width:36px;height:36px;font-size:.75rem;background:#185fa5;">▲</div>
-              <div class="step-body"><div class="step-title">Pirámide</div><div class="step-desc">Empieza con preguntas cerradas (contexto), luego abre hacia preguntas abiertas. Para usuarios que necesitan ganar confianza.</div></div>
-            </div>
-            <div class="step-item">
-              <div class="step-circle" style="width:36px;height:36px;font-size:.75rem;background:#0f6e56;">▼</div>
-              <div class="step-body"><div class="step-title">Embudo</div><div class="step-desc">Empieza amplio y va cerrando. Ideal para explorar opiniones antes de llegar a conclusiones concretas.</div></div>
-            </div>
-            <div class="step-item">
-              <div class="step-circle" style="width:36px;height:36px;font-size:.75rem;background:#534ab7;">◆</div>
-              <div class="step-body"><div class="step-title">Diamante</div><div class="step-desc">Combina ambas: cierra → abre → cierra. Para entrevistas equilibradas donde se necesita confirmar.</div></div>
-            </div>
-            <div class="step-item">
-              <div class="step-circle" style="width:36px;height:36px;font-size:.75rem;background:#993556;">…</div>
-              <div class="step-body"><div class="step-title">Sondeo</div><div class="step-desc">Sin estructura fija. Se adapta a las respuestas. Para cuando el usuario da respuestas vagas que hay que profundizar.</div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="note-box info">
-        <strong>Importante:</strong> Los bloques B (tecnología) y F (accesibilidad) son los que más impactan en el diseño final. Sin esas preguntas, el equipo no sabe en qué plataforma construir el sistema ni cómo diseñar la interfaz para el usuario real.
-      </div>
+      <p class="card-sub" id="outline-count" aria-live="polite">0 de 6 secciones recorridas</p>
+      <div class="md-linear-progress" role="progressbar" aria-labelledby="outline-count" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="outline-progress"><span class="md-linear-progress__bar" id="outline-bar"></span></div>
     </div>
-
-    <!-- FORM -->
-    <div>
-      <div class="form-container">
-        <div class="fc-header">
-          <h3>Entrevista de relevamiento — Ferretería El Tornillo</h3>
-          <p>Entrevistado: Roberto Fernández &nbsp;·&nbsp; Versión 2 &nbsp;·&nbsp; ~45 minutos</p>
-        </div>
-        <div class="fc-progress"><div class="fc-bar" id="fc-bar"></div></div>
-
-        <!-- BLOQUE A -->
-        <div class="form-block open">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">A</div>
-            <div class="fb-title">Perfil del entrevistado</div>
-            <div class="fb-badge piramide">Pirámide</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box info" style="margin-bottom:.75rem;">Preguntas cerradas para contextualizar antes de abrir el diálogo. El entrevistado se relaja respondiendo cosas concretas.</div>
-            <div class="fq">
-              <div class="fq-label">1. ¿Cuántos años lleva al frente de la ferretería? <span class="fq-type c">cerrada</span></div>
-              <select onchange="updateProgress()"><option value="">— seleccionar —</option><option>Menos de 5 años</option><option>5 a 10 años</option><option>11 a 20 años</option><option>Más de 20 años</option></select>
-            </div>
-            <div class="fq">
-              <div class="fq-label">2. ¿Cuántas personas trabajan en el local? <span class="fq-type c">cerrada</span></div>
-              <select onchange="updateProgress()"><option value="">— seleccionar —</option><option>Solo yo</option><option>2 personas</option><option>3 a 5 personas</option><option>Más de 5</option></select>
-            </div>
-            <div class="fq">
-              <div class="fq-label">3. ¿Usa actualmente algún sistema para gestionar el stock? <span class="fq-type c">cerrada</span></div>
-              <div class="radio-group">
-                <label><input type="radio" name="q3" onchange="updateProgress()"> Sí, un software específico</label>
-                <label><input type="radio" name="q3" onchange="updateProgress()"> Sí, Excel / planilla</label>
-                <label><input type="radio" name="q3" onchange="updateProgress()"> No, solo papel</label>
-                <label><input type="radio" name="q3" onchange="updateProgress()"> No uso ningún sistema</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BLOQUE B -->
-        <div class="form-block">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">B</div>
-            <div class="fb-title">Tecnología y dispositivos <span class="new-tag">nuevo</span></div>
-            <div class="fb-badge piramide">Pirámide</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box success" style="margin-bottom:.75rem;">Este bloque determina la <strong>plataforma</strong> del sistema. Si Roberto usa el celular, el sistema es mobile-first. Si el WiFi es inestable, el sistema necesita modo offline. Sin estas respuestas, el equipo puede diseñar para la plataforma equivocada.</div>
-            <div class="fq">
-              <div class="fq-label">4. ¿Qué dispositivo usa más en su día a día en el local? <span class="fq-type c">cerrada</span></div>
-              <div class="fq-hint">→ Define la plataforma principal del sistema.</div>
-              <div class="radio-group">
-                <label><input type="radio" name="q4" onchange="updateProgress()"> Celular (smartphone)</label>
-                <label><input type="radio" name="q4" onchange="updateProgress()"> Computadora de escritorio</label>
-                <label><input type="radio" name="q4" onchange="updateProgress()"> Notebook / laptop</label>
-                <label><input type="radio" name="q4" onchange="updateProgress()"> Tablet</label>
-                <label><input type="radio" name="q4" onchange="updateProgress()"> No uso ninguno regularmente</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">5. ¿Qué aplicaciones usa habitualmente? <span class="fq-type o">abierta</span></div>
-              <div class="fq-hint">→ Explorar WhatsApp, redes sociales, banca online, apps de pedidos. Revela patrones de interacción ya conocidos por el usuario.</div>
-              <textarea placeholder="Notas del entrevistador..." oninput="updateProgress()"></textarea>
-            </div>
-            <div class="fq">
-              <div class="fq-label">6. ¿Preferiría usar el sistema en el celular o en una computadora? <span class="fq-type c">cerrada</span></div>
-              <div class="radio-group">
-                <label><input type="radio" name="q6" onchange="updateProgress()"> En el celular, lo tengo siempre a mano</label>
-                <label><input type="radio" name="q6" onchange="updateProgress()"> En la computadora del local</label>
-                <label><input type="radio" name="q6" onchange="updateProgress()"> Me es indistinto</label>
-                <label><input type="radio" name="q6" onchange="updateProgress()"> Dependería de qué tan fácil sea</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">7. ¿Tiene conexión a internet en el local? ¿Es estable? <span class="fq-type c">cerrada</span></div>
-              <div class="fq-hint">→ Define si el sistema puede ser 100% online o necesita modo offline. Esto puede cambiar toda la arquitectura.</div>
-              <div class="radio-group">
-                <label><input type="radio" name="q7" onchange="updateProgress()"> Sí, WiFi estable</label>
-                <label><input type="radio" name="q7" onchange="updateProgress()"> Sí, pero con cortes frecuentes</label>
-                <label><input type="radio" name="q7" onchange="updateProgress()"> Solo datos móviles del celular</label>
-                <label><input type="radio" name="q7" onchange="updateProgress()"> No tengo internet en el local</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BLOQUE C -->
-        <div class="form-block">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">C</div>
-            <div class="fb-title">Usuarios del sistema <span class="new-tag">nuevo</span></div>
-            <div class="fb-badge embudo">Embudo</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box success" style="margin-bottom:.75rem;">Cada persona que interactúa con el sistema es un perfil nuevo con accesos, pantallas y lógica distinta. No preguntar esto genera sistemas con un solo perfil que luego no escalan.</div>
-            <div class="fq">
-              <div class="fq-label">8. ¿Hay otras personas que podrían usar el sistema? <span class="fq-type c">cerrada</span></div>
-              <div class="radio-group">
-                <label><input type="radio" name="q8" onchange="updateProgress()"> No, solo yo</label>
-                <label><input type="radio" name="q8" onchange="updateProgress()"> Sí, mi empleado/a</label>
-                <label><input type="radio" name="q8" onchange="updateProgress()"> Sí, más de una persona</label>
-                <label><input type="radio" name="q8" onchange="updateProgress()"> A veces me ayuda un familiar</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">9. ¿Qué tareas haría cada persona en el sistema? <span class="fq-type s">sondeo</span></div>
-              <div class="fq-hint">→ Detectar si todos necesitan acceso completo o si hay operaciones exclusivas del dueño.</div>
-              <textarea placeholder="Ej: Juan solo registra ventas. Yo quiero ser el único que puede ver los precios de costo..." oninput="updateProgress()"></textarea>
-            </div>
-            <div class="fq">
-              <div class="fq-label">10. ¿Le preocuparía que un empleado pudiera ver o modificar algo que no debería? <span class="fq-type c">cerrada</span></div>
-              <div class="fq-hint">→ Mide la necesidad real de un sistema de permisos. Si dice sí, hay que contemplar roles en los RF.</div>
-              <div class="radio-group">
-                <label><input type="radio" name="q10" onchange="updateProgress()"> Sí, hay cosas que solo yo debo ver</label>
-                <label><input type="radio" name="q10" onchange="updateProgress()"> No me molestaría que vea todo</label>
-                <label><input type="radio" name="q10" onchange="updateProgress()"> No lo había pensado</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BLOQUE D -->
-        <div class="form-block">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">D</div>
-            <div class="fb-title">Situación actual</div>
-            <div class="fb-badge embudo">Embudo</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box info" style="margin-bottom:.75rem;">Preguntas abiertas para que Roberto cuente su historia. Acá aparecen los síntomas. El entrevistador escucha y toma notas, no interrumpe.</div>
-            <div class="fq">
-              <div class="fq-label">11. Contame cómo es un día típico de trabajo en el local. <span class="fq-type o">abierta</span></div>
-              <div class="fq-hint">→ Escuchar sin interrumpir. Anotar palabras clave sobre el flujo de trabajo.</div>
-              <textarea placeholder="Notas del entrevistador..." oninput="updateProgress()"></textarea>
-            </div>
-            <div class="fq">
-              <div class="fq-label">12. ¿Cómo sabe qué productos tiene en stock y cuándo pedir más? <span class="fq-type o">abierta</span></div>
-              <div class="fq-hint">→ Explorar si hay un proceso formal o es "de memoria".</div>
-              <textarea placeholder="Notas del entrevistador..." oninput="updateProgress()"></textarea>
-            </div>
-            <div class="fq">
-              <div class="fq-label">13. ¿Le pasó que un cliente pidió algo que no tenía, o que compró de más? <span class="fq-type o">abierta</span></div>
-              <div class="fq-hint">→ Detectar la pérdida económica real. Preguntar con qué frecuencia ocurre.</div>
-              <textarea placeholder="Notas del entrevistador..." oninput="updateProgress()"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <!-- BLOQUE E -->
-        <div class="form-block">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">E</div>
-            <div class="fb-title">Cuantificación del problema <span style="font-size:.72rem;color:#185fa5;font-weight:600;">· 1ª entrevista</span></div>
-            <div class="fb-badge likert">Escala Likert</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box info" style="margin-bottom:.75rem;">Las opiniones se vuelven <strong>datos medibles</strong>. "Me cuesta mucho" → 4/5. "Pierdo bastantes ventas" → 6–15 por mes. Estos números son la <strong>línea de base</strong> para el Benchmarking.</div>
-            <div class="fq">
-              <div class="fq-label">14. ¿Cuánto tiempo le lleva hacer un control de stock manual? <span class="fq-type c">cerrada</span></div>
-              <select onchange="updateProgress()"><option value="">— seleccionar —</option><option>Menos de 30 min</option><option>30 min a 1 hora</option><option>1 a 3 horas</option><option>Más de 3 horas</option><option>No lo hago regularmente</option></select>
-            </div>
-            <div class="fq">
-              <div class="fq-label">15. ¿Cuántas ventas por mes cree que pierde por falta de stock? <span class="fq-type c">cerrada</span></div>
-              <select onchange="updateProgress()"><option value="">— seleccionar —</option><option>Ninguna</option><option>1 a 5</option><option>6 a 15</option><option>Más de 15</option></select>
-            </div>
-            <div class="fq">
-              <div class="fq-label">16. ¿Qué tan difícil le resulta controlar el stock hoy? <span class="fq-type l">Likert 1–5</span></div>
-              <div class="fq-hint">→ 1 = muy fácil, 5 = muy difícil. Línea de base de dificultad.</div>
-              <div class="likert-row">
-                <label><input type="radio" name="q16" onchange="updateProgress()">1<br><small>Muy fácil</small></label>
-                <label><input type="radio" name="q16" onchange="updateProgress()">2</label>
-                <label><input type="radio" name="q16" onchange="updateProgress()">3</label>
-                <label><input type="radio" name="q16" onchange="updateProgress()">4</label>
-                <label><input type="radio" name="q16" onchange="updateProgress()">5<br><small>Muy difícil</small></label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">17. ¿Qué tan cómodo se siente usando tecnología en general? <span class="fq-type l">Likert 1–5</span></div>
-              <div class="fq-hint">→ Define la complejidad máxima admisible de la interfaz. Restringe el diseño HCI.</div>
-              <div class="likert-row">
-                <label><input type="radio" name="q17" onchange="updateProgress()">1<br><small>Nada cómodo</small></label>
-                <label><input type="radio" name="q17" onchange="updateProgress()">2</label>
-                <label><input type="radio" name="q17" onchange="updateProgress()">3</label>
-                <label><input type="radio" name="q17" onchange="updateProgress()">4</label>
-                <label><input type="radio" name="q17" onchange="updateProgress()">5<br><small>Muy cómodo</small></label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BLOQUE F -->
-        <div class="form-block">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">F</div>
-            <div class="fb-title">Accesibilidad y visión <span class="new-tag">nuevo</span> <span style="font-size:.72rem;color:#0f6e56;font-weight:600;">· 2ª entrevista</span></div>
-            <div class="fb-badge embudo">Embudo + Sondeo</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box success" style="margin-bottom:.75rem;">La accesibilidad no es un bonus: es un <strong>requerimiento no funcional</strong>. Si el usuario tiene dificultad visual y el equipo no lo sabe, entrega un sistema que el cliente no puede usar cómodamente.</div>
-            <div class="fq">
-              <div class="fq-label">18. ¿Usa anteojos o lentes para leer o trabajar con pantallas? <span class="fq-type c">cerrada</span></div>
-              <div class="radio-group">
-                <label><input type="radio" name="q18" onchange="updateProgress()"> No, veo bien sin lentes</label>
-                <label><input type="radio" name="q18" onchange="updateProgress()"> Sí, para leer de cerca (presbicia)</label>
-                <label><input type="radio" name="q18" onchange="updateProgress()"> Sí, para ver de lejos (miopía)</label>
-                <label><input type="radio" name="q18" onchange="updateProgress()"> Sí, para ambas cosas</label>
-                <label><input type="radio" name="q18" onchange="updateProgress()"> Tengo indicación pero no los uso</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">19. ¿Le cuesta leer textos pequeños en el celular? <span class="fq-type s">sondeo</span></div>
-              <div class="fq-hint">→ Detectar si el tamaño de fuente mínimo necesita ajustarse. Impacta en cada pantalla del diseño.</div>
-              <div class="radio-group">
-                <label><input type="radio" name="q19" onchange="updateProgress()"> Sí, suelo agrandar el texto o hacer zoom</label>
-                <label><input type="radio" name="q19" onchange="updateProgress()"> A veces, cuando el texto es muy chico</label>
-                <label><input type="radio" name="q19" onchange="updateProgress()"> No, no me cuesta</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">20. ¿Tiene dificultad para distinguir ciertos colores? ¿Confunde el rojo con el verde? <span class="fq-type c">cerrada</span></div>
-              <div class="fq-hint">→ Detectar daltonismo. Si lo hay, el sistema no puede usar solo color para indicar estados de stock.</div>
-              <div class="radio-group">
-                <label><input type="radio" name="q20" onchange="updateProgress()"> No, distingo bien los colores</label>
-                <label><input type="radio" name="q20" onchange="updateProgress()"> Sí, a veces confundo rojos y verdes</label>
-                <label><input type="radio" name="q20" onchange="updateProgress()"> Sí, tengo daltonismo diagnosticado</label>
-                <label><input type="radio" name="q20" onchange="updateProgress()"> No estoy seguro</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">21. ¿Le molesta trabajar mucho tiempo frente a una pantalla muy brillante? <span class="fq-type c">cerrada</span></div>
-              <div class="fq-hint">→ Evaluar si es necesario ofrecer modo oscuro desde el inicio del desarrollo.</div>
-              <div class="radio-group">
-                <label><input type="radio" name="q21" onchange="updateProgress()"> Sí, me cansa la vista bastante</label>
-                <label><input type="radio" name="q21" onchange="updateProgress()"> A veces, depende del ambiente</label>
-                <label><input type="radio" name="q21" onchange="updateProgress()"> No, no me molesta</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">22. ¿Tiene alguna dificultad motriz en las manos (artritis, temblor, pantallas táctiles)? <span class="fq-type c">cerrada</span></div>
-              <div class="fq-hint">→ Si hay dificultad motriz, los botones deben ser más grandes y espaciados. Evitar gestos complejos.</div>
-              <div class="radio-group">
-                <label><input type="radio" name="q22" onchange="updateProgress()"> No, ninguna</label>
-                <label><input type="radio" name="q22" onchange="updateProgress()"> Sí, tengo artritis o dolor en las manos</label>
-                <label><input type="radio" name="q22" onchange="updateProgress()"> A veces me cuesta en pantallas táctiles pequeñas</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- BLOQUE G -->
-        <div class="form-block">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">G</div>
-            <div class="fb-title">Profundización <span style="font-size:.72rem;color:#0f6e56;font-weight:600;">· 2ª entrevista</span></div>
-            <div class="fb-badge sondeo">Sondeo</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box info" style="margin-bottom:.75rem;">Preguntas que se disparan según lo que apareció antes. No son fijas: el entrevistador elige cuáles hacer según las respuestas del bloque D.</div>
-            <div class="fq">
-              <div class="fq-label">23. [Si mencionó pérdidas] ¿Puede darme un ejemplo concreto? <span class="fq-type s">sondeo</span></div>
-              <textarea placeholder="Notas del entrevistador..." oninput="updateProgress()"></textarea>
-            </div>
-            <div class="fq">
-              <div class="fq-label">24. [Si usa Excel] ¿Qué es lo que más le cuesta de mantenerlo? <span class="fq-type s">sondeo</span></div>
-              <textarea placeholder="Notas del entrevistador..." oninput="updateProgress()"></textarea>
-            </div>
-            <div class="fq">
-              <div class="fq-label">25. Si tuviera una herramienta que resolviera esto, ¿qué esperaría que hiciera primero? <span class="fq-type s">sondeo</span></div>
-              <div class="fq-hint">→ Clave para priorizar los requerimientos funcionales. La respuesta define el RF de alta prioridad.</div>
-              <textarea placeholder="Notas del entrevistador..." oninput="updateProgress()"></textarea>
-            </div>
-          </div>
-        </div>
-
-        <!-- BLOQUE H -->
-        <div class="form-block">
-          <div class="form-block-header" onclick="toggleBlock(this)">
-            <div class="fb-num">H</div>
-            <div class="fb-title">Viabilidad comercial <span style="font-size:.72rem;color:#0f6e56;font-weight:600;">· 2ª entrevista</span></div>
-            <div class="fb-badge diamante">Diamante — cierre</div>
-            <div class="fb-arrow">▼</div>
-          </div>
-          <div class="form-block-body">
-            <div class="note-box info" style="margin-bottom:.75rem;">Determina si el producto es vendible. Cierre del diamante: volvemos a preguntas cerradas para confirmar la viabilidad del proyecto.</div>
-            <div class="fq">
-              <div class="fq-label">26. ¿Conoce algún sistema de gestión de stock para ferreterías? <span class="fq-type c">cerrada</span></div>
-              <div class="radio-group">
-                <label><input type="radio" name="q26" onchange="updateProgress()"> Sí, y lo uso</label>
-                <label><input type="radio" name="q26" onchange="updateProgress()"> Sí, pero no lo uso (¿por qué? ___)</label>
-                <label><input type="radio" name="q26" onchange="updateProgress()"> No conozco ninguno</label>
-              </div>
-            </div>
-            <div class="fq">
-              <div class="fq-label">27. ¿Estaría dispuesto a pagar una suscripción mensual por una app que le ahorre tiempo? <span class="fq-type c">cerrada</span></div>
-              <select onchange="updateProgress()"><option value="">— seleccionar —</option><option>No pagaría nada</option><option>Hasta $5.000/mes</option><option>$5.000 a $15.000/mes</option><option>Más de $15.000/mes si vale la pena</option></select>
-            </div>
-            <div class="fq">
-              <div class="fq-label">28. ¿Lo recomendaría a otros ferreteros si funcionara bien? <span class="fq-type c">cerrada</span></div>
-              <div class="radio-group">
-                <label><input type="radio" name="q28" onchange="updateProgress()"> Sí, sin dudarlo</label>
-                <label><input type="radio" name="q28" onchange="updateProgress()"> Tal vez, dependería del precio</label>
-                <label><input type="radio" name="q28" onchange="updateProgress()"> No lo recomendaría</label>
-              </div>
-            </div>
-            <div class="note-box" style="margin-top:.75rem;">Registrar esta entrevista como hito en el control de cambios: fecha, entrevistador, versión del formulario (v2).</div>
-          </div>
-        </div>
-      </div>
+    <ol class="md-list outline-list">
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#caso" data-section="caso">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">person_search</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">El usuario real</span><span class="md-list-item__supporting">01 · Lectura</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#entrevista" data-section="entrevista">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">assignment</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Las entrevistas</span><span class="md-list-item__supporting">02 · Formulario interactivo</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#analisis" data-section="analisis">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">analytics</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Análisis de resultados</span><span class="md-list-item__supporting">03 · Síntomas, causas y línea de base</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#requerimientos" data-section="requerimientos">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">checklist</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Requerimientos</span><span class="md-list-item__supporting">04 · RF, RNF, ISW y limitaciones</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#okrs" data-section="okrs">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">flag</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">OKRs del proyecto</span><span class="md-list-item__supporting">05 · Objetivos y Key Results</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+      <li><a class="md-list-item md-list-item--interactive outline-item" href="#perfiles" data-section="perfiles">
+        <span class="outline-item__icon"><span class="md-icon" aria-hidden="true">group</span></span>
+        <span class="md-list-item__text"><span class="md-list-item__headline">Perfiles de usuario</span><span class="md-list-item__supporting">06 · Fichas y próximos pasos</span></span>
+        <span class="outline-item__state"><span class="md-icon md-icon--filled state-done" aria-hidden="true">check_circle</span><span class="md-icon state-todo" aria-hidden="true">radio_button_unchecked</span><span class="md-visually-hidden state-text">Pendiente</span></span>
+      </a></li>
+    </ol>
+  </div>
+</aside>
     </div>
   </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- 03 ANÁLISIS -->
-<section id="analisis">
-  <div class="sec-label">03 — De la respuesta al dato</div>
-  <h2 class="sec-title">Análisis de resultados</h2>
-  <p class="sec-desc">Suponemos que Roberto respondió. Ahora transformamos sus respuestas en la línea de base del proyecto y separamos síntomas de causas reales.</p>
-
-  <div class="split">
-    <div class="split-explain">
-      <div class="explain-card">
-        <div class="explain-num">03</div>
-        <div class="explain-title">Síntomas vs. causas</div>
-        <div class="explain-body">
-          <p>El error más común: el equipo construye una solución al síntoma en lugar de a la causa. Si Roberto dice "a veces no tengo lo que el cliente pide" y el sistema solo muestra una alerta cuando el stock llega a cero, el problema no se resuelve.</p>
-          <p>La solución correcta ataca la <strong>causa</strong>: no hay actualización automática de stock por venta, y no hay señal de reposición anticipada.</p>
-        </div>
-      </div>
-      <div class="explain-card">
-        <div class="explain-title">La línea de base</div>
-        <div class="explain-body">
-          <p>Los números de la entrevista son la <strong>línea de base</strong>: el punto de partida medible. Al final del proyecto, el equipo tiene que volver con Roberto, repetir las mismas preguntas, y demostrar que los números mejoraron.</p>
-          <p>Sin línea de base, no hay forma de probar que el sistema funcionó.</p>
-        </div>
-      </div>
-      <div class="explain-card" style="border-color:#c45e1a22;background:#fff9f5;">
-        <div class="explain-title" style="color:var(--warm);">Las respuestas de Roberto</div>
-        <div class="explain-body">
-          <p>Celular como dispositivo principal · WhatsApp y Mercado Libre · WiFi con cortes frecuentes · Dos usuarios (él + Juan) · Le preocupa que Juan vea los precios de costo · Presbicia, usa lentes de lectura · Hace zoom en el celular · La pantalla brillante le cansa la vista · Sin daltonismo · Sin dificultad motriz</p>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <!-- SÍNTOMAS vs CAUSAS -->
-      <div class="explain-card" style="margin-bottom:1rem;">
-        <div class="explain-title" style="margin-bottom:1rem;">Del síntoma a la causa real</div>
-        <div class="impact-matrix">
-          <div class="im-header"><div>Síntoma (lo que dice)</div><div>Causa real (lo que es)</div><div>Solución técnica</div></div>
-          <div class="im-row">
-            <div class="im-source">"A veces no tengo lo que piden"</div>
-            <div class="im-finding">No hay actualización automática de stock ni alerta de reposición</div>
-            <div class="im-impact">RF01 — Registro de ventas con descuento automático + RF02 — Alertas de stock mínimo</div>
-          </div>
-          <div class="im-row">
-            <div class="im-source">"El control me lleva 1–3 horas"</div>
-            <div class="im-finding">El inventario es manual; no existe registro digital actualizado por venta</div>
-            <div class="im-impact">RF01 — Al registrar una venta, el stock se actualiza solo</div>
-          </div>
-          <div class="im-row">
-            <div class="im-source">"Compro de más y no vendo"</div>
-            <div class="im-finding">No hay historial de rotación por producto; compra por intuición</div>
-            <div class="im-impact">RF04 — Historial de rotación + RF05 — Lista de pedido automática</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- LÍNEA DE BASE -->
-      <div class="explain-card">
-        <div class="explain-title" style="margin-bottom:1rem;">Línea de base — todos los datos medibles</div>
-        <div class="baseline-grid">
-          <div class="baseline-card"><div class="bc-label">Tiempo de control de stock</div><div class="bc-before">1 – 3 horas</div><div class="bc-after">→ objetivo: &lt;10 min</div></div>
-          <div class="baseline-card"><div class="bc-label">Ventas perdidas / mes</div><div class="bc-before">6 – 15</div><div class="bc-after">→ objetivo: 0 – 2</div></div>
-          <div class="baseline-card"><div class="bc-label">Dificultad del stock (Likert)</div><div class="bc-before">4 / 5</div><div class="bc-after">→ objetivo: ≤ 2/5</div></div>
-          <div class="baseline-card"><div class="bc-label">Comodidad tecnológica</div><div class="bc-before">2 / 5</div><div class="bc-warn">→ restricción HCI</div></div>
-          <div class="baseline-card bc-new"><div class="bc-label">Plataforma preferida ★</div><div class="bc-before" style="font-size:.9rem;color:var(--warn);">Celular</div><div class="bc-warn">→ diseño mobile-first</div></div>
-          <div class="baseline-card bc-new"><div class="bc-label">Conectividad en el local ★</div><div class="bc-before" style="font-size:.9rem;color:var(--warn);">WiFi inestable</div><div class="bc-warn">→ requiere modo offline</div></div>
-          <div class="baseline-card bc-new"><div class="bc-label">Usuarios del sistema ★</div><div class="bc-before" style="font-size:.9rem;color:var(--warn);">2 (Roberto + Juan)</div><div class="bc-warn">→ sistema multiusuario</div></div>
-          <div class="baseline-card bc-new"><div class="bc-label">Condición visual ★</div><div class="bc-before" style="font-size:.9rem;color:var(--warn);">Presbicia + zoom</div><div class="bc-warn">→ fuente mín. 18px</div></div>
-          <div class="baseline-card bc-new"><div class="bc-label">Fatiga visual ★</div><div class="bc-before" style="font-size:.9rem;color:var(--warn);">Pantalla brillante</div><div class="bc-warn">→ modo oscuro requerido</div></div>
-          <div class="baseline-card"><div class="bc-label">Disposición a pagar</div><div class="bc-before" style="color:var(--accent2);">hasta $15.000/mes</div><div class="bc-after">→ viable comercialmente</div></div>
-        </div>
-        <div class="note-box success" style="margin-top:1rem;">★ = datos que solo se obtienen con los bloques nuevos de la entrevista (B, C y F).</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- 04 REQUERIMIENTOS -->
-<section id="requerimientos">
-  <div class="sec-label">04 — El documento técnico</div>
-  <h2 class="sec-title">Requerimientos funcionales y no funcionales</h2>
-  <p class="sec-desc">Cada requerimiento debe poder trazarse hasta una respuesta concreta de la entrevista. Si no puede, no tiene justificación para estar en el proyecto.</p>
-
-  <div class="split">
-    <div class="split-explain">
-      <div class="explain-card">
-        <div class="explain-num">04</div>
-        <div class="explain-title">RF, RNF, ISW y Limitaciones</div>
-        <div class="explain-body">
-          <p><span class="explain-tag et-rf">RF</span> <strong>Requerimiento Funcional:</strong> describe <em>qué hace</em> el sistema. "El sistema debe registrar ventas y descontar el stock automáticamente."</p>
-          <p><span class="explain-tag et-rnf">RNF</span> <strong>No Funcional:</strong> describe <em>cómo lo hace</em>. "El sistema debe funcionar sin internet y sincronizar cuando vuelva la conexión." Los RNF son igual de obligatorios que los RF.</p>
-          <p><span class="explain-tag et-isw">ISW</span> <strong>Interfaces de Software:</strong> componentes del stack y cómo se articulan entre sí. "El backend Node.js expone una API REST que el frontend React consume." Corresponde a la sección 4.4 del documento.</p>
-          <p><span class="explain-tag et-lim">LIM</span> <strong>Limitaciones:</strong> lo que el sistema explícitamente <em>no va a hacer</em> en esta entrega. Define el alcance hacia el usuario y evita expectativas incorrectas. Corresponde a la sección 2.2 del documento.</p>
-          <p>Los RF marcados con <span class="new-tag">nuevo</span> nacen exclusivamente de los bloques B, C y F.</p>
-        </div>
-      </div>
-      <div class="explain-card">
-        <div class="explain-title">¿Dónde va cada uno en el documento?</div>
-        <div class="explain-body">
-          <p><span class="explain-tag et-rf">RF</span> Sección 4.1 — Requerimientos funcionales</p>
-          <p><span class="explain-tag et-rnf">RNF — plataforma</span> Sección 3.4.2 — Limitaciones de hardware</p>
-          <p><span class="explain-tag et-rnf">RNF — conectividad</span> Sección 3.4.6 — Protocolos señalados</p>
-          <p><span class="explain-tag et-rnf">RNF — accesibilidad</span> Sección 4.2 — Interfaces de usuario</p>
-          <p><span class="explain-tag et-rnf">RNF — seguridad</span> Sección 3.4.9 — Consideraciones de seguridad</p>
-          <p><span class="explain-tag et-isw">ISW</span> Sección 4.4 — Interfaces de software</p>
-          <p><span class="explain-tag et-lim">LIM</span> Sección 2.2 — Alcance del sistema</p>
-        </div>
-      </div>
-      <div class="explain-card" style="border-color:#fef3c722;background:#fffbeb;">
-        <div class="explain-title" style="color:#92400e;">Por qué las limitaciones son tan importantes</div>
-        <div class="explain-body">
-          <p>Un usuario que no sabe qué no hace el sistema asume que lo hace todo. Cuando descubre que no, lo vive como una promesa incumplida.</p>
-          <p>Documentar las limitaciones no es admitir debilidad del proyecto: es establecer un <strong>contrato claro de alcance</strong> que protege al equipo y genera confianza en el usuario.</p>
-          <p>Las limitaciones de esta entrega pueden convertirse en la sección 3.6 — Evolución previsible del sistema (funcionalidades para versiones futuras).</p>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="tab-nav">
-        <button class="tab-btn active" data-tab="rf" onclick="switchTab('rf')">Funcionales (RF)</button>
-        <button class="tab-btn" data-tab="rnf" onclick="switchTab('rnf')">No Funcionales (RNF)</button>
-        <button class="tab-btn" data-tab="isw" onclick="switchTab('isw')">Software (ISW)</button>
-        <button class="tab-btn" data-tab="lim" onclick="switchTab('lim')">Limitaciones</button>
-      </div>
-
-      <div class="tab-panel active" id="tab-rf">
-        <div style="overflow-x:auto;">
-          <table class="req-table">
-            <thead><tr><th>ID</th><th>Nombre</th><th>Prioridad</th><th>Origen</th></tr></thead>
-            <tbody>
-              <tr><td><div class="req-id">RF01</div></td><td><strong>Registro de ventas con descuento automático de stock</strong><div class="req-origin">Al registrar una venta, el sistema descuenta la cantidad sin intervención manual.</div></td><td><span class="req-prio prio-a">Alta</span></td><td style="font-size:.75rem;color:var(--ink3);">"Tardo horas en el control" + "a veces no tengo lo que piden"</td></tr>
-              <tr><td><div class="req-id">RF02</div></td><td><strong>Alerta de stock mínimo por producto</strong><div class="req-origin">Notificación cuando un producto llega al umbral configurable.</div></td><td><span class="req-prio prio-a">Alta</span></td><td style="font-size:.75rem;color:var(--ink3);">6–15 ventas perdidas por mes</td></tr>
-              <tr><td><div class="req-id">RF03</div></td><td><strong>Consulta de stock en tiempo real desde el mostrador</strong><div class="req-origin">Búsqueda optimizada para uso con una mano en celular.</div></td><td><span class="req-prio prio-a">Alta</span></td><td style="font-size:.75rem;color:var(--ink3);">"El cliente pide y no sé si tengo" + usa celular en el mostrador</td></tr>
-              <tr><td><div class="req-id">RF04</div></td><td><strong>Historial de rotación por producto</strong></td><td><span class="req-prio prio-m">Media</span></td><td style="font-size:.75rem;color:var(--ink3);">"Compro de más y no vendo"</td></tr>
-              <tr><td><div class="req-id">RF05</div></td><td><strong>Lista de pedido a proveedor exportable</strong></td><td><span class="req-prio prio-m">Media</span></td><td style="font-size:.75rem;color:var(--ink3);">"Pierdo tiempo revisando estantes para hacer pedidos"</td></tr>
-              <tr><td><div class="req-id">RF06 <span class="new-tag">nuevo</span></div></td><td><strong>Dos perfiles con permisos diferenciados</strong><div class="req-origin">Dueño: acceso total. Empleado: solo ventas y consulta. Sin precios de costo.</div></td><td><span class="req-prio prio-a">Alta</span></td><td style="font-size:.75rem;color:var(--ink3);">Bloque C: "Juan no debe ver precios de costo" (nuevo)</td></tr>
-              <tr><td><div class="req-id">RF07 <span class="new-tag">nuevo</span></div></td><td><strong>Funcionamiento offline con sincronización automática</strong></td><td><span class="req-prio prio-a">Alta</span></td><td style="font-size:.75rem;color:var(--ink3);">Bloque B: "WiFi con cortes frecuentes" (nuevo)</td></tr>
-              <tr><td><div class="req-id">RF08 <span class="new-tag">nuevo</span></div></td><td><strong>Envío de lista de pedido por WhatsApp</strong></td><td><span class="req-prio prio-m">Media</span></td><td style="font-size:.75rem;color:var(--ink3);">Bloque B: usa WhatsApp a diario (nuevo)</td></tr>
-              <tr><td><div class="req-id">RF09 <span class="new-tag">nuevo</span></div></td><td><strong>Modo oscuro conmutable por el usuario</strong></td><td><span class="req-prio prio-m">Media</span></td><td style="font-size:.75rem;color:var(--ink3);">Bloque F: pantalla brillante le cansa la vista (nuevo)</td></tr>
-              <tr><td><div class="req-id">RF10 <span class="new-tag">nuevo</span></div></td><td><strong>Onboarding guiado en el primer uso</strong></td><td><span class="req-prio prio-b">Baja</span></td><td style="font-size:.75rem;color:var(--ink3);">Bloque B: comodidad tecnológica 2/5 (nuevo)</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="tab-panel" id="tab-rnf">
-        <div style="overflow-x:auto;">
-          <table class="req-table">
-            <thead><tr><th>ID</th><th>Nombre y descripción</th><th>Categoría</th><th>Sección doc.</th></tr></thead>
-            <tbody>
-              <tr><td><div class="req-id">RNF-01</div></td><td><strong>Diseño mobile-first</strong><div class="req-origin">Todos los flujos críticos deben poder completarse con una sola mano en pantalla de 360–430px.</div></td><td><span class="explain-tag et-rnf" style="font-size:10px;">plataforma</span></td><td style="font-size:.75rem;color:var(--ink3);">3.4.2</td></tr>
-              <tr><td><div class="req-id">RNF-02</div></td><td><strong>Soporte para escala de texto al 150%</strong><div class="req-origin">El diseño no se rompe con el texto del sistema escalado. Usar unidades relativas (rem/em).</div></td><td><span class="explain-tag et-hci" style="font-size:10px;">accesibilidad</span></td><td style="font-size:.75rem;color:var(--ink3);">3.4.7</td></tr>
-              <tr><td><div class="req-id">RNF-03</div></td><td><strong>Fuente mínima 18px para texto de uso frecuente</strong><div class="req-origin">Todo texto crítico (productos, cantidades, alertas, botones) ≥ 18px. Origen: presbicia.</div></td><td><span class="explain-tag et-hci" style="font-size:10px;">accesibilidad</span></td><td style="font-size:.75rem;color:var(--ink3);">4.2</td></tr>
-              <tr><td><div class="req-id">RNF-04</div></td><td><strong>Contraste mínimo WCAG AA</strong><div class="req-origin">Ratio 4.5:1 para texto normal, 3:1 para texto grande. En ambos modos (claro y oscuro).</div></td><td><span class="explain-tag et-hci" style="font-size:10px;">accesibilidad</span></td><td style="font-size:.75rem;color:var(--ink3);">3.4.9</td></tr>
-              <tr><td><div class="req-id">RNF-05</div></td><td><strong>Estados del sistema nunca solo por color</strong><div class="req-origin">Toda alerta combina color + texto descriptivo o ícono. Buena práctica universal.</div></td><td><span class="explain-tag et-hci" style="font-size:10px;">accesibilidad</span></td><td style="font-size:.75rem;color:var(--ink3);">4.2</td></tr>
-              <tr><td><div class="req-id">RNF-06</div></td><td><strong>Funcionamiento offline sin pérdida de datos</strong><div class="req-origin">Opera sin internet, encola localmente, sincroniza automáticamente sin duplicados. Origen: WiFi con cortes.</div></td><td><span class="explain-tag et-rnf" style="font-size:10px;">conectividad</span></td><td style="font-size:.75rem;color:var(--ink3);">3.4.6</td></tr>
-              <tr><td><div class="req-id">RNF-07</div></td><td><strong>Aislamiento de datos entre perfiles</strong><div class="req-origin">El perfil Empleado no puede ver precios de costo. Control implementado en servidor, no solo en frontend.</div></td><td><span class="explain-tag et-rnf" style="font-size:10px;">seguridad</span></td><td style="font-size:.75rem;color:var(--ink3);">3.4.9</td></tr>
-              <tr><td><div class="req-id">RNF-08</div></td><td><strong>Tiempo de aprendizaje ≤ 30 minutos</strong><div class="req-origin">Un usuario con comodidad 2/5 completa el flujo principal sin ayuda en ≤30 min desde el primer uso.</div></td><td><span class="explain-tag et-hci" style="font-size:10px;">usabilidad</span></td><td style="font-size:.75rem;color:var(--ink3);">3.4.8</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB ISW -->
-      <div class="tab-panel" id="tab-isw">
-        <div class="note-box info" style="margin-bottom:1rem;">Las Interfaces de Software describen los <strong>componentes del stack y cómo se comunican entre sí</strong>. No es lo mismo que los RNF (que hablan de rendimiento y protocolos) ni que los RF (que hablan de funcionalidades). Corresponden a la sección 4.4 del documento.</div>
-        <div style="overflow-x:auto;">
-          <table class="req-table">
-            <thead><tr><th>ID</th><th>Componente</th><th>Tecnología / Stack</th><th>Rol en el sistema</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><div class="req-id">ISW01</div></td>
-                <td><strong>Frontend — Interfaz de usuario</strong><div class="req-origin">La app web que Roberto y Juan usan desde el celular o la PC del local para registrar ventas, consultar stock y ver alertas.</div></td>
-                <td style="font-size:.82rem;">React + Vite (responsive, mobile-first)<br><span style="color:var(--ink3);">Tailwind CSS · PWA-ready para instalación en celular</span></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Capa de presentación. Diseñada en Figma antes de programarse (sección 4.2.1). Debe funcionar correctamente con fuente del sistema operativo escalada al 150%.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id">ISW02</div></td>
-                <td><strong>Backend — API REST</strong><div class="req-origin">Servidor que gestiona la lógica de negocio: registro de ventas, actualización de stock, cálculo de alertas de mínimo y generación de reportes de rotación.</div></td>
-                <td style="font-size:.82rem;">Node.js + Express<br><span style="color:var(--ink3);">Autenticación: JWT · ORM: Prisma</span></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Expone endpoints REST que el frontend consume. Gestiona la lógica de permisos entre perfiles (Dueño vs. Empleado) a nivel de servidor, no solo de interfaz.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id">ISW03</div></td>
-                <td><strong>Base de datos</strong><div class="req-origin">Almacena productos, stock, ventas con timestamp, usuarios del sistema y umbrales de alerta por producto.</div></td>
-                <td style="font-size:.82rem;">PostgreSQL<br><span style="color:var(--ink3);">Cada venta registrada con fecha, producto, cantidad y usuario que la cargó</span></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Persistencia central. El historial de rotación (RF04) y los reportes de pedido (RF05) dependen de la integridad de esta capa.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id">ISW04</div></td>
-                <td><strong>Módulo de sincronización offline</strong><div class="req-origin">Cola local en el dispositivo que encola las operaciones realizadas sin conexión y las sincroniza cuando el WiFi se restablece.</div></td>
-                <td style="font-size:.82rem;">IndexedDB (browser) + Service Worker<br><span style="color:var(--ink3);">Estrategia: queue-and-sync con detección automática de reconexión</span></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Implementa RNF-06. Sin este módulo, una caída del WiFi en el local impide registrar ventas. Es crítico para el funcionamiento en campo.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id">ISW05</div></td>
-                <td><strong>Sistema de alertas</strong><div class="req-origin">Módulo del backend que evalúa el stock de cada producto después de cada venta y dispara una notificación si alguno llega al umbral mínimo configurado.</div></td>
-                <td style="font-size:.82rem;">Proceso background en Node.js<br><span style="color:var(--ink3);">Canal: notificación push vía PWA o WhatsApp API (a confirmar con Roberto)</span></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Implementa RF02. No requiere que Roberto tenga el dashboard abierto para recibir la alerta. Se dispara automáticamente en el servidor.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id">ISW06</div></td>
-                <td><strong>Integración de compartir — API nativa del SO</strong><div class="req-origin">Permite compartir la lista de pedido a proveedores directamente desde el sistema a través del menú nativo de compartir del celular (WhatsApp, email, etc.).</div></td>
-                <td style="font-size:.82rem;">Web Share API (nativa del navegador móvil)<br><span style="color:var(--ink3);">Sin integración de terceros — usa el menú de compartir del sistema operativo</span></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Implementa RF08. Roberto ya usa WhatsApp a diario; este mecanismo usa un patrón que ya conoce sin necesidad de configurar nada.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note-box info" style="margin-top:1rem;"><strong>Flujo de datos resumido:</strong> Celular/PC (ISW01 Frontend) → API REST (ISW02 Backend) → PostgreSQL (ISW03). Las alertas (ISW05) se disparan en el backend después de cada escritura. La sincronización offline (ISW04) actúa como capa intermedia en el dispositivo cuando no hay conexión.</div>
-      </div>
-
-      <!-- TAB LIMITACIONES -->
-      <div class="tab-panel" id="tab-lim">
-        <div class="note-box" style="margin-bottom:1rem;background:#fef3c7;border-color:#fcd34d;color:#78350f;">Las limitaciones definen el <strong>alcance explícito de la entrega</strong>. No son excusas ni debilidades del proyecto: son un contrato de honestidad con el usuario. Todo lo que figure aquí puede convertirse en una versión futura del sistema (sección 3.6 del documento).</div>
-        <div style="overflow-x:auto;">
-          <table class="req-table">
-            <thead><tr><th>ID</th><th>Qué NO hace el sistema en esta entrega</th><th>Por qué</th><th>¿Versión futura?</th></tr></thead>
-            <tbody>
-              <tr>
-                <td><div class="req-id" style="color:#92400e;">LIM01</div></td>
-                <td><strong>No gestiona proveedores ni órdenes de compra</strong><div class="req-origin">El sistema genera la lista de productos bajo mínimo y permite enviarla por WhatsApp. No registra la compra, no gestiona precios de proveedor ni órdenes formales.</div></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Roberto no lo solicitó en la entrevista y está fuera del alcance funcional de esta versión. Agregarlo requeriría un módulo completo de proveedores.</td>
-                <td style="font-size:.82rem;color:var(--accent2);">Sí — v2 puede incluir ABM de proveedores y registro de compras para cerrar el ciclo de stock.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id" style="color:#92400e;">LIM02</div></td>
-                <td><strong>No integra con sistemas de facturación ni con AFIP</strong><div class="req-origin">El sistema registra ventas internas para controlar stock. No emite facturas ni se conecta con ningún software contable o sistema fiscal.</div></td>
-                <td style="font-size:.82rem;color:var(--ink2);">La integración con AFIP requiere certificado digital, conocimiento fiscal específico y pruebas en ambiente de homologación. Está fuera del alcance del proyecto.</td>
-                <td style="font-size:.82rem;color:var(--accent2);">Sí — puede integrarse con sistemas de punto de venta como Tienda Nube o Mercado Pago en versiones futuras.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id" style="color:#92400e;">LIM03</div></td>
-                <td><strong>No incluye app nativa para iOS o Android</strong><div class="req-origin">El acceso desde el celular se realiza a través del navegador web del celular, no de una app descargada desde la tienda de aplicaciones.</div></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Desarrollar una app nativa duplica el tiempo de desarrollo y requiere cuentas de desarrollador en App Store y Play Store. El dashboard web responsive y la PWA son funcionalmente equivalentes para el uso de Roberto.</td>
-                <td style="font-size:.82rem;color:var(--accent2);">Sí — la PWA (Progressive Web App) ya permite "instalar" el sistema en la pantalla de inicio del celular sin tienda de aplicaciones.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id" style="color:#92400e;">LIM04</div></td>
-                <td><strong>No incluye caja ni gestión de pagos de clientes</strong><div class="req-origin">El sistema registra qué se vendió para descontar del stock, pero no procesa pagos, no lleva caja chica ni registra si el cliente pagó en efectivo o con tarjeta.</div></td>
-                <td style="font-size:.82rem;color:var(--ink2);">Roberto no lo solicitó. La gestión de pagos es un dominio separado con sus propias regulaciones y complejidad técnica.</td>
-                <td style="font-size:.82rem;color:var(--accent2);">Sí — v2 puede incorporar módulo de caja con integración Mercado Pago o Modo.</td>
-              </tr>
-              <tr>
-                <td><div class="req-id" style="color:#92400e;">LIM05</div></td>
-                <td><strong>No incluye mantenimiento del sistema post-entrega</strong><div class="req-origin">El proyecto contempla el desarrollo, despliegue y documentación. El mantenimiento correctivo y las actualizaciones posteriores no están incluidas en el alcance.</div></td>
-                <td style="font-size:.82rem;color:var(--ink2);">El alcance del proyecto es académico. Un contrato de mantenimiento requeriría negociación separada si el proyecto se comercializa.</td>
-                <td style="font-size:.82rem;color:var(--accent2);">Sí — puede formalizarse como acuerdo de soporte técnico con costo mensual.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="note-box" style="margin-top:1rem;background:#fef3c7;border-color:#fcd34d;color:#78350f;"><strong>Para la presentación con Roberto:</strong> esta tabla debe mostrarse y discutirse explícitamente en la reunión de validación del prototipo. Roberto debe firmar el contrato (sección 8 del documento) habiendo leído las limitaciones. Si alguna limitación no le parece aceptable, se convierte en un requerimiento nuevo y debe evaluarse el impacto en el GANTT y la oferta económica.</div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- 05 OKRs -->
-<section id="okrs">
-  <div class="sec-label">05 — Metas medibles</div>
-  <h2 class="sec-title">OKRs del proyecto</h2>
-  <p class="sec-desc">Cada objetivo tiene Key Results medibles con métricas concretas derivadas de la línea de base. Los KRs nuevos (en verde) nacen de los bloques B, C y F.</p>
-
-  <div class="split">
-    <div class="split-explain">
-      <div class="explain-card">
-        <div class="explain-num">05</div>
-        <div class="explain-title">¿Qué es un OKR?</div>
-        <div class="explain-body">
-          <p><strong>O (Objective):</strong> meta cualitativa e inspiradora. Lo que el equipo quiere lograr para el usuario. No se mide directamente.</p>
-          <p><strong>KR (Key Result):</strong> métrica cuantitativa de progreso. Debe poder responderse con un número. "Reducir el tiempo de control de stock a menos de 10 minutos" es un KR. "Mejorar la experiencia" no lo es.</p>
-          <p>Los KRs sin números son inútiles.</p>
-        </div>
-      </div>
-      <div class="explain-card">
-        <div class="explain-title">Por qué los OKRs nuevos son distintos</div>
-        <div class="explain-body">
-          <p>Los OKRs 4, 5 y 6 son los que más cuesta que los equipos entiendan como obligatorios.</p>
-          <p>El KR de contraste WCAG se <strong>audita con una herramienta</strong>. El KR de sincronización se <strong>mide con 10 pruebas</strong>. El KR del flujo sin zoom se <strong>observa en persona</strong> con Roberto.</p>
-          <p>Eso es lo que hace que un KR sea útil: puede verificarse con evidencia, no con una opinión.</p>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="okr-group">
-        <div class="okr-obj"><div class="okr-obj-label">Objetivo 1</div><div class="okr-obj-text">Eliminar las pérdidas de venta por falta de stock</div></div>
-        <div class="okr-krs">
-          <div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text">Reducir ventas perdidas por mes de 6–15 a 0–2 en los primeros 60 días de uso</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text">100% de los productos con stock mínimo configurado antes del lanzamiento</div></div>
-        </div>
-      </div>
-      <div class="okr-group">
-        <div class="okr-obj"><div class="okr-obj-label">Objetivo 2</div><div class="okr-obj-text">Hacer que el control de stock le lleve minutos, no horas</div></div>
-        <div class="okr-krs">
-          <div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text">Reducir el tiempo de control de 1–3 horas a menos de 10 minutos</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text">Dificultad percibida ≤ 2/5 en prueba de usuario posterior al prototipo</div></div>
-        </div>
-      </div>
-      <div class="okr-group">
-        <div class="okr-obj"><div class="okr-obj-label">Objetivo 3</div><div class="okr-obj-text">Validar viabilidad comercial en el segmento de ferreterías de barrio</div></div>
-        <div class="okr-krs">
-          <div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text">Entrevistar al menos 5 ferreteros y detectar la misma problemática en 3 o más</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text">Roberto declara intención de pago de al menos $5.000/mes al ver el prototipo</div></div>
-        </div>
-      </div>
-      <div class="okr-group new-group">
-        <div class="okr-obj"><div class="okr-obj-label">Objetivo 4 — nuevo · tecnología</div><div class="okr-obj-text">Que el sistema funcione de manera confiable en las condiciones reales del local</div></div>
-        <div class="okr-krs">
-          <div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text new">Modo offline soporta ≥4 horas sin pérdida de datos (prueba controlada)</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text new">Sincronización &lt;10 segundos sin duplicados en 10 pruebas consecutivas</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 3</div><div class="okr-kr-text new">Lista de pedido enviada por WhatsApp en ≤3 toques desde la pantalla de alertas</div></div>
-        </div>
-      </div>
-      <div class="okr-group new-group">
-        <div class="okr-obj"><div class="okr-obj-label">Objetivo 5 — nuevo · usuarios</div><div class="okr-obj-text">Que Roberto tenga control total sobre qué puede ver y hacer Juan</div></div>
-        <div class="okr-krs">
-          <div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text new">Perfil Empleado no accede a precios de costo en ningún flujo (prueba de penetración básica)</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text new">Roberto crea, modifica y desactiva la cuenta de Juan en ≤2 minutos sin ayuda</div></div>
-        </div>
-      </div>
-      <div class="okr-group new-group">
-        <div class="okr-obj"><div class="okr-obj-label">Objetivo 6 — nuevo · accesibilidad</div><div class="okr-obj-text">Que Roberto use el sistema cómodamente con su visión actual</div></div>
-        <div class="okr-krs">
-          <div class="okr-kr"><div class="okr-kr-label">KR 1</div><div class="okr-kr-text new">Roberto completa el flujo de venta sin hacer zoom (prueba observada con prototipo real)</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 2</div><div class="okr-kr-text new">Auditoría de contraste WCAG AA aprobada en modo claro y modo oscuro</div></div>
-          <div class="okr-kr"><div class="okr-kr-label">KR 3</div><div class="okr-kr-text new">Fatiga visual ≤2/5 después de 30 minutos de uso en modo oscuro (Likert)</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- 06 PERFILES -->
-<section id="perfiles">
-  <div class="sec-label">06 — Sección 3.3 del documento</div>
-  <h2 class="sec-title">Perfiles de usuario</h2>
-  <p class="sec-desc">Cada persona que interactúa con el sistema es una fila en la tabla de perfiles. Sin esta tabla, los requerimientos funcionales son parciales.</p>
-
-  <div class="split">
-    <div class="split-explain">
-      <div class="explain-card">
-        <div class="explain-num">06</div>
-        <div class="explain-title">¿Por qué definir perfiles?</div>
-        <div class="explain-body">
-          <p>Cada perfil diferente implica: una pantalla de login distinta, una navegación adaptada, posiblemente una versión simplificada de la interfaz, y un conjunto de permisos diferente en el servidor.</p>
-          <p>Pasar de un usuario a dos no es agregar una pantalla más: es redefinir la arquitectura de acceso del sistema completo.</p>
-        </div>
-      </div>
-      <div class="explain-card" style="border-color:#e85d2422;background:#fff9f5;">
-        <div class="explain-title" style="color:var(--warm);">Juan todavía no fue entrevistado</div>
-        <div class="explain-body">
-          <p>El perfil del empleado está incompleto. Antes de diseñar su interfaz, hay que hacer una segunda entrevista. Su diseño puede diferir completamente del de Roberto si tiene condiciones de accesibilidad distintas.</p>
-          <p>No asumir que Juan tiene la misma comodidad tecnológica ni la misma visión que Roberto.</p>
-        </div>
-      </div>
-      <div class="explain-card">
-        <div class="explain-title">Lo que cada dato implica para Figma</div>
-        <div class="explain-body">
-          <p><strong>Celular →</strong> Frame en Figma: 390×844px. Todo se testea en ese tamaño primero.</p>
-          <p><strong>Presbicia →</strong> Estilos de texto arrancan en 18px. Ningún dato crítico en 14px o menos.</p>
-          <p><strong>WhatsApp →</strong> El patrón de lista de chats puede inspirar la lista de productos. Roberto ya lo sabe navegar.</p>
-          <p><strong>Fatiga visual →</strong> El prototipo incluye dos variantes: modo claro y modo oscuro. Ambas se testean con Roberto antes de programar.</p>
-          <p><strong>Nivel 2/5 →</strong> Sin menú hamburguesa. Sin iconografía sin etiqueta. La acción principal siempre visible como botón grande en la parte inferior.</p>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="profiles-grid">
-        <div class="profile-card">
-          <div class="pc-header dono">
-            <div class="pc-avatar">RF</div>
-            <div><div class="pc-name">Roberto Fernández</div><div class="pc-sub">Perfil: Dueño · acceso total</div></div>
-          </div>
-          <div class="pc-body">
-            <div class="pc-row"><div class="pc-k">Formación</div><div class="pc-v">Sec. completo, 22 años en ferretería</div></div>
-            <div class="pc-row"><div class="pc-k">Dispositivo</div><div class="pc-v warn">Celular (Android) — mobile-first</div></div>
-            <div class="pc-row"><div class="pc-k">Apps conocidas</div><div class="pc-v">WhatsApp, Mercado Libre</div></div>
-            <div class="pc-row"><div class="pc-k">Nivel tecnológico</div><div class="pc-v warn">2 / 5 — interfaz simple</div></div>
-            <div class="pc-row"><div class="pc-k">Visión</div><div class="pc-v warn">Presbicia, lentes de lectura</div></div>
-            <div class="pc-row"><div class="pc-k">Hace zoom</div><div class="pc-v warn">Sí — fuente mín. 18px</div></div>
-            <div class="pc-row"><div class="pc-k">Fatiga visual</div><div class="pc-v warn">Sí — modo oscuro requerido</div></div>
-            <div class="pc-row"><div class="pc-k">Daltonismo</div><div class="pc-v ok">No — paleta estándar OK</div></div>
-            <div class="pc-row"><div class="pc-k">Dificultad motriz</div><div class="pc-v ok">No — botones estándar OK</div></div>
-            <div class="pc-row"><div class="pc-k">Acceso</div><div class="pc-v">Total: todas las funciones, reportes, precios de costo, configuración</div></div>
-          </div>
-        </div>
-        <div class="profile-card">
-          <div class="pc-header empleado">
-            <div class="pc-avatar" style="background:var(--bg);color:var(--ink3);">JG</div>
-            <div><div class="pc-name">Juan (empleado)</div><div class="pc-sub">Perfil: Empleado · acceso restringido</div></div>
-          </div>
-          <div class="pc-body">
-            <div class="pc-row"><div class="pc-k">Formación</div><div class="pc-v pending">Pendiente — 2da entrevista</div></div>
-            <div class="pc-row"><div class="pc-k">Dispositivo</div><div class="pc-v pending">Pendiente</div></div>
-            <div class="pc-row"><div class="pc-k">Nivel tecnológico</div><div class="pc-v pending">Pendiente</div></div>
-            <div class="pc-row"><div class="pc-k">Visión</div><div class="pc-v pending">Pendiente</div></div>
-            <div class="pc-row"><div class="pc-k">Daltonismo</div><div class="pc-v pending">Pendiente</div></div>
-            <div class="pc-row"><div class="pc-k">Dificultad motriz</div><div class="pc-v pending">Pendiente</div></div>
-            <div class="pc-row"><div class="pc-k">Acceso</div><div class="pc-v warn">Solo: registro de ventas + consulta de stock. Sin precios de costo, sin reportes, sin configuración</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="note-box" style="margin-top:1rem;">El diseño de la interfaz de Juan no puede empezar hasta completar su perfil. Su interfaz puede ser más simple que la de Roberto si tiene mayor comodidad tecnológica, o requerir fuentes aún más grandes si tiene alguna condición visual.</div>
-
-      <!-- PRÓXIMOS PASOS -->
-      <div class="explain-card" style="margin-top:1.5rem;">
-        <div class="explain-title">Próximos pasos antes de programar</div>
-        <div class="steps-list">
-          <div class="step-item">
-            <div class="step-circle" style="font-size:.75rem;">1</div>
-            <div class="step-body"><div class="step-title">Entrevistar a Juan (empleado)</div><div class="step-desc">Completar el perfil de usuario pendiente. Aplicar el mismo formulario v2.</div></div>
-          </div>
-          <div class="step-item">
-            <div class="step-circle" style="font-size:.75rem;">2</div>
-            <div class="step-body"><div class="step-title">Replicar la entrevista en 2–3 ferreterías más</div><div class="step-desc">Validar que el problema no es exclusivo de Roberto. KR del Objetivo 3.</div></div>
-          </div>
-          <div class="step-item">
-            <div class="step-circle" style="font-size:.75rem;">3</div>
-            <div class="step-body"><div class="step-title">Hacer el Benchmarking</div><div class="step-desc">¿Qué sistemas existen? ¿Por qué Roberto no los usa? Estudiar la competencia.</div></div>
-          </div>
-          <div class="step-item">
-            <div class="step-circle" style="font-size:.75rem;">4</div>
-            <div class="step-body"><div class="step-title">Armar el mockup en Figma</div><div class="step-desc">Frame 390×844px, fuente mínima 18px, variante de modo oscuro incluida.</div></div>
-          </div>
-          <div class="step-item">
-            <div class="step-circle" style="font-size:.75rem;">5</div>
-            <div class="step-body"><div class="step-title">Volver con Roberto a validar el prototipo</div><div class="step-desc">Antes de programar. Registrar el feedback como hito en el control de cambios.</div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div>
-      <div class="footer-brand">Evaluación de <span>Proyectos</span></div>
-      <div class="footer-desc">Material educativo para 7mo Informática 2026. Instituto Leonardo Murialdo. Caso de uso: Ferretería El Tornillo, Villa Bosch.</div>
-    </div>
-    <div class="footer-col">
-      <h4>Secciones</h4>
-      <a href="#caso">Caso de uso</a>
-      <a href="#entrevista">Formulario de entrevista</a>
-      <a href="#analisis">Análisis de resultados</a>
-      <a href="#requerimientos">Requerimientos</a>
-      <a href="#okrs">OKRs</a>
-      <a href="#perfiles">Perfiles de usuario</a>
-    </div>
-    <div class="footer-col">
-      <h4>Referencias</h4>
-      <p>Módulo 01 — El Proyecto y sus generalidades</p>
-      <p>Módulo 02 — Fases de un Proyecto</p>
-      <p>Lineamientos y Metodologías de trabajo 2026</p>
-      <p>PMBOK — Fases del proyecto</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
-      <span>Prof. Pedaci, Lourdes</span>
-      <a href="https://www.linkedin.com/in/lourdes-pedaci" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--bg);text-decoration:none;opacity:1;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        LinkedIn
-      </a>
-    </div>
-    <a href="https://lpedaci.github.io/ev_proy-landing-casos/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--bg);text-decoration:none;opacity:1;transition:background .2s;" onmouseover="this.style.background='rgba(255,255,255,.2)'" onmouseout="this.style.background='rgba(255,255,255,.1)'">← Todos los casos</a>
-  </div>
-</footer>
-
+</div>
 <script src="assets/js/script.js"></script>
 </body>
 </html>
