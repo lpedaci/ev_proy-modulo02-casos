@@ -12,7 +12,7 @@
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2E7D32?style=flat-square)
 ![Sin dependencias](https://img.shields.io/badge/dependencias-0-2b5bd7?style=flat-square)
 
-**Sitio publicado:** [lpedaci.github.io/ev_proy-modulo02-caso01](https://lpedaci.github.io/ev_proy-modulo02-caso01/)
+**Sitio publicado:** [lpedaci.github.io/ev_proy-modulo02-caso01](https://lpedaci.github.io/ev_proy-modulo02-casos/)
 
 ---
 
@@ -53,7 +53,7 @@ La idea central de los dos casos es la misma: **la investigación con el usuario
 | **Requerimientos** | RF, RNF, ISW y Limitaciones | RF, RNF, **RHW**, ISW y Limitaciones |
 | **OKRs** | 6 objetivos | 4 objetivos, con métricas del mundo físico |
 | **Perfiles** | Dueño y empleado | Administradora, empleados y **técnico instalador** |
-| **Ruta** | [`/`](https://lpedaci.github.io/ev_proy-modulo02-caso01/) | [`/caso02/`](https://lpedaci.github.io/ev_proy-modulo02-caso01/caso02/) |
+| **Ruta** | [`/`](https://lpedaci.github.io/ev_proy-modulo02-casos/) | [`/caso02/`](https://lpedaci.github.io/ev_proy-modulo02-casos/caso02/) |
 
 ### Las seis secciones de cada caso
 
@@ -212,7 +212,7 @@ La carpeta [`design-system/`](design-system/) tiene un sistema de diseño reutil
 ## Estructura de archivos
 
 ```
-ev_proy-modulo02-caso01/
+ev_proy-modulo02-casos/
 ├── index.html                 ← Caso 01: Ferretería El Tornillo (software)
 ├── caso02/
 │   └── index.html             ← Caso 02: Estudio Contable Gómez (hardware + software)
