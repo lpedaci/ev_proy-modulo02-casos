@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Evaluación de Proyectos</title>
+  <rect width="64" height="64" rx="14" fill="#0041ba"/>
+  <g transform="translate(-2 4)"><g fill="#ffffff"><rect x="12" y="38" width="9" height="12" rx="2.5"/><rect x="25" y="31" width="9" height="19" rx="2.5"/><rect x="38" y="24" width="9" height="26" rx="2.5"/></g><circle cx="47" cy="15.5" r="9" fill="#ffb694" stroke="#0041ba" stroke-width="3"/><path d="M42.8 15.6l2.9 2.9 5.4-5.6" fill="none" stroke="#00174b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

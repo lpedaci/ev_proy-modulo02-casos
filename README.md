@@ -222,12 +222,24 @@ ev_proy-modulo02-caso01/
 ├── assets/
 │   ├── css/
 │   │   └── style.css          ← Layout y componentes de las páginas de caso (solo tokens del sistema)
-│   └── js/
-│       └── script.js          ← Comportamiento compartido por los dos casos
+│   ├── js/
+│   │   └── script.js          ← Comportamiento compartido por los dos casos
+│   └── img/
+│       ├── og-caso01.png      ← Tarjeta para redes (1200 × 630) del Caso 01
+│       └── og-caso02.png      ← Tarjeta para redes (1200 × 630) del Caso 02
+├── favicon.svg / .ico         ← Ícono del sitio (barras de evaluación con check)
+├── apple-touch-icon.png       ← Ícono para iOS (180 × 180)
+├── icon-192.png, icon-512.png, icon-maskable-512.png
+├── site.webmanifest           ← Nombre, colores e íconos para instalar el sitio
+├── robots.txt, sitemap.xml    ← Indexación en buscadores
 └── README.md
 ```
 
 Los dos casos comparten `style.css` y `script.js`. Cada página indica qué caso es con `data-case` en el `<body>`, así el recorrido de cada caso se guarda por separado.
+
+### Metadatos para buscadores y redes
+
+Cada página declara URL canónica, autora, Open Graph y Twitter Card con su propia tarjeta e imagen alternativa, y datos estructurados `LearningResource` de schema.org (nivel educativo, temas que enseña y colección a la que pertenece). Al compartir el enlace en WhatsApp, LinkedIn o Classroom se ve la tarjeta del caso correspondiente.
 
 ---
 

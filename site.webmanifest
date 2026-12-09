@@ -1,0 +1,17 @@
+{
+  "name": "Evaluación de Proyectos: Casos de uso",
+  "short_name": "Casos EP",
+  "description": "Casos de uso resueltos para Evaluación de Proyectos: entrevista, requerimientos, OKRs y perfiles de usuario.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf8ff",
+  "theme_color": "#0041ba",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

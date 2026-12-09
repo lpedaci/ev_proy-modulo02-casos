@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lpedaci.github.io/ev_proy-modulo02-caso01/sitemap.xml
