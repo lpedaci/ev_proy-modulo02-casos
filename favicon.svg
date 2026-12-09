@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <title>Evaluación de Proyectos</title>
-  <!-- Marca del hub: cronograma Gantt con hito. Misma marca que ev_proy-landing-casos -->
+  <!-- Marca del hub: cronograma Gantt con hito. Misma marca que ev_proy-landing-casos, en el azul del sistema -->
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#8b6cff"/>
-      <stop offset="1" stop-color="#5a3bd6"/>
+      <stop offset="0" stop-color="#2b5bd7"/>
+      <stop offset="1" stop-color="#0041ba"/>
     </linearGradient>
   </defs>
   <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#g)"/>
