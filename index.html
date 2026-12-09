@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Roboto+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=analytics,apartment,arrow_back,arrow_forward,arrow_upward,assignment,block,change_history,check_circle,checklist,chevron_right,close,code,dark_mode,description,devices,diamond,drag_handle,expand_more,filter_alt,flag,forum,group,home,info,key,keyboard_double_arrow_down,keyboard_double_arrow_up,light_mode,lightbulb,menu,menu_book,new_releases,open_in_new,pending,person_search,radio_button_unchecked,right_panel_close,right_panel_open,school,search,slideshow,storefront,task_alt,timeline,visibility,warning&display=block">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0..1,0&icon_names=analytics,apartment,arrow_back,arrow_forward,arrow_upward,assignment,block,change_history,check_circle,checklist,chevron_right,close,code,dark_mode,description,design_services,devices,diamond,drag_handle,expand_more,filter_alt,flag,forum,group,home,info,key,keyboard_double_arrow_down,keyboard_double_arrow_up,light_mode,lightbulb,menu,menu_book,new_releases,open_in_new,pending,person_search,radio_button_unchecked,right_panel_close,right_panel_open,school,search,slideshow,smartphone,storefront,task_alt,timeline,touch_app,visibility,warning&display=block">
 <link rel="stylesheet" href="design-system/evp-material.css">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -741,7 +741,7 @@
 <td><div class="req-id">ISW01</div></td>
 <td><strong>Frontend: Interfaz de usuario</strong><div class="req-origin">La app web que Roberto y Juan usan desde el celular o la PC del local para registrar ventas, consultar stock y ver alertas.</div></td>
 <td class="t-body-sm">React + Vite (responsive, mobile-first)<br/><span class="t-muted">Tailwind CSS · PWA-ready para instalación en celular</span></td>
-<td class="t-body-sm">Capa de presentación. Diseñada en Figma antes de programarse (sección 4.2.1). Debe funcionar correctamente con fuente del sistema operativo escalada al 150%.</td>
+<td class="t-body-sm">Capa de presentación. Se valida primero con un mockup y luego con el MVP (sección 4.2.1). Debe funcionar correctamente con fuente del sistema operativo escalada al 150%.</td>
 </tr>
 <tr>
 <td><div class="req-id">ISW02</div></td>
@@ -929,14 +929,17 @@
 <p>No asumir que Juan tiene la misma comodidad tecnológica ni la misma visión que Roberto.</p>
 </div>
 </div>
-<div class="md-card concept-card md-card--outlined">
-<h3 class="concept-title">Lo que cada dato implica para Figma</h3>
-<div class="explain-body">
-<p><strong>Celular →</strong> Frame en Figma: 390×844px. Todo se testea en ese tamaño primero.</p>
-<p><strong>Presbicia →</strong> Estilos de texto arrancan en 18px. Ningún dato crítico en 14px o menos.</p>
-<p><strong>WhatsApp →</strong> El patrón de lista de chats puede inspirar la lista de productos. Roberto ya lo sabe navegar.</p>
-<p><strong>Fatiga visual →</strong> El prototipo incluye dos variantes: modo claro y modo oscuro. Ambas se testean con Roberto antes de programar.</p>
-<p><strong>Nivel 2/5 →</strong> Sin menú hamburguesa. Sin iconografía sin etiqueta. La acción principal siempre visible como botón grande en la parte inferior.</p>
+<div class="md-note md-note--data">
+<span class="md-note__icon" aria-hidden="true"><span class="md-icon">design_services</span></span>
+<div class="md-note__head"><p class="md-note__kicker">Del dato al diseño</p><h3 class="md-note__title">Lo que cada dato implica para el mockup y el MVP</h3></div>
+<div class="md-note__body">
+<dl class="answer-rows">
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">smartphone</span>Celular</dt><dd>Pantalla base del mockup y del MVP: 390×844px. Todo se prueba primero en ese tamaño.</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">visibility</span>Presbicia</dt><dd>El texto arranca en 18px. Ningún dato crítico en 14px o menos.</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">forum</span>WhatsApp</dt><dd>El patrón de lista de chats puede inspirar la lista de productos. Roberto ya sabe navegarlo.</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">dark_mode</span>Fatiga visual</dt><dd>El mockup y el MVP incluyen modo claro y modo oscuro. Los dos se prueban con Roberto antes de avanzar.</dd></div>
+<div class="answer-row"><dt><span class="md-icon" aria-hidden="true">touch_app</span>Nivel 2 de 5</dt><dd>Sin menú hamburguesa ni íconos sin etiqueta. La acción principal siempre visible, como botón grande en la parte inferior.</dd></div>
+</dl>
 </div>
 </div>
     </div>
@@ -995,7 +998,7 @@
 </div>
 <div class="step-item">
 <div class="step-circle">4</div>
-<div class="step-body"><div class="step-title">Armar el mockup en Figma</div><div class="step-desc">Frame 390×844px, fuente mínima 18px, variante de modo oscuro incluida.</div></div>
+<div class="step-body"><div class="step-title">Armar el mockup y el MVP</div><div class="step-desc">Pantalla base 390×844px, fuente mínima 18px, variante de modo oscuro incluida.</div></div>
 </div>
 <div class="step-item">
 <div class="step-circle">5</div>
