@@ -12,7 +12,7 @@
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG_2.2-AA-2E7D32?style=flat-square)
 ![Sin dependencias](https://img.shields.io/badge/dependencias-0-2b5bd7?style=flat-square)
 
-**Sitio publicado:** [lpedaci.github.io/ev_proy-modulo02-caso01](https://lpedaci.github.io/ev_proy-modulo02-casos/)
+**Sitio publicado:** [lpedaci.github.io/ev_proy-modulo02-casos](https://lpedaci.github.io/ev_proy-modulo02-casos/)
 
 ---
 
